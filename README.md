@@ -130,6 +130,30 @@ SQLite menggunakan `data/caist.sqlite` (diabaikan Git). Schema version 2 dicatat
 
 UI Stage 5 membaca snapshot database dalam mode read-only. Dashboard menampilkan jumlah wilayah dan ringkasan BNPB; Data Wilayah menunjukkan jumlah/cakupan enam dataset utama; dropdown Prediksi menggunakan 80 kecamatan. File SQLite dan dataset besar tetap perlu disediakan terpisah pada checkout baru karena data mentah/olah tidak didorong ke Git.
 
+## Target kandidat banjir H+1 (Stage 6A)
+
+Stage 6A memvalidasi kandidat `flood_next_day` dari panel harian lengkap, bukan dari CSV biner Stage 4. Dari root proyek, jalankan audit read-only:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m src.ml.target_engineering
+```
+
+Audit mencetak distribusi target dan risiko kebocoran ke stdout tanpa menulis dataset atau melatih model. Lihat [kontrak target, distribusi, dan batasan ilmiah](docs/stage6a_target_engineering.md).
+
+## Split evaluasi dan kontrak fitur (Stage 6B — Phase 2)
+
+Jalankan audit read-only dari root proyek untuk memverifikasi tiga split kronologis berembargo, hash panel dan keanggotaan test terkunci, serta distribusi label per tahun dan kabupaten/kota:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m src.ml.evaluation_split
+```
+
+Audit tidak mengekspor label individual test atau menjalankan model. Lihat [protokol split, daftar fitur, dan batas penggunaan label proksi](docs/stage6b_evaluation_split.md).
+
+## Baseline kalender eksperimental (Stage 6B — Phase 3)
+
+Baseline membandingkan skor konstan berbasis train dengan regresi logistik kalender pada validasi label proksi BNPB. Test tetap terkunci. Lihat [laporan eksperimen dan batas interpretasi](docs/stage6b_calendar_baseline.md). Ini bukan model probabilitas banjir operasional.
+
 ## Lisensi
 
 Tidak ada lisensi yang ditetapkan.
