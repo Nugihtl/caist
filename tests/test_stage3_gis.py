@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from time import monotonic
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -106,6 +107,89 @@ def test_leaflet_widget_loads_local_map_without_network(monkeypatch):
     assert widget.view is not None
     assert widget.view.url().toLocalFile().endswith("map/index.html")
     assert widget.channel is not None
+
+
+def test_leaflet_canvas_follows_webview_after_resize_and_reshow(monkeypatch):
+    from PySide6.QtCore import QEventLoop, QTimer
+    from PySide6.QtTest import QTest
+    from PySide6.QtWebEngineCore import QWebEngineProfile, QWebEngineUrlRequestInterceptor
+    from PySide6.QtWidgets import QSizePolicy, QStackedWidget, QWidget
+
+    from app.widgets import leaflet_map
+
+    class BlockRemoteTiles(QWebEngineUrlRequestInterceptor):
+        def interceptRequest(self, info):
+            if info.requestUrl().scheme() in {"http", "https"}:
+                info.block(True)
+
+    def wait_for(predicate, timeout=3):
+        deadline = monotonic() + timeout
+        while not predicate():
+            assert monotonic() < deadline, "Timed out waiting for WebEngine"
+            QTest.qWait(20)
+
+    def evaluate(code):
+        loop = QEventLoop()
+        timeout = QTimer()
+        timeout.setSingleShot(True)
+        timeout.timeout.connect(loop.quit)
+        result = []
+
+        def receive(value):
+            result.append(value)
+            loop.quit()
+
+        widget.map_page.runJavaScript(code, receive)
+        timeout.start(2000)
+        loop.exec()
+        assert result, "WebEngine did not answer"
+        return result[0]
+
+    def assert_canvas_matches_view():
+        expected = list(widget.view.size().toTuple())
+        script = """JSON.stringify((() => {
+            const node = document.getElementById("map");
+            const size = window.caistMap?.map.getSize();
+            return [node?.clientWidth, node?.clientHeight, size?.x, size?.y];
+        })())"""
+        wait_for(lambda: json.loads(evaluate(script)) == expected * 2)
+        assert expected[1] >= 420
+
+    payload = {
+        "boundaries": {"status": "unavailable", "count": 0},
+        "rivers": {"status": "unavailable", "count": 0},
+        "coverage_note": "Test fixture only",
+    }
+    monkeypatch.setattr(leaflet_map, "load_map_payload", lambda: payload)
+    profile = QWebEngineProfile.defaultProfile()
+    blocker = BlockRemoteTiles()
+    profile.setUrlRequestInterceptor(blocker)
+    stack = QStackedWidget()
+    try:
+        widget = leaflet_map.LeafletMapWidget()
+        blank = QWidget()
+        stack.addWidget(widget)
+        stack.addWidget(blank)
+        stack.resize(720, 540)
+        stack.show()
+
+        assert widget.view.minimumHeight() == 420
+        assert widget.view.sizeHint().height() == 480
+        assert widget.view.sizePolicy().horizontalPolicy() == QSizePolicy.Policy.Expanding
+        assert widget.view.sizePolicy().verticalPolicy() == QSizePolicy.Policy.Expanding
+        wait_for(lambda: "Test fixture only" in widget.status_label.text(), timeout=10)
+        assert_canvas_matches_view()
+        assert evaluate("getComputedStyle(document.getElementById('map-status')).display") == "none"
+        evaluate("window.caistMap.map.setView([-6.92, 107.61], 11, {animate: false}); void 0;")
+
+        stack.setCurrentWidget(blank)
+        stack.resize(555, 440)
+        stack.setCurrentWidget(widget)
+        assert_canvas_matches_view()
+        assert evaluate("window.caistMap.map.getZoom()") == 11
+    finally:
+        stack.close()
+        profile.setUrlRequestInterceptor(None)
 
 
 def _synthetic_admin_rows(codes, start=0):

@@ -1,0 +1,54 @@
+{
+  "case_design_is_not_population_prevalence": true,
+  "comparable_revisions": 308,
+  "complete_windows_by_method": {
+    "mir": 464,
+    "voronoi": 464
+  },
+  "design_manifest_sha256": "8054a88976f553a9e3ffc7bf80478378d331ca087fe440c6d0edaadc88772c46",
+  "districts_with_any_selected_period": 56,
+  "districts_with_documented_periods": 47,
+  "documented_flood_dates": 39,
+  "evaluation": "retrospective run-based daily comparison; not operational or as-issued",
+  "http_status_counts": {
+    "200": 253,
+    "None": 5
+  },
+  "incomplete_windows_by_method": {
+    "mir": 7,
+    "voronoi": 7
+  },
+  "max_abs_coverage_difference_pp": 0.0,
+  "max_abs_mir_voronoi_mm": 2.0904632989062204,
+  "max_absolute_revision_mm": 49.4033426880885,
+  "mean_abs_mir_voronoi_mm": 0.1226159064886345,
+  "mean_absolute_revision_mm": 5.005454863809457,
+  "no_group_crosses_chronological_eras": true,
+  "original_bnpb_workbooks_present": [],
+  "paired_crosswalk_windows": 464,
+  "planned_revisions": 314,
+  "regional_group_counts": {
+    "flood_associated": 31,
+    "ordinary_no_report": 24,
+    "wet_no_report": 18
+  },
+  "requested_initializations": 236,
+  "retrieved_in_v5": 233,
+  "reused_v4_runs": 3,
+  "run_status_counts": {
+    "retrieved_complete_axis": 231,
+    "retrieved_with_issues": 5
+  },
+  "selected_periods": {
+    "flood_associated": 115,
+    "ordinary_no_report": 24,
+    "wet_no_report": 18
+  },
+  "study_id": "study_20261203T015258947154Z_711c9b04fb84",
+  "study_period": [
+    "2024-03-16",
+    "2026-10-31"
+  ],
+  "verified_independent_events": null,
+  "verified_nonflood_periods": 0
+}

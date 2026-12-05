@@ -12,9 +12,20 @@ body {
 }
 
 #map {
-    flex: 1;
-    min-height: 0;
+    flex: 1 1 auto;
+    height: 100vh;
+    min-height: 420px;
+    width: 100%;
     z-index: 0;
+}
+
+/* The embedded view shows the bridge status below the map in Qt instead. */
+body.caist-embedded #map-status {
+    display: none;
+}
+
+body.caist-embedded #map {
+    flex: none;
 }
 
 #map-status {

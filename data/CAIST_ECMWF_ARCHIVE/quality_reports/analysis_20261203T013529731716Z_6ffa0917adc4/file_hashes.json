@@ -1,0 +1,9 @@
+{
+  "crosswalk_comparison.csv": "bba240f3af4e37074ec08b49dd43aec3ed8e3e4db955bfa29404bb158ca15341",
+  "historical_daily_comparisons.csv": "778c556e5f2e295046a9c30117a7908221e098f11a06686f4ae64762482d30a6",
+  "input_entry_manifest_hashes.json": "ff52cbe2e35a1bc741ddd240c65e75fcdbad6a52f20d1a6e54b77d767b2e0dc8",
+  "observations_and_reports.csv": "f0db0a3c13a261134c0458772670dcec1ad7c8964dbffcb6c08617e449913cd5",
+  "revisions.csv": "712b96edd81452cbebe3ac5b263ad8a07ab3ba1c2a0b54a6a30ed2ed51aa3a40",
+  "snapshot_crosswalk_summary.json": "05795564e6b495fca3fbdb9822ee9022dfa5a8eb8e19768a50f4f143ebc2502f",
+  "summary.json": "a82e5d3e727fe46a8b8f8b42c2263d002211268542a69402f7d8b61f444cbc79"
+}

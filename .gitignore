@@ -70,3 +70,5 @@ data/raw/
 
 # Logs
 *.log
+
+**/.collector.lock

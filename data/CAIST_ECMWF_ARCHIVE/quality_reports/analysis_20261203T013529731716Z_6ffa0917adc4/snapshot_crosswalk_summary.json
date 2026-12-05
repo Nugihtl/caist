@@ -1,0 +1,152 @@
+[
+  {
+    "crosswalk": {
+      "district_hours_ranked": 5760,
+      "district_hours_with_rank_change": 2630,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.7967138834025984,
+      "max_absolute_rank_change": 38.5,
+      "mean_absolute_difference_mm": 0.0036593194775035036,
+      "paired_district_hours": 5760
+    },
+    "event_date": null,
+    "kind": "live",
+    "quality_issues": [],
+    "snapshot_id": "snapshot_20261203T011720495663Z_60ad9488096f"
+  },
+  {
+    "crosswalk": {
+      "district_hours_ranked": 48,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.22786858439274926,
+      "max_absolute_rank_change": 0.0,
+      "mean_absolute_difference_mm": 0.00947296711676666,
+      "paired_district_hours": 48
+    },
+    "event_date": "2025-05-16",
+    "kind": "single_run",
+    "quality_issues": [],
+    "snapshot_id": "run_20261203T013151644699Z_40894c8c3ebd"
+  },
+  {
+    "crosswalk": {
+      "district_hours_ranked": 48,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.07894361776762437,
+      "max_absolute_rank_change": 0.0,
+      "mean_absolute_difference_mm": 0.002608855314926346,
+      "paired_district_hours": 48
+    },
+    "event_date": "2025-05-16",
+    "kind": "single_run",
+    "quality_issues": [],
+    "snapshot_id": "run_20261203T013159178439Z_20277eda5e89"
+  },
+  {
+    "crosswalk": {
+      "district_hours_ranked": 48,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.19865466331675607,
+      "max_absolute_rank_change": 0.0,
+      "mean_absolute_difference_mm": 0.010845320223732004,
+      "paired_district_hours": 48
+    },
+    "event_date": "2025-05-16",
+    "kind": "single_run",
+    "quality_issues": [],
+    "snapshot_id": "run_20261203T013204220213Z_da0d56db1788"
+  },
+  {
+    "crosswalk": {
+      "district_hours_ranked": 48,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.074586409920391,
+      "max_absolute_rank_change": 0.0,
+      "mean_absolute_difference_mm": 0.004232477331918649,
+      "paired_district_hours": 48
+    },
+    "event_date": "2025-12-04",
+    "kind": "single_run",
+    "quality_issues": [],
+    "snapshot_id": "run_20261203T013210419176Z_618ed51513f7"
+  },
+  {
+    "crosswalk": {
+      "district_hours_ranked": 48,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.05478276911633628,
+      "max_absolute_rank_change": 0.0,
+      "mean_absolute_difference_mm": 0.006431059727199438,
+      "paired_district_hours": 48
+    },
+    "event_date": "2025-12-04",
+    "kind": "single_run",
+    "quality_issues": [],
+    "snapshot_id": "run_20261203T013220023576Z_8f936cdc4572"
+  },
+  {
+    "crosswalk": {
+      "district_hours_ranked": 48,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.022372699127880313,
+      "max_absolute_rank_change": 0.0,
+      "mean_absolute_difference_mm": 0.002383175870318262,
+      "paired_district_hours": 48
+    },
+    "event_date": "2025-12-04",
+    "kind": "single_run",
+    "quality_issues": [],
+    "snapshot_id": "run_20261203T013226902008Z_236da7529879"
+  },
+  {
+    "crosswalk": {
+      "district_hours_ranked": 0,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.28069525987214705,
+      "max_absolute_rank_change": null,
+      "mean_absolute_difference_mm": 0.024770729465143238,
+      "paired_district_hours": 24
+    },
+    "event_date": "2026-02-12",
+    "kind": "single_run",
+    "quality_issues": [],
+    "snapshot_id": "run_20261203T013233881039Z_3b2bb8e2d476"
+  },
+  {
+    "crosswalk": {
+      "district_hours_ranked": 0,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.14501858305623117,
+      "max_absolute_rank_change": null,
+      "mean_absolute_difference_mm": 0.018798088653696556,
+      "paired_district_hours": 24
+    },
+    "event_date": "2026-02-12",
+    "kind": "single_run",
+    "quality_issues": [],
+    "snapshot_id": "run_20261203T013238085236Z_3c677704398d"
+  },
+  {
+    "crosswalk": {
+      "district_hours_ranked": 0,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.20699129995798993,
+      "max_absolute_rank_change": null,
+      "mean_absolute_difference_mm": 0.01916837161414514,
+      "paired_district_hours": 24
+    },
+    "event_date": "2026-02-12",
+    "kind": "single_run",
+    "quality_issues": [],
+    "snapshot_id": "run_20261203T013241566790Z_f8e62165fe38"
+  }
+]

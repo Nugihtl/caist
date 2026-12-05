@@ -1,0 +1,7 @@
+{
+  "data/caist_chirps_v3_daily_rnl_2026.tif": "85e42f114bee10c5a5c317928930de35d3d09fb77fec939f336dffd0e5f91404",
+  "data/dibi_banjir_jawa_barat_2015_2026.csv": "86ede23d7c4fae008394c257b5fcd05910dc8d64f588e9bb77e7e4b2bec2a178",
+  "data/processed/chirps/chirps_kecamatan_harian_candidate.csv": "b8e53def767148050ca1c54a7cfe9b9013aad68a833203d4b409bd1b2626bb08",
+  "data/processed/kejadian_banjir_kecamatan_harian.csv": "0d311c21ea6c049988fca5145719eaf326235c69519817690da94c41c2965137",
+  "data/processed/spatial/batas_kecamatan_bandung_raya.geojson": "ededa80bff6222e6f5eb9d5d7c39c1a274843786138025793f1f0dbb7cd6763e"
+}

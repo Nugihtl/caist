@@ -1,0 +1,39 @@
+[
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-03T01:56:58.690911Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_001.json",
+        "raw_sha256": "736ec08c0a7899d0a0b5bf216e48a3d427fc262ea077b8aa100c2a4ffd331546",
+        "requested_at_utc": "2026-12-03T01:56:53.742492Z",
+        "responded_at_utc": "2026-12-03T01:56:58.690911Z"
+      }
+    ],
+    "batch": 1,
+    "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+    "node_ids": [
+      "O1280:1178:1411",
+      "O1280:1179:1412",
+      "O1280:1179:1413",
+      "O1280:1179:1414",
+      "O1280:1180:1414",
+      "O1280:1180:1415"
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-7.13532500,-7.06502623,-7.06502623,-7.06502623,-6.99472746,-6.99472746",
+      "longitude": "107.34573119,107.33108108,107.40709459,107.48310811,107.39240506,107.46835443",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "run": "2025-11-22T00:00",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "GMT"
+    }
+  }
+]

@@ -1,0 +1,261 @@
+{
+  "collection": "UCSB-CHC/CHIRPS/V3/DAILY_RNL",
+  "variant": "DAILY_RNL",
+  "source_band": "precipitation",
+  "units": "mm/day",
+  "source_identity_evidence": "Collection/variant supplied for the local exports; band names verified in TIFF.",
+  "inputs": [
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2015.tif",
+      "bands": 365,
+      "first_band_date": "2015-01-01",
+      "last_band_date": "2015-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22630,
+      "sha256": "19fe2036c486a07f5ffc666bc36c9fa3a56329ddf15f2cd22501f17bdc8070a2"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2016.tif",
+      "bands": 366,
+      "first_band_date": "2016-01-01",
+      "last_band_date": "2016-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22692,
+      "sha256": "498a89915ab246f2e495495176e29a53ed32213f5e46a09c91327560121b607f"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2017.tif",
+      "bands": 365,
+      "first_band_date": "2017-01-01",
+      "last_band_date": "2017-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22630,
+      "sha256": "91d938549ff53fbff4f63cc3d0df8772acf1c9483d45b09254ba830380ffcd80"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2018.tif",
+      "bands": 365,
+      "first_band_date": "2018-01-01",
+      "last_band_date": "2018-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22630,
+      "sha256": "7fc3403a000c05ca1db88d3057266f4f185bd2dfc28a9e9a1ae1b3c22e91585e"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2019.tif",
+      "bands": 365,
+      "first_band_date": "2019-01-01",
+      "last_band_date": "2019-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22630,
+      "sha256": "5d93aca95c4bf394b16c34a2498f6f7eeb02301bc8359ac93e1c9ca9d48f7b53"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2020.tif",
+      "bands": 366,
+      "first_band_date": "2020-01-01",
+      "last_band_date": "2020-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22692,
+      "sha256": "d26091fdfcfb08eddf36e8238b8272064c2e2f4fbe43b55d39fb26ceb37a9ad5"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2021.tif",
+      "bands": 365,
+      "first_band_date": "2021-01-01",
+      "last_band_date": "2021-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22630,
+      "sha256": "4441d9f9f12e04a1c6082002e14ae02cbfcbe5508f2d12447f503fea793a3ffc"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2022.tif",
+      "bands": 365,
+      "first_band_date": "2022-01-01",
+      "last_band_date": "2022-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22630,
+      "sha256": "824babf8661c29f8383021841f05f2081e8b191131b4f1d26162e01dd1a0dd25"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2023.tif",
+      "bands": 365,
+      "first_band_date": "2023-01-01",
+      "last_band_date": "2023-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22630,
+      "sha256": "4b8e0b6736c5ff933376983fdf6d002e269c3bc6f6f1b4676a84a58e43f8650a"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2024.tif",
+      "bands": 366,
+      "first_band_date": "2024-01-01",
+      "last_band_date": "2024-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22692,
+      "sha256": "a932cafcfa2ec125c83404054a971dcb4a7ded84b105d697ef3296974f80ee2c"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2025.tif",
+      "bands": 365,
+      "first_band_date": "2025-01-01",
+      "last_band_date": "2025-12-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 22630,
+      "sha256": "3a0f86e9177bdefd84e3ffe63a195ee2444a7720f62ad561f12285219bf4670b"
+    },
+    {
+      "file": "data/caist_chirps_v3_daily_rnl_2026.tif",
+      "bands": 304,
+      "first_band_date": "2026-01-01",
+      "last_band_date": "2026-10-31",
+      "dtypes": [
+        "float32"
+      ],
+      "nodata": null,
+      "invalid_pixel_days_entire_grid": 18848,
+      "sha256": "85e42f114bee10c5a5c317928930de35d3d09fb77fec939f336dffd0e5f91404"
+    }
+  ],
+  "raster_grid": {
+    "crs": "EPSG:4326",
+    "width": 29,
+    "height": 29,
+    "resolution_degrees": [
+      0.05000000074505806,
+      0.05000000074505806
+    ],
+    "affine_a_b_c_d_e_f": [
+      0.05000000074505806,
+      0.0,
+      106.85000427439809,
+      0.0,
+      -0.05000000074505806,
+      -6.150000985711813
+    ]
+  },
+  "area_crs": "EPSG:32748",
+  "boundary": {
+    "file": "data/processed/spatial/batas_kecamatan_bandung_raya.geojson",
+    "sha256": "ededa80bff6222e6f5eb9d5d7c39c1a274843786138025793f1f0dbb7cd6763e"
+  },
+  "reference_columns": {
+    "data/processed/fitur_spasial_kecamatan.csv": [
+      "district_code",
+      "district_name",
+      "parent_code",
+      "parent_name"
+    ],
+    "data/processed/fitur_harian_kecamatan.csv": [
+      "district_code",
+      "date"
+    ]
+  },
+  "date_coverage": {
+    "start": "2015-01-01",
+    "end": "2026-10-31",
+    "dates": 4322
+  },
+  "districts": 80,
+  "districts_by_parent_code": {
+    "32.04": 31,
+    "32.17": 16,
+    "32.73": 30,
+    "32.77": 3
+  },
+  "expected_rows": 345760,
+  "invalid_pixel_days_positive_area_union": 0,
+  "invalid_pixel_days_all_touched_union": 0,
+  "districts_with_incomplete_raster_overlap": 0,
+  "minimum_raster_overlap_fraction": 0.9999999999999898,
+  "status": "retrospective_rainfall_candidate_not_approved_for_ml",
+  "processed_at_utc": "2026-11-23T20:14:06.201562+00:00",
+  "rows": 345760,
+  "outputs": [
+    "data/processed/chirps/chirps_kecamatan_harian_candidate.csv",
+    "data/processed/chirps/chirps_spatial_coverage_audit.csv",
+    "data/processed/chirps/chirps_processing_metadata.json"
+  ],
+  "output_key": [
+    "kecamatan_id",
+    "date"
+  ],
+  "software": {
+    "python": "3.12.5",
+    "gdal": "3.12.2",
+    "proj": "9.7.1",
+    "geos": "3.14.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "geopandas": "1.2.0",
+    "rasterio": "1.5.2",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "pyogrio": "0.13.0"
+  },
+  "methods": {
+    "rainfall_area_weighted_mm_day": "Sum of rainfall × positive intersection area / sum of valid intersection area in UTM 48S.",
+    "rainfall_all_touched_mean_mm_day": "Arithmetic mean of valid pixels in rasterio all_touched=True mask in the input CRS.",
+    "geometry": "Cells from all affine corners; segmentize geographic edges then project and intersect.",
+    "max_geographic_segment_degrees": 0.001,
+    "coverage_fraction": "Valid positive intersection area / full boundary area.",
+    "raster_overlap_fraction": "Total positive intersection area / full boundary area.",
+    "pixel_counts": "Both counts refer to positive-area intersections, not edge-only all-touched pixels.",
+    "invalid_values": "Raster mask, NoData and non-finite values are excluded per day; no imputation.",
+    "area_roundoff_tolerance": 1e-09
+  },
+  "coverage": {
+    "min_daily_fraction": 0.9999999999999898,
+    "max_daily_fraction": 1.0,
+    "districts_with_incomplete_daily_coverage": 0,
+    "missing_weighted_district_days": 0,
+    "missing_all_touched_district_days": 0
+  },
+  "method_comparison": {
+    "paired_rows": 345760,
+    "weighted_minus_all_touched_mean_mm_day": -0.015013316315926208,
+    "mean_absolute_difference_mm_day": 0.2312304010357084,
+    "max_absolute_difference_mm_day": 9.47128285597325
+  },
+  "limitations": [
+    "Kandidat retrospektif DAILY_RNL; bukan pemantauan real-time atau prakiraan.",
+    "Tanggal band tidak membuktikan interval hari WIB atau ketersediaan versi saat cutoff H+1.",
+    "Pseudo-absence Stage 4 dipilih sebagian dengan ambang hujan; tidak ada persetujuan fitur ML.",
+    "Resolusi ~0,05 derajat tidak mengungkap variasi hujan di dalam piksel.",
+    "Satu snapshot batas Stage 4 dipakai untuk seluruh periode; kesetaraan historis belum diverifikasi.",
+    "Cakupan dan jumlah piksel adalah QA, bukan prediktor. Nilai parsial tidak diimputasi."
+  ]
+}

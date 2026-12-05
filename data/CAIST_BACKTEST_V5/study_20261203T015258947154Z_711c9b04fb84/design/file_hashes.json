@@ -1,0 +1,15 @@
+{
+  "control_period_inventory.csv": "2e9061c511cab0b2bd7acf878bcc019eb41b3e995bbb70419c49b05e8eb6342c",
+  "control_strata.csv": "ab58a9caf49e1806d43a50c072235e3a0533a272ea58225318589584dd0d59a9",
+  "crosswalk_mir.csv": "db1786af693ec7f6ed9d3981530b456fc7154de0d2194669c1cd75f93c68077c",
+  "crosswalk_voronoi.csv": "ca0000998d2e82135a5eacf18897defac9aec00c7974f1b40ecf3d42399f2ee6",
+  "design_metadata.json": "b9c04752f8d8d1ea604c7473e42c9b806c4e4461876b5290d85bd36f7226413a",
+  "district_roster.json": "e2917d13b8d1ff7eedaefd328b44052dfcca3cd3f167c1338dc44af3cbf0ec60",
+  "documentary_reporting_inventory.csv": "978e6a927e0b351739909a81f7eab4796200d62aa6f59f55dc75ceeda54de467",
+  "event_inventory.csv": "357cfd8a344a02b5c525e4e118be7f822f90abc8708eacc80d0d3bd928ef1305",
+  "grid_nodes.csv": "ec8283b9f352271ab92c1049e11d0c8ff326ce18e5391aabe0926e364c2b444d",
+  "input_hashes.json": "56da963b763e922ef2b97ac673b45641d2ecddf5355f1dd162d471dda84f74eb",
+  "protocol.md": "77c07577b4a02e04aa81f1254e041683a3e222518ed4c272150bb39d6b6870ba",
+  "request_plan.json": "bee5cbe0b8e5016b8cf2e8d39aff66505bcaeb61e2c21fa4593baa31d7415760",
+  "sample_selection_audit.csv": "486a2ec9121ef312149242308c09a03e82de26a66ccda22b08ea046f1519479e"
+}

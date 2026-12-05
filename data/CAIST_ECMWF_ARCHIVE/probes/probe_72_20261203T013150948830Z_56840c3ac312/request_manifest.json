@@ -1,0 +1,34 @@
+[
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-03T01:31:52.046203Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_001.json",
+        "raw_sha256": "1c0d6864bbbacd4e34ecaf37404e161e71cc118a30666d486e9bafcf3d03f033",
+        "requested_at_utc": "2026-12-03T01:31:50.948830Z",
+        "responded_at_utc": "2026-12-03T01:31:52.046203Z"
+      }
+    ],
+    "batch": 1,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "node_ids": [
+      "O1280:1181:1418"
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan",
+      "forecast_hours": 72,
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-6.92442869",
+      "longitude": "107.60539629",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "Asia/Jakarta"
+    }
+  }
+]

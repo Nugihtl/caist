@@ -1,0 +1,35 @@
+{
+  "cell_selection": "nearest",
+  "design_manifest_sha256": "8054a88976f553a9e3ffc7bf80478378d331ca087fe440c6d0edaadc88772c46",
+  "districts": {
+    "32.04.08": "Bojongsoang",
+    "32.04.12": "Dayeuhkolot",
+    "32.04.15": "Pangalengan",
+    "32.04.16": "Arjasari",
+    "32.04.17": "Cimaung",
+    "32.04.32": "Baleendah",
+    "32.04.37": "Soreang",
+    "32.04.38": "Pasirjambu",
+    "32.04.39": "Ciwidey",
+    "32.04.44": "Cangkuang"
+  },
+  "elevation_configuration": "nan",
+  "expected_timestamps": 73,
+  "initialization_provenance": "official Single Runs API run parameter",
+  "kind": "single_run",
+  "mir_source_revision": "a6aa934934a757a03e3399b8593a24598466e7d5",
+  "model": "ecmwf_ifs",
+  "model_grid_version": "O1280",
+  "model_initialization_utc": "2025-12-03T00:00:00Z",
+  "retrieval_completed_at_utc": "2026-12-03T01:57:03.033399Z",
+  "retrieval_started_at_utc": "2026-12-03T01:56:56.875338Z",
+  "run_parameter": "2025-12-03T00:00",
+  "schema_version": 1,
+  "snapshot_id": "run_2025-12-03",
+  "source_endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+  "study_id": "study_20261203T015258947154Z_711c9b04fb84",
+  "variables": [
+    "precipitation",
+    "temperature_2m"
+  ]
+}

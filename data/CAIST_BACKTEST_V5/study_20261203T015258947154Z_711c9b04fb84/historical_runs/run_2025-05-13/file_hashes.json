@@ -1,0 +1,11 @@
+{
+  "crosswalk_mir.csv": "0fc340401525aa9802a7d8fb882c43ca49cc19b8ec729a4dc003ab8dc5893f3b",
+  "crosswalk_voronoi.csv": "5ddf44304c376723617227657070e250dadc18db0247356716315d748845de9d",
+  "district_hourly.csv": "b0a150f81ae9b8aa40db658188c05aa293e1cac423505262b5f2b06ca890fce6",
+  "grid_hourly.csv": "24c33fe08a995d11da488d434e2efb8204f1048ecff587afc2954b5209c28fd6",
+  "grid_nodes.csv": "ea5a05c672865b9f8866af37bbd568222180abaf3f165a61a01d841e60a9ff6b",
+  "metadata.json": "30206019339b0cc214caa34003bf6efffe8c3b79ac4ddf771bd077b469dc93d0",
+  "quality.json": "d085e47b1544e651ff280afbd2639da993a08d9ba0be4fea6e1701334068f923",
+  "raw/batch_001.json": "ab9feb7245d05d97bd4d84549ee99d5f9beae43258debd95ddd46daeca53894e",
+  "request_manifest.json": "bd73c06850b1898885948c54ac58e5a8eb82636b399fb7944a83c6778a56dec1"
+}

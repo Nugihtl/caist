@@ -2,6 +2,11 @@
     "use strict";
 
     var statusNode = document.getElementById("map-status");
+    var hasBridge = typeof QWebChannel !== "undefined" && window.qt && qt.webChannelTransport;
+    if (hasBridge) {
+        document.body.classList.add("caist-embedded");
+    }
+
     function report(message) {
         statusNode.textContent = message;
         if (window.caistBridge) {
@@ -12,7 +17,7 @@
     if (typeof L === "undefined") {
         var leafletError = "Leaflet lokal tidak termuat. Periksa file map/vendor dan konfigurasi WebEngine.";
         report(leafletError);
-        if (typeof QWebChannel !== "undefined" && window.qt && qt.webChannelTransport) {
+        if (hasBridge) {
             new QWebChannel(qt.webChannelTransport, function (channel) {
                 channel.objects.caistBridge.reportStatus(leafletError);
             });
@@ -25,6 +30,30 @@
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
+
+    var mapNode = map.getContainer();
+    var initialFitPending = false;
+    var resizeFrame = 0;
+
+    function scheduleSizeRefresh() {
+        if (resizeFrame) {
+            return;
+        }
+        resizeFrame = window.requestAnimationFrame(function () {
+            resizeFrame = 0;
+            if (document.hidden || !mapNode.clientWidth || !mapNode.clientHeight) {
+                return;
+            }
+            map.invalidateSize({animate: false, debounceMoveend: true});
+            if (initialFitPending) {
+                initialFitPending = false;
+                fitToData();
+            }
+        });
+    }
+
+    new ResizeObserver(scheduleSizeRefresh).observe(mapNode);
+    document.addEventListener("visibilitychange", scheduleSizeRefresh);
 
     function popupContent(properties, keys) {
         var root = document.createElement("div");
@@ -98,7 +127,8 @@
 
         if (Object.keys(overlays).length) {
             L.control.layers(null, overlays, {collapsed: false}).addTo(map);
-            fitToData();
+            initialFitPending = true;
+            scheduleSizeRefresh();
         }
         addLegend();
         var b = payload.boundaries;
@@ -125,7 +155,9 @@
     });
     new FitControl({position: "topleft"}).addTo(map);
 
-    if (typeof QWebChannel === "undefined" || !window.qt || !qt.webChannelTransport) {
+    window.caistMap = {map: map, fitToData: fitToData, scheduleSizeRefresh: scheduleSizeRefresh};
+
+    if (!hasBridge) {
         report("Bridge data peta desktop tidak tersedia.");
         return;
     }
@@ -139,6 +171,4 @@
             }
         });
     });
-
-    window.caistMap = {map: map, fitToData: fitToData};
 })();

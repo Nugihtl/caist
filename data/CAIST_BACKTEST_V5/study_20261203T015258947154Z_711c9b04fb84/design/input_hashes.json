@@ -1,0 +1,14 @@
+{
+  "data/caist_chirps_v3_daily_rnl_2024.tif": "a932cafcfa2ec125c83404054a971dcb4a7ded84b105d697ef3296974f80ee2c",
+  "data/caist_chirps_v3_daily_rnl_2025.tif": "3a0f86e9177bdefd84e3ffe63a195ee2444a7720f62ad561f12285219bf4670b",
+  "data/caist_chirps_v3_daily_rnl_2026.tif": "85e42f114bee10c5a5c317928930de35d3d09fb77fec939f336dffd0e5f91404",
+  "data/dibi_banjir_jawa_barat_2015_2026.csv": "86ede23d7c4fae008394c257b5fcd05910dc8d64f588e9bb77e7e4b2bec2a178",
+  "data/processed/audit_bnpb_tidak_tercocok.csv": "4124a9fd8e07f7c708330649217355644bc9b73bc8a7bcd73a1e759a58a1075f",
+  "data/processed/chirps/chirps_kecamatan_harian_candidate.csv": "b8e53def767148050ca1c54a7cfe9b9013aad68a833203d4b409bd1b2626bb08",
+  "data/processed/chirps/chirps_processing_metadata.json": "e7f966d776a736c057dbf4762607506a8d7aae6d84bac277a9b8d0b4a6d6139e",
+  "data/processed/fitur_spasial_kecamatan.csv": "9e5621671ab241fdc8b6de749c1fa7c0a0cf93d40b73051d1b6aaa0d3826be2a",
+  "data/processed/kejadian_banjir_kecamatan_harian.csv": "0d311c21ea6c049988fca5145719eaf326235c69519817690da94c41c2965137",
+  "data/processed/laporan_validasi_stage4.json": "3707b83b5218478040942a9af0ec0bd065fdd1807c0e307c448a40c355ddd94b",
+  "data/processed/spatial/batas_kecamatan_bandung_raya.geojson": "ededa80bff6222e6f5eb9d5d7c39c1a274843786138025793f1f0dbb7cd6763e",
+  "docs/ecmwf_backtesting_v5.md": "77c07577b4a02e04aa81f1254e041683a3e222518ed4c272150bb39d6b6870ba"
+}

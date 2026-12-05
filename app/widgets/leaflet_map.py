@@ -4,14 +4,36 @@ from __future__ import annotations
 
 import json
 
-from PySide6.QtCore import QObject, Qt, QUrl, QTimer, Signal, Slot
+from PySide6.QtCore import QObject, QSize, Qt, QUrl, QTimer, Signal, Slot
 from PySide6.QtWebChannel import QWebChannel
 from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineSettings
 from PySide6.QtWebEngineWidgets import QWebEngineView
-from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from config.settings import MAP_FILE
 from src.gis.map_data import load_map_payload
+
+
+MAP_MIN_HEIGHT = 420
+MAP_PREFERRED_HEIGHT = 480
+
+
+class _MapView(QWebEngineView):
+    def __init__(self, parent: QWidget) -> None:
+        super().__init__(parent)
+        self._preferred_height = MAP_PREFERRED_HEIGHT
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        self.setMinimumHeight(MAP_MIN_HEIGHT)
+
+    def sizeHint(self) -> QSize:
+        return QSize(super().sizeHint().width(), self._preferred_height)
+
+    def set_compact(self, compact: bool) -> None:
+        height = MAP_MIN_HEIGHT if compact else MAP_PREFERRED_HEIGHT
+        if self._preferred_height != height or self.minimumHeight() != height:
+            self._preferred_height = height
+            self.setMinimumHeight(height)
+            self.updateGeometry()
 
 
 class _MapBridge(QObject):
@@ -50,12 +72,13 @@ class LeafletMapWidget(QWidget):
 
         self._loading_message = "Memuat peta lokal..."
         self._map_reported = False
+        self._page_loaded = False
         self.status_label = QLabel(self._loading_message)
+        self.status_label.setObjectName("leafletStatus")
         self.status_label.setWordWrap(True)
         self.status_label.setTextFormat(Qt.TextFormat.PlainText)
-        layout.addWidget(self.status_label)
 
-        self.view = QWebEngineView(self)
+        self.view = _MapView(self)
         self.map_page = _MapPage(self.view)
         self.view.setPage(self.map_page)
         self.map_page.consoleError.connect(self._on_map_status)
@@ -72,6 +95,7 @@ class LeafletMapWidget(QWidget):
         self.channel.registerObject("caistBridge", self.bridge)
         self.map_page.setWebChannel(self.channel)
         layout.addWidget(self.view, stretch=1)
+        layout.addWidget(self.status_label)
 
         if MAP_FILE.is_file():
             self.view.setUrl(QUrl.fromLocalFile(str(MAP_FILE.resolve())))
@@ -79,11 +103,22 @@ class LeafletMapWidget(QWidget):
         else:
             self.status_label.setText(f"Halaman peta tidak ditemukan: {MAP_FILE}")
 
+    def set_compact(self, compact: bool) -> None:
+        """Let the Dashboard use the 420 px floor on shorter displays."""
+        self.view.set_compact(compact)
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        if self._page_loaded:
+            # A stacked page can be shown again without a browser resize event.
+            self.map_page.runJavaScript("window.caistMap?.scheduleSizeRefresh()")
+
     def _on_map_status(self, message: str) -> None:
         self._map_reported = True
         self.status_label.setText(message)
 
     def _on_load_finished(self, succeeded: bool) -> None:
+        self._page_loaded = succeeded
         if not succeeded:
             self._on_map_status("Halaman peta gagal dimuat. Periksa file HTML dan resource lokal.")
 

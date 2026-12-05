@@ -1,0 +1,19 @@
+{
+  "district_records": 0,
+  "expected_district_records": 292,
+  "expected_grid_records": 876,
+  "first_valid_time_utc": null,
+  "fully_future_precipitation_periods": 0,
+  "grid_records": 0,
+  "issues": [
+    "Batch 1: no HTTP 200 response"
+  ],
+  "last_valid_time_utc": null,
+  "null_district_values": {},
+  "null_grid_values": {},
+  "parsed_nodes": 0,
+  "requested_nodes": 6,
+  "snapshot_content_fingerprint": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "time_axes_consistent": false,
+  "valid_timestamps": 0
+}

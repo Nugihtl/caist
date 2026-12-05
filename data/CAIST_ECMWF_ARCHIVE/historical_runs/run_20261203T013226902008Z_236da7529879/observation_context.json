@@ -1,0 +1,37 @@
+{
+  "chirps_band": 338,
+  "chirps_band_name": "20251204_precipitation",
+  "chirps_source_tiff": "data/caist_chirps_v3_daily_rnl_2025.tif",
+  "chirps_variant": "CHIRPS v3 DAILY_RNL",
+  "comparison_day_convention": "UTC date (07:00–07:00 WIB); local TIFF does not certify cutoff",
+  "districts": [
+    {
+      "chirps_coverage": 0.999999999999998,
+      "chirps_mm": 53.2343483829777,
+      "dibi_parent_code": "32.04",
+      "dibi_parent_date_ids": [
+        "1b303c62-faa6-4b9c-ac60-3c4fa6ae2e0e"
+      ],
+      "district_code": "32.04.38",
+      "district_flood_source": "bnpb_banjir_bandung.xlsx",
+      "district_flood_source_rows": "15",
+      "district_name": "Pasirjambu",
+      "event_date": "2025-12-04"
+    },
+    {
+      "chirps_coverage": 1.0,
+      "chirps_mm": 45.1964671051473,
+      "dibi_parent_code": "32.04",
+      "dibi_parent_date_ids": [
+        "1b303c62-faa6-4b9c-ac60-3c4fa6ae2e0e"
+      ],
+      "district_code": "32.04.39",
+      "district_flood_source": "bnpb_banjir_bandung.xlsx",
+      "district_flood_source_rows": "15",
+      "district_name": "Ciwidey",
+      "event_date": "2025-12-04"
+    }
+  ],
+  "event_date": "2025-12-04",
+  "flood_record_scope": "Processed district flood record plus parent-date DIBI corroboration; not onset"
+}

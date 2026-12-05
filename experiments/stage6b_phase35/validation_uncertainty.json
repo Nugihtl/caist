@@ -1,0 +1,816 @@
+{
+  "experiment": "stage6b_phase35_frozen_calendar_proxy_validation_only",
+  "validation_target_dates": [
+    "2023-01-04",
+    "2024-12-28"
+  ],
+  "test_labels_accessed": false,
+  "models_refitted": false,
+  "preflight": {
+    "absolute_metric_tolerance": 1e-12,
+    "phase3_report_sha256": "8a68a16dc94ca624bf4d6bdd1e3c3b8462d4ef66aedf24a1e9a9bdb72610a7cc",
+    "dataset_sha256": "cea217f817d6b20650cf45af4656741a56ffb6c9d2d15925d8fe3626effaeae3",
+    "binary_keys_sha256": "e658b09f4122827a9c907e98d84a1ba79a183b6bc25e184d5aac65e55d01a348",
+    "coverage": {
+      "reported_event": 94,
+      "pseudo_absence_hydro": 25622,
+      "unknown_no_report": 32284,
+      "missing_target_date": 0,
+      "end_of_series": 0,
+      "boundary_change": 0,
+      "candidates": 58000,
+      "evaluated": 25716,
+      "unavailable": 0,
+      "missing_calendar_values": 0,
+      "unique_positive_dates": 36
+    },
+    "calendar_dates": 725,
+    "dates_without_binary_observations": 299
+  },
+  "point_estimates": {
+    "constant_ap": 0.0036553118680976823,
+    "logistic_ap": 0.044451372742663135,
+    "constant_brier": 0.00365053912011071,
+    "logistic_brier": 0.0037582072128969613,
+    "delta_ap": 0.04079606087456545,
+    "delta_brier": 0.00010766809278625134
+  },
+  "interval_method": "paired moving-block bootstrap, linear percentile quantiles [0.025, 0.975]",
+  "bootstrap": {
+    "stratified_7d": {
+      "block_days": 7,
+      "stratified_by_year_quarter": true,
+      "repetitions": 10000,
+      "seed_components": [
+        20260305,
+        7,
+        1
+      ],
+      "confidence_intervals_95": {
+        "constant_ap": [
+          0.0020842056330295923,
+          0.006013378768023404
+        ],
+        "logistic_ap": [
+          0.011664825461340293,
+          0.12383737529749456
+        ],
+        "delta_ap": [
+          0.008998853590453597,
+          0.11934430824722929
+        ],
+        "constant_brier": [
+          0.0021001272947673323,
+          0.0059775458654166315
+        ],
+        "logistic_brier": [
+          0.002300383207728483,
+          0.0059301470930023205
+        ],
+        "delta_brier": [
+          -0.00015987232880307144,
+          0.00031590139927995073
+        ]
+      },
+      "ap_informative_repetitions": 10000,
+      "ap_noninformative_repetitions": 0,
+      "ap_noninformative_percent": 0.0,
+      "ap_intervals_conditioned_on_both_classes": true,
+      "brier_nonempty_repetitions": 10000,
+      "brier_empty_percent": 0.0,
+      "invalid_breakdown": {
+        "without_positive_only": 0,
+        "without_pseudo_absence_only": 0,
+        "empty": 0
+      }
+    },
+    "stratified_1d": {
+      "block_days": 1,
+      "stratified_by_year_quarter": true,
+      "repetitions": 10000,
+      "seed_components": [
+        20260305,
+        1,
+        1
+      ],
+      "confidence_intervals_95": {
+        "constant_ap": [
+          0.0022421399010658393,
+          0.005352371918944824
+        ],
+        "logistic_ap": [
+          0.013011874123521,
+          0.10866676629000141
+        ],
+        "delta_ap": [
+          0.010150439321775975,
+          0.10557765809575177
+        ],
+        "constant_brier": [
+          0.002255981272891056,
+          0.005325245713734032
+        ],
+        "logistic_brier": [
+          0.002441452096831014,
+          0.005330331427462072
+        ],
+        "delta_brier": [
+          -5.327369178112919e-05,
+          0.00025707087500204606
+        ]
+      },
+      "ap_informative_repetitions": 10000,
+      "ap_noninformative_repetitions": 0,
+      "ap_noninformative_percent": 0.0,
+      "ap_intervals_conditioned_on_both_classes": true,
+      "brier_nonempty_repetitions": 10000,
+      "brier_empty_percent": 0.0,
+      "invalid_breakdown": {
+        "without_positive_only": 0,
+        "without_pseudo_absence_only": 0,
+        "empty": 0
+      }
+    },
+    "stratified_14d": {
+      "block_days": 14,
+      "stratified_by_year_quarter": true,
+      "repetitions": 10000,
+      "seed_components": [
+        20260305,
+        14,
+        1
+      ],
+      "confidence_intervals_95": {
+        "constant_ap": [
+          0.0019146110403776245,
+          0.006047813366265232
+        ],
+        "logistic_ap": [
+          0.011374658690928763,
+          0.10987235319661878
+        ],
+        "delta_ap": [
+          0.008519562448020311,
+          0.10669456364569231
+        ],
+        "constant_brier": [
+          0.0019327665803274786,
+          0.00601152689554905
+        ],
+        "logistic_brier": [
+          0.002108197813817366,
+          0.006022770794032583
+        ],
+        "delta_brier": [
+          -0.00011247457628966125,
+          0.0003270779260514949
+        ]
+      },
+      "ap_informative_repetitions": 10000,
+      "ap_noninformative_repetitions": 0,
+      "ap_noninformative_percent": 0.0,
+      "ap_intervals_conditioned_on_both_classes": true,
+      "brier_nonempty_repetitions": 10000,
+      "brier_empty_percent": 0.0,
+      "invalid_breakdown": {
+        "without_positive_only": 0,
+        "without_pseudo_absence_only": 0,
+        "empty": 0
+      }
+    },
+    "stratified_28d": {
+      "block_days": 28,
+      "stratified_by_year_quarter": true,
+      "repetitions": 10000,
+      "seed_components": [
+        20260305,
+        28,
+        1
+      ],
+      "confidence_intervals_95": {
+        "constant_ap": [
+          0.0019492896080786906,
+          0.00606790407684608
+        ],
+        "logistic_ap": [
+          0.015700646818260413,
+          0.10384294497980229
+        ],
+        "delta_ap": [
+          0.012412315661341574,
+          0.10096357564528963
+        ],
+        "constant_brier": [
+          0.001966988366384724,
+          0.006031352973868157
+        ],
+        "logistic_brier": [
+          0.002085724325987626,
+          0.00610304764433791
+        ],
+        "delta_brier": [
+          -2.494863474947935e-05,
+          0.00023371377050306348
+        ]
+      },
+      "ap_informative_repetitions": 10000,
+      "ap_noninformative_repetitions": 0,
+      "ap_noninformative_percent": 0.0,
+      "ap_intervals_conditioned_on_both_classes": true,
+      "brier_nonempty_repetitions": 10000,
+      "brier_empty_percent": 0.0,
+      "invalid_breakdown": {
+        "without_positive_only": 0,
+        "without_pseudo_absence_only": 0,
+        "empty": 0
+      }
+    },
+    "unstratified_7d": {
+      "block_days": 7,
+      "stratified_by_year_quarter": false,
+      "repetitions": 10000,
+      "seed_components": [
+        20260305,
+        7,
+        0
+      ],
+      "confidence_intervals_95": {
+        "constant_ap": [
+          0.0018779316793281504,
+          0.006221709001089852
+        ],
+        "logistic_ap": [
+          0.010792209241538418,
+          0.1313650849292645
+        ],
+        "delta_ap": [
+          0.008040888335260494,
+          0.1271147822178793
+        ],
+        "constant_brier": [
+          0.0018965703551150704,
+          0.006183131999385965
+        ],
+        "logistic_brier": [
+          0.0020554889484572397,
+          0.006163063613391227
+        ],
+        "delta_brier": [
+          -0.00016606598120201882,
+          0.0003180394321117151
+        ]
+      },
+      "ap_informative_repetitions": 10000,
+      "ap_noninformative_repetitions": 0,
+      "ap_noninformative_percent": 0.0,
+      "ap_intervals_conditioned_on_both_classes": true,
+      "brier_nonempty_repetitions": 10000,
+      "brier_empty_percent": 0.0,
+      "invalid_breakdown": {
+        "without_positive_only": 0,
+        "without_pseudo_absence_only": 0,
+        "empty": 0
+      }
+    }
+  },
+  "decision": {
+    "predefined_ap_robustness_designs": [
+      "stratified_7d",
+      "stratified_14d",
+      "stratified_28d",
+      "unstratified_7d"
+    ],
+    "all_required_delta_ap_lower_bounds_positive": true
+  },
+  "leave_one_positive_date_out": {
+    "by_date": [
+      {
+        "omitted_date": "2023-03-17",
+        "removed_positives": 3,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035390658421809978,
+        "logistic_ap": 0.044605464227267286,
+        "delta_ap": 0.041066398385086286,
+        "constant_brier": 0.003535824271930766,
+        "logistic_brier": 0.0036532334193173518,
+        "delta_brier": 0.00011740914738658575,
+        "change_in_delta_ap": 0.0002703375105208364,
+        "change_in_delta_brier": 9.741054600334413e-06
+      },
+      {
+        "omitted_date": "2023-03-20",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.04455205062304502,
+        "delta_ap": 0.04093548441655076,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.00372291768751423,
+        "delta_brier": 0.00011061387612412276,
+        "change_in_delta_ap": 0.00013942354198531043,
+        "change_in_delta_brier": 2.9457833378714222e-06
+      },
+      {
+        "omitted_date": "2023-03-23",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 43,
+        "constant_ap": 0.0035838105254956953,
+        "logistic_ap": 0.04487322640103917,
+        "delta_ap": 0.041289415875543474,
+        "constant_brier": 0.0035799795840184587,
+        "logistic_brier": 0.00369033356190333,
+        "delta_brier": 0.00011035397788487127,
+        "change_in_delta_ap": 0.0004933550009780241,
+        "change_in_delta_brier": 2.6858850986199306e-06
+      },
+      {
+        "omitted_date": "2023-03-26",
+        "removed_positives": 3,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035390658421809978,
+        "logistic_ap": 0.04485144718853808,
+        "delta_ap": 0.04131238134635708,
+        "constant_brier": 0.003535824271930766,
+        "logistic_brier": 0.0036506115392823694,
+        "delta_brier": 0.0001147872673516034,
+        "change_in_delta_ap": 0.0005163204717916273,
+        "change_in_delta_brier": 7.119174565352066e-06
+      },
+      {
+        "omitted_date": "2023-04-12",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.044611031689084,
+        "delta_ap": 0.04099446548258974,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.0037210417098312507,
+        "delta_brier": 0.00010873789844114334,
+        "change_in_delta_ap": 0.00019840460802428989,
+        "change_in_delta_brier": 1.0698056548920018e-06
+      },
+      {
+        "omitted_date": "2023-04-26",
+        "removed_positives": 6,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0034227926876701674,
+        "logistic_ap": 0.04558547578432657,
+        "delta_ap": 0.042162683096656405,
+        "constant_brier": 0.003421082652491036,
+        "logistic_brier": 0.0035310897495939046,
+        "delta_brier": 0.00011000709710286879,
+        "change_in_delta_ap": 0.0013666222220909546,
+        "change_in_delta_brier": 2.3390043166174497e-06
+      },
+      {
+        "omitted_date": "2023-04-27",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.0448261288082101,
+        "delta_ap": 0.0412483112769042,
+        "constant_brier": 0.003574065528779116,
+        "logistic_brier": 0.0036824399663708913,
+        "delta_brier": 0.00010837443759177537,
+        "change_in_delta_ap": 0.0004522504023387469,
+        "change_in_delta_brier": 7.06344805524034e-07
+      },
+      {
+        "omitted_date": "2023-05-03",
+        "removed_positives": 3,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035390658421809978,
+        "logistic_ap": 0.045077198171509875,
+        "delta_ap": 0.041538132329328875,
+        "constant_brier": 0.003535824271930766,
+        "logistic_brier": 0.0036439773575018615,
+        "delta_brier": 0.0001081530855710955,
+        "change_in_delta_ap": 0.0007420714547634252,
+        "change_in_delta_brier": 4.849927848441654e-07
+      },
+      {
+        "omitted_date": "2023-05-06",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.04467642454233806,
+        "delta_ap": 0.0410598583358438,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.0037200541033062693,
+        "delta_brier": 0.00010775029191616202,
+        "change_in_delta_ap": 0.00026379746127835196,
+        "change_in_delta_brier": 8.219912991068445e-08
+      },
+      {
+        "omitted_date": "2023-05-08",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.044952020529592004,
+        "delta_ap": 0.0413742029982861,
+        "constant_brier": 0.003574065528779116,
+        "logistic_brier": 0.0036818027588502284,
+        "delta_brier": 0.00010773723007111245,
+        "change_in_delta_ap": 0.0005781421237206485,
+        "change_in_delta_brier": 6.913728486110729e-08
+      },
+      {
+        "omitted_date": "2023-05-09",
+        "removed_positives": 4,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035003111387678903,
+        "logistic_ap": 0.04551888687023011,
+        "delta_ap": 0.04201857573146222,
+        "constant_brier": 0.0034975800404980304,
+        "logistic_brier": 0.003605297107016021,
+        "delta_brier": 0.00010771706651799056,
+        "change_in_delta_ap": 0.0012225148568967698,
+        "change_in_delta_brier": 4.8973731739225534e-08
+      },
+      {
+        "omitted_date": "2023-06-16",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.04526554473607406,
+        "delta_ap": 0.041687727204768155,
+        "constant_brier": 0.0035740655287791164,
+        "logistic_brier": 0.0036809645071168356,
+        "delta_brier": 0.00010689897833771923,
+        "change_in_delta_ap": 0.0008916663302027047,
+        "change_in_delta_brier": -7.691144485321051e-07
+      },
+      {
+        "omitted_date": "2023-11-26",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.044774077539940914,
+        "delta_ap": 0.04119626000863501,
+        "constant_brier": 0.003574065528779116,
+        "logistic_brier": 0.003684168415698021,
+        "delta_brier": 0.00011010288691890502,
+        "change_in_delta_ap": 0.0004001991340695579,
+        "change_in_delta_brier": 2.4347941326536768e-06
+      },
+      {
+        "omitted_date": "2023-12-01",
+        "removed_positives": 5,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0034615534207148692,
+        "logistic_ap": 0.045177870307928886,
+        "delta_ap": 0.041716316887214014,
+        "constant_brier": 0.0034593328341338313,
+        "logistic_brier": 0.003574838724942414,
+        "delta_brier": 0.00011550589080858284,
+        "change_in_delta_ap": 0.000920256012648564,
+        "change_in_delta_brier": 7.837798022331498e-06
+      },
+      {
+        "omitted_date": "2023-12-05",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.04459063967512703,
+        "delta_ap": 0.04097407346863277,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.0037218529563831856,
+        "delta_brier": 0.00010954914499307833,
+        "change_in_delta_ap": 0.00017801259406732134,
+        "change_in_delta_brier": 1.8810522068269872e-06
+      },
+      {
+        "omitted_date": "2023-12-25",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.044216403135141226,
+        "delta_ap": 0.04063858560383532,
+        "constant_brier": 0.0035740655287791164,
+        "logistic_brier": 0.0036893236077108395,
+        "delta_brier": 0.00011525807893172316,
+        "change_in_delta_ap": -0.00015747527073012996,
+        "change_in_delta_brier": 7.5899861454718255e-06
+      },
+      {
+        "omitted_date": "2024-01-06",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.04374745486629962,
+        "delta_ap": 0.040169637334993714,
+        "constant_brier": 0.0035740655287791164,
+        "logistic_brier": 0.003691703334191192,
+        "delta_brier": 0.00011763780541207544,
+        "change_in_delta_ap": -0.0006264235395717355,
+        "change_in_delta_brier": 9.9697126258241e-06
+      },
+      {
+        "omitted_date": "2024-01-07",
+        "removed_positives": 5,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0034615534207148692,
+        "logistic_ap": 0.04232127442362818,
+        "delta_ap": 0.03885972100291331,
+        "constant_brier": 0.0034593328341338313,
+        "logistic_brier": 0.003592380352432412,
+        "delta_brier": 0.00013304751829858056,
+        "change_in_delta_ap": -0.0019363398716521416,
+        "change_in_delta_brier": 2.5379425512329218e-05
+      },
+      {
+        "omitted_date": "2024-01-08",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.043516609013499886,
+        "delta_ap": 0.03993879148219398,
+        "constant_brier": 0.003574065528779116,
+        "logistic_brier": 0.003692060996542518,
+        "delta_brier": 0.00011799546776340188,
+        "change_in_delta_ap": -0.0008572693923714694,
+        "change_in_delta_brier": 1.0327374977150538e-05
+      },
+      {
+        "omitted_date": "2024-01-09",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.043516609013499886,
+        "delta_ap": 0.03993879148219398,
+        "constant_brier": 0.003574065528779116,
+        "logistic_brier": 0.0036922333977899473,
+        "delta_brier": 0.00011816786901083136,
+        "change_in_delta_ap": -0.0008572693923714694,
+        "change_in_delta_brier": 1.0499776224580024e-05
+      },
+      {
+        "omitted_date": "2024-01-11",
+        "removed_positives": 8,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0033452621751983817,
+        "logistic_ap": 0.040401284598252,
+        "delta_ap": 0.037056022423053614,
+        "constant_brier": 0.0033445733619808502,
+        "logistic_brier": 0.00349557246196985,
+        "delta_brier": 0.0001509990999889999,
+        "change_in_delta_ap": -0.003740038451511836,
+        "change_in_delta_brier": 4.3331007202748566e-05
+      },
+      {
+        "omitted_date": "2024-02-01",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.02190972539575305,
+        "delta_ap": 0.018331907864447147,
+        "constant_brier": 0.003574065528779116,
+        "logistic_brier": 0.003694409953296875,
+        "delta_brier": 0.00012034442451775915,
+        "change_in_delta_ap": -0.022464153010118303,
+        "change_in_delta_brier": 1.2676331731507808e-05
+      },
+      {
+        "omitted_date": "2024-02-17",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.04398523520173106,
+        "delta_ap": 0.0403686689952368,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.0037258044477324415,
+        "delta_brier": 0.00011350063634233418,
+        "change_in_delta_ap": -0.00042739187932865075,
+        "change_in_delta_brier": 5.832543556082842e-06
+      },
+      {
+        "omitted_date": "2024-03-05",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.04427640042776009,
+        "delta_ap": 0.04065983422126583,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.0037243629154958373,
+        "delta_brier": 0.00011205910410572997,
+        "change_in_delta_ap": -0.00013622665329961897,
+        "change_in_delta_brier": 4.391011319478631e-06
+      },
+      {
+        "omitted_date": "2024-03-06",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035778175313059034,
+        "logistic_ap": 0.044176016248149555,
+        "delta_ap": 0.04059819871684365,
+        "constant_brier": 0.0035740655287791164,
+        "logistic_brier": 0.0036903149580611518,
+        "delta_brier": 0.00011624942928203539,
+        "change_in_delta_ap": -0.00019786215772180094,
+        "change_in_delta_brier": 8.581336495784055e-06
+      },
+      {
+        "omitted_date": "2024-03-24",
+        "removed_positives": 2,
+        "removed_pseudo_absences": 12,
+        "constant_ap": 0.0035794879775892926,
+        "logistic_ap": 0.04475912071459513,
+        "delta_ap": 0.04117963273700584,
+        "constant_brier": 0.0035757139721584114,
+        "logistic_brier": 0.003687708294021187,
+        "delta_brier": 0.00011199432186277582,
+        "change_in_delta_ap": 0.00038357186244038916,
+        "change_in_delta_brier": 4.3262290765244855e-06
+      },
+      {
+        "omitted_date": "2024-03-27",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.04458780178250711,
+        "delta_ap": 0.04097123557601285,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.003722185755873155,
+        "delta_brier": 0.0001098819444830478,
+        "change_in_delta_ap": 0.00017517470144740033,
+        "change_in_delta_brier": 2.2138516967964636e-06
+      },
+      {
+        "omitted_date": "2024-04-23",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.04462406532956193,
+        "delta_ap": 0.04100749912306767,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.0037204517328876707,
+        "delta_brier": 0.00010814792149756343,
+        "change_in_delta_ap": 0.0002114382485022201,
+        "change_in_delta_brier": 4.798287113120907e-07
+      },
+      {
+        "omitted_date": "2024-05-04",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 67,
+        "constant_ap": 0.0036260137242669992,
+        "logistic_ap": 0.04469184836771653,
+        "delta_ap": 0.04106583464344953,
+        "constant_brier": 0.0036216268876710415,
+        "logistic_brier": 0.003729637427168278,
+        "delta_brier": 0.00010801053949723635,
+        "change_in_delta_ap": 0.00026977376888408233,
+        "change_in_delta_brier": 3.424467109850067e-07
+      },
+      {
+        "omitted_date": "2024-09-09",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.04486494483102502,
+        "delta_ap": 0.04124837862453076,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.003719556211871149,
+        "delta_brier": 0.00010725240048104151,
+        "change_in_delta_ap": 0.00045231774996531277,
+        "change_in_delta_brier": -4.156923052098249e-07
+      },
+      {
+        "omitted_date": "2024-09-11",
+        "removed_positives": 5,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0034615534207148692,
+        "logistic_ap": 0.04660234232937092,
+        "delta_ap": 0.043140788908656046,
+        "constant_brier": 0.0034593328341338313,
+        "logistic_brier": 0.003564946497470576,
+        "delta_brier": 0.00010561366333674454,
+        "change_in_delta_ap": 0.0023447280340905957,
+        "change_in_delta_brier": -2.0544294495068033e-06
+      },
+      {
+        "omitted_date": "2024-11-05",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.0446457093712788,
+        "delta_ap": 0.04102914316478454,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.0037202076342401124,
+        "delta_brier": 0.00010790382285000505,
+        "change_in_delta_ap": 0.00023308229021908738,
+        "change_in_delta_brier": 2.3573006375371408e-07
+      },
+      {
+        "omitted_date": "2024-11-11",
+        "removed_positives": 4,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.0035003111387678903,
+        "logistic_ap": 0.04516488448595315,
+        "delta_ap": 0.041664573347185256,
+        "constant_brier": 0.0034975800404980304,
+        "logistic_brier": 0.003607034629101457,
+        "delta_brier": 0.00010945458860342656,
+        "change_in_delta_ap": 0.0008685124726198062,
+        "change_in_delta_brier": 1.7864958171752258e-06
+      },
+      {
+        "omitted_date": "2024-11-16",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.0446227141453625,
+        "delta_ap": 0.04100614793886824,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.0037206347820489824,
+        "delta_brier": 0.00010833097065887512,
+        "change_in_delta_ap": 0.00021008706430278995,
+        "change_in_delta_brier": 6.62877872623785e-07
+      },
+      {
+        "omitted_date": "2024-11-21",
+        "removed_positives": 11,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003228943785255787,
+        "logistic_ap": 0.04641425355805929,
+        "delta_ap": 0.0431853097728035,
+        "constant_brier": 0.003229787102944659,
+        "logistic_brier": 0.0033475879377074798,
+        "delta_brier": 0.00011780083476282087,
+        "change_in_delta_ap": 0.00238924889823805,
+        "change_in_delta_brier": 1.013274197656953e-05
+      },
+      {
+        "omitted_date": "2024-11-27",
+        "removed_positives": 1,
+        "removed_pseudo_absences": 0,
+        "constant_ap": 0.003616566206494264,
+        "logistic_ap": 0.04461097044301433,
+        "delta_ap": 0.04099440423652007,
+        "constant_brier": 0.0036123038113901073,
+        "logistic_brier": 0.0037212618811007544,
+        "delta_brier": 0.00010895806971064712,
+        "change_in_delta_ap": 0.00019834336195462265,
+        "change_in_delta_brier": 1.2899769243957838e-06
+      }
+    ],
+    "largest_absolute_changes": {
+      "change_in_delta_ap": [
+        {
+          "omitted_date": "2024-02-01",
+          "change_in_delta_ap": -0.022464153010118303
+        },
+        {
+          "omitted_date": "2024-01-11",
+          "change_in_delta_ap": -0.003740038451511836
+        },
+        {
+          "omitted_date": "2024-11-21",
+          "change_in_delta_ap": 0.00238924889823805
+        },
+        {
+          "omitted_date": "2024-09-11",
+          "change_in_delta_ap": 0.0023447280340905957
+        },
+        {
+          "omitted_date": "2024-01-07",
+          "change_in_delta_ap": -0.0019363398716521416
+        }
+      ],
+      "change_in_delta_brier": [
+        {
+          "omitted_date": "2024-01-11",
+          "change_in_delta_brier": 4.3331007202748566e-05
+        },
+        {
+          "omitted_date": "2024-01-07",
+          "change_in_delta_brier": 2.5379425512329218e-05
+        },
+        {
+          "omitted_date": "2024-02-01",
+          "change_in_delta_brier": 1.2676331731507808e-05
+        },
+        {
+          "omitted_date": "2024-01-09",
+          "change_in_delta_brier": 1.0499776224580024e-05
+        },
+        {
+          "omitted_date": "2024-01-08",
+          "change_in_delta_brier": 1.0327374977150538e-05
+        }
+      ]
+    }
+  },
+  "reproducibility": {
+    "git_branch": "JAKOY",
+    "git_head": "78b6599937fc079359a1c44f7c7cd91400c53197",
+    "source_sha256": "252cfb1231d1ebc94c71db312e464b6d2a160fb1afa312c4a9ae9223474cab7a",
+    "python": "3.12.5",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    },
+    "rng": "numpy PCG64(SeedSequence([base_seed, block_days, int(stratified)]))"
+  }
+}

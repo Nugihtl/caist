@@ -1,0 +1,81 @@
+{
+  "dates_with_complete_regional_chirps": 1035,
+  "event_groups": {
+    "flood_associated": 31,
+    "ordinary_no_report": 24,
+    "wet_no_report": 18
+  },
+  "first_date": "2024-03-16",
+  "last_date": "2026-10-31",
+  "max_chirps_reproduction_error_mm": 4.263256414560601e-13,
+  "planned_fractional_volume_locations": 1351,
+  "planned_http_batches_upper_bound": 258,
+  "planned_initializations": 236,
+  "raster_metadata": [
+    {
+      "bands": 366,
+      "crs": "EPSG:4326",
+      "dtypes": [
+        "float32"
+      ],
+      "first_band_date": "2024-01-01",
+      "invalid_pixel_days_entire_grid": 22692,
+      "last_band_date": "2024-12-31",
+      "nodata": null,
+      "path": "data/caist_chirps_v3_daily_rnl_2024.tif",
+      "resolution_degrees": [
+        0.05000000074505806,
+        0.05000000074505806
+      ],
+      "sha256": "a932cafcfa2ec125c83404054a971dcb4a7ded84b105d697ef3296974f80ee2c"
+    },
+    {
+      "bands": 365,
+      "crs": "EPSG:4326",
+      "dtypes": [
+        "float32"
+      ],
+      "first_band_date": "2025-01-01",
+      "invalid_pixel_days_entire_grid": 22630,
+      "last_band_date": "2025-12-31",
+      "nodata": null,
+      "path": "data/caist_chirps_v3_daily_rnl_2025.tif",
+      "resolution_degrees": [
+        0.05000000074505806,
+        0.05000000074505806
+      ],
+      "sha256": "3a0f86e9177bdefd84e3ffe63a195ee2444a7720f62ad561f12285219bf4670b"
+    },
+    {
+      "bands": 304,
+      "crs": "EPSG:4326",
+      "dtypes": [
+        "float32"
+      ],
+      "first_band_date": "2026-01-01",
+      "invalid_pixel_days_entire_grid": 18848,
+      "last_band_date": "2026-10-31",
+      "nodata": null,
+      "path": "data/caist_chirps_v3_daily_rnl_2026.tif",
+      "resolution_degrees": [
+        0.05000000074505806,
+        0.05000000074505806
+      ],
+      "sha256": "85e42f114bee10c5a5c317928930de35d3d09fb77fec939f336dffd0e5f91404"
+    }
+  ],
+  "raw_bnpb_workbooks_present": [],
+  "selected": {
+    "flood_associated": 115,
+    "ordinary_no_report": 24,
+    "wet_no_report": 18
+  },
+  "stage4_validation_status": "passed",
+  "thresholds_mm": [
+    1,
+    10,
+    20,
+    50
+  ],
+  "v4_frozen_manifest_sha256": "f4b4101279504f1df2041b241a63c6a72ff3c29cd6d256501f7da2bb3dedcfac"
+}

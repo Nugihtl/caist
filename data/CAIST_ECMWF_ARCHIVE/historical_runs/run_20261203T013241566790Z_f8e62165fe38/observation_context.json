@@ -1,0 +1,24 @@
+{
+  "chirps_band": 43,
+  "chirps_band_name": "20260212_precipitation",
+  "chirps_source_tiff": "data/caist_chirps_v3_daily_rnl_2026.tif",
+  "chirps_variant": "CHIRPS v3 DAILY_RNL",
+  "comparison_day_convention": "UTC date (07:00–07:00 WIB); local TIFF does not certify cutoff",
+  "districts": [
+    {
+      "chirps_coverage": 0.999999999999999,
+      "chirps_mm": 34.6109950993852,
+      "dibi_parent_code": "32.04",
+      "dibi_parent_date_ids": [
+        "9c8d8624-af29-4b99-82c4-e694aa0e8880"
+      ],
+      "district_code": "32.04.33",
+      "district_flood_source": "bnpb_banjir_bandung.xlsx",
+      "district_flood_source_rows": "12",
+      "district_name": "Majalaya",
+      "event_date": "2026-02-12"
+    }
+  ],
+  "event_date": "2026-02-12",
+  "flood_record_scope": "Processed district flood record plus parent-date DIBI corroboration; not onset"
+}

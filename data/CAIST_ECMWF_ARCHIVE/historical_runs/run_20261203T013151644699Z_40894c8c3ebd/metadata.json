@@ -1,0 +1,28 @@
+{
+  "cell_selection": "nearest",
+  "districts": {
+    "32.04.10": "Margaasih",
+    "32.04.34": "Solokanjeruk"
+  },
+  "elevation_configuration": "nan",
+  "event_date": "2025-05-16",
+  "expected_timestamps": 73,
+  "initialization_provenance": "official Single Runs API run parameter",
+  "kind": "single_run",
+  "lead_window_end_hour": 72,
+  "lead_window_start_hour": 48,
+  "mir_source_revision": "a6aa934934a757a03e3399b8593a24598466e7d5",
+  "model": "ecmwf_ifs",
+  "model_grid_version": "O1280",
+  "model_initialization_utc": "2025-05-14T00:00:00Z",
+  "retrieval_completed_at_utc": "2026-12-03T01:31:59.076602Z",
+  "retrieval_started_at_utc": "2026-12-03T01:31:51.644699Z",
+  "run_parameter": "2025-05-14T00:00",
+  "schema_version": 1,
+  "snapshot_id": "run_20261203T013151644699Z_40894c8c3ebd",
+  "source_endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+  "variables": [
+    "precipitation",
+    "temperature_2m"
+  ]
+}
