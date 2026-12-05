@@ -10,6 +10,7 @@ import pytest
 import requests
 from shapely.geometry import box
 
+from scripts.extract_bmkg_kemendagri import extract
 from src.data.bmkg import admin, cli, http, nowcast, storage, weather
 
 
@@ -93,6 +94,39 @@ def weather_payload(expected, utc="2026-12-03 09:00:00", local="2026-12-03 16:00
 
 def sukarasa(evidence):
     return next(r for r in evidence[1] if r["adm4_code"] == ADM4)
+
+
+def test_official_astanaanyar_rename_preserves_district_identity(evidence, stage):
+    old = next(row for row in evidence[1] if row["adm3_code"] == "32.73.10")
+    current = {**old, "kecamatan_name": "Astanaanyar"}
+    assert admin.check_parent(current, stage) is None
+    assert admin.place_name("32.73.11", "Astana Anyar") != admin.place_name("32.73.11", "Astanaanyar")
+
+    location = weather_payload(old)["lokasi"]
+    assert weather.location(location, current) == (107.5853961716, -6.8742274703)
+    location["adm3"] = "32.73.11"
+    with pytest.raises(weather.BadLocation, match="adm3 mismatch"):
+        weather.location(location, current)
+
+
+def test_official_mekar_jaya_rename_respects_archived_identity_rules(evidence):
+    row = next(row for row in evidence[1] if row["adm3_code"] == "32.73.23")
+    current = {**row, "adm4_code": "32.73.23.1004", "desa_kelurahan_name": "Mekar Jaya"}
+    old = {**current, "desa_kelurahan_name": "Mekarmulya"}
+    location = weather_payload(old)["lokasi"]
+    assert weather.location(location, current) == (107.5853961716, -6.8742274703)
+    with pytest.raises(weather.BadLocation, match="desa mismatch"):
+        weather.location(location, current, identity_version=1)
+    location["adm4"] = "32.73.23.1005"
+    with pytest.raises(weather.BadLocation, match="adm4 mismatch"):
+        weather.location(location, current)
+
+
+def test_official_extract_keeps_wrapped_cisaranten_bina_harapan():
+    page = SimpleNamespace(number=1571, get_text=lambda:
+                           "32.73.24.1002\n 2 Cisaranten Bina \nHarapan\n \n32.73.24.1003\n 3 Cisaranten Kulon\n")
+    villages, _, _ = extract([page])
+    assert [row["desa_kelurahan_name"] for row in villages] == ["Cisaranten Bina Harapan", "Cisaranten Kulon"]
 
 
 def test_flatten_time_axes_extras_null_and_different_cycles(evidence):
@@ -308,3 +342,23 @@ def test_atomic_bundle_cannot_be_overwritten(tmp_path):
     with pytest.raises(FileExistsError):
         storage.publish(tmp_path, "immutable", {"raw.json": b"oops"})
     assert storage.read_bundle(p)["raw.json"] == b"\r\noriginal\n"
+
+
+def test_atomic_bundle_retries_temporary_windows_rename_denial(tmp_path, monkeypatch):
+    rename = storage.os.rename
+    attempts = []
+    delays = []
+
+    def temporarily_locked(source, destination):
+        attempts.append((source, destination))
+        if len(attempts) == 1:
+            error = PermissionError("temporary directory lock")
+            error.winerror = 5
+            raise error
+        rename(source, destination)
+
+    monkeypatch.setattr(storage.os, "rename", temporarily_locked)
+    monkeypatch.setattr(storage, "sleep", delays.append)
+    path = storage.publish(tmp_path, "immutable", {"raw.json": b"original"})
+    assert len(attempts) == 2 and len(delays) == 1
+    assert storage.read_bundle(path) == {"raw.json": b"original"}

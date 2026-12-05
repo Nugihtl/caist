@@ -35,6 +35,16 @@ def parent_name(value):
     return re.sub(r"^(kabupaten|kab\.|kota)\s+", "", name(value))
 
 
+def place_name(code, value):
+    normalized = name(value)
+    # Both renames retain their administrative codes in Kepmendagri 300.2.2-2138/2025.
+    if code == "32.73.10" and normalized == "astana anyar":
+        return "astanaanyar"
+    if code == "32.73.23.1004" and normalized == "mekarmulya":
+        return "mekar jaya"
+    return normalized
+
+
 def official_ref(url):
     split = urlsplit(url)
     host = split.hostname or ""
@@ -62,7 +72,7 @@ def check_parent(row, stage):
     if (parent_name(row["adm2_name"]) != parent_name(props["parent_name"])
             or (name(row["adm2_name"]).startswith("kota ") != code.startswith(("32.73.", "32.77.")))
             or name(row["adm1_name"]) != name(props["province_name"])
-            or name(row["kecamatan_name"]) != name(props["district_name"])):
+            or place_name(code, row["kecamatan_name"]) != place_name(code, props["district_name"])):
         return "parent_name_mismatch"
     return None
 

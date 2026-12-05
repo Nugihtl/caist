@@ -28,6 +28,7 @@ class SidebarWidget(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("sidebar")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setFixedWidth(240)
 
         self._menu_items: list[tuple[str, str, str]] = [
@@ -72,8 +73,7 @@ class SidebarWidget(QWidget):
             item.setData(Qt.ItemDataRole.UserRole, key)
             self.menu.addItem(item)
 
-        layout.addWidget(self.menu)
-        layout.addStretch()
+        layout.addWidget(self.menu, stretch=1)
 
         self._update_active_state(0)
 

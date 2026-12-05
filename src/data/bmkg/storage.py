@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+from time import sleep
 from uuid import uuid4
 
 
@@ -88,9 +89,17 @@ def publish(parent, name, files):
                 stream.flush()
                 os.fsync(stream.fileno())
         # Valid bundles are nonempty; rename cannot replace one on POSIX either.
-        if target.exists() or target.is_symlink():
-            raise FileExistsError(target)
-        os.rename(stage, target)
+        for attempt in range(4):
+            if target.exists() or target.is_symlink():
+                raise FileExistsError(target)
+            try:
+                os.rename(stage, target)
+                break
+            except OSError as exc:
+                # Sync and antivirus tools on Windows can briefly hold a directory open.
+                if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 3:
+                    raise
+                sleep(0.15 * 2 ** attempt)
     return target
 
 

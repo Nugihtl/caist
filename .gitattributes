@@ -1,3 +1,20 @@
 *.tif filter=lfs diff=lfs merge=lfs -text
 *.tiff filter=lfs diff=lfs merge=lfs -text
 data/processed/fitur_harian_kecamatan.csv filter=lfs diff=lfs merge=lfs -text
+
+# Forecast and backtest manifests refer to the original bytes, including line endings.
+data/CAIST_BMKG_API/** -text
+data/processed/bmkg/** -text
+data/CAIST_ECMWF_ARCHIVE/** -text
+data/CAIST_BACKTEST_V5/** -text
+
+# These legacy members were normalized in Git after being hashed as CRLF.
+data/CAIST_BMKG_API/admin/audits/admin_20261203T062606570779Z_6babf0b427/stage4.geojson text eol=crlf
+data/CAIST_BMKG_API/admin/sources/sources_20261203T062127052082Z_7c67e44fd4/jdih_bpk_annex_preview/response.body text eol=crlf
+data/CAIST_BMKG_API/nowcast/runs/nowcast_20261203T061820570286Z_931945466a/plan/stage4.geojson text eol=crlf
+data/CAIST_BMKG_API/weather/runs/historical_probe_20261203T062438625199Z_64f466553c/plan/stage4.geojson text eol=crlf
+data/CAIST_ECMWF_ARCHIVE/snapshots/snapshot_20261203T011720495663Z_60ad9488096f/crosswalk_*.csv text eol=crlf
+data/CAIST_ECMWF_ARCHIVE/snapshots/snapshot_20261203T011720495663Z_60ad9488096f/grid_nodes.csv text eol=crlf
+data/CAIST_ECMWF_ARCHIVE/snapshots/snapshot_20261203T011720495663Z_60ad9488096f/metadata/input_hashes.json text eol=crlf
+data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/design/crosswalk_*.csv text eol=crlf
+data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/design/grid_nodes.csv text eol=crlf

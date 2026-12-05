@@ -77,6 +77,7 @@ class LeafletMapWidget(QWidget):
         self.status_label.setObjectName("leafletStatus")
         self.status_label.setWordWrap(True)
         self.status_label.setTextFormat(Qt.TextFormat.PlainText)
+        self.status_label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
 
         self.view = _MapView(self)
         self.map_page = _MapPage(self.view)

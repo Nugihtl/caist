@@ -23,16 +23,16 @@ NODE = geo.GridNode("O1280:1181:1418", -6.92442869, 107.60539629, 1181, 1418, 47
 OTHER = replace(NODE, node_id="O1280:1181:1419", longitude=107.681, longitude_index=1419)
 
 
-def payload(node=NODE, *, start=NOW, p=1.0, t=21.5):
+def payload(node=NODE, *, start=NOW, p=1.0, t=21.5, forecast_hours=acq.HOURS):
     return {
         "latitude": node.latitude, "longitude": node.longitude, "elevation": 700,
         "timezone": "Asia/Jakarta", "utc_offset_seconds": 25200, "generationtime_ms": 1.2,
         "hourly_units": acq.UNITS.copy(),
         "hourly": {
             "time": [(start + timedelta(hours=i)).astimezone(acq.JAKARTA)
-                     .replace(tzinfo=None).isoformat() for i in range(acq.HOURS)],
-            "precipitation": [p] * acq.HOURS,
-            "temperature_2m": [t] * acq.HOURS,
+                     .replace(tzinfo=None).isoformat() for i in range(forecast_hours)],
+            "precipitation": [p] * forecast_hours,
+            "temperature_2m": [t] * forecast_hours,
         },
     }
 
@@ -195,7 +195,8 @@ def test_inconsistent_valid_time_axes_keep_grid_but_block_districts():
     assert all(r["precipitation_mir_mm"] is None for r in districts)
 
 
-def test_mocked_snapshot_outputs_metadata_and_does_not_access_database(tmp_path, monkeypatch):
+@pytest.mark.parametrize("forecast_hours", [acq.HOURS, acq.BUFFERED_HOURS])
+def test_mocked_snapshot_outputs_metadata_and_does_not_access_database(tmp_path, monkeypatch, forecast_hours):
     boundary = tmp_path / geo.BOUNDARY
     boundary.parent.mkdir(parents=True)
     shutil.copyfile(ROOT / geo.BOUNDARY, boundary)
@@ -211,22 +212,25 @@ def test_mocked_snapshot_outputs_metadata_and_does_not_access_database(tmp_path,
     def get(url, *, params, timeout, allow_redirects):
         assert url == acq.ENDPOINT and timeout == (10, 30) and allow_redirects is False
         group = crosswalk.nodes[sum(calls):sum(calls) + 10]
-        assert params == acq.parameters(group)
+        assert params == acq.parameters(group, forecast_hours=forecast_hours)
         calls.append(len(group))
-        content = [payload(n) for n in group]
+        content = [payload(n, forecast_hours=forecast_hours) for n in group]
         raw.append(encoded(content))
         return response(200, raw[-1])
 
     session.get = get
     digest = sha256(boundary.read_bytes()).hexdigest()
-    out, quality = acq.acquire(tmp_path, crosswalk, digest, session, clock=lambda: NOW, sleep=lambda _: None)
+    out, quality = acq.acquire(tmp_path, crosswalk, digest, session, forecast_hours=forecast_hours,
+                               clock=lambda: NOW, sleep=lambda _: None)
     assert calls == [10] * 7 + [2] and quality["status"] == "GO"
-    assert quality["grid_hour_rows"] == 5184 and quality["district_hour_rows"] == 5760
+    assert quality["grid_hour_rows"] == 72 * forecast_hours
+    assert quality["district_hour_rows"] == 80 * forecast_hours
     assert quality["complete_districts"] == 80 and quality["incomplete_districts"] == 0
     assert db.read_bytes() == before and list(db.parent.glob("caist.sqlite*")) == [db]
     with (out / "district_hourly.csv").open(encoding="utf-8") as file:
         assert {r["quality_status"] for r in csv.DictReader(file)} == {"complete"}
     metadata = json.loads((out / "metadata/snapshot_metadata.json").read_bytes())
+    assert metadata["forecast_hours"] == forecast_hours
     assert metadata["model_initialization_utc"] is None and metadata["model_initialization_status"] == "UNKNOWN"
     assert metadata["retrieval_started_at_utc"] == metadata["retrieval_ended_at_utc"]
     assert metadata["snapshot_id"] == out.name and metadata["endpoint"] == acq.ENDPOINT

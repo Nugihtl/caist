@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from config.settings import WINDOW_HEIGHT, WINDOW_TITLE, WINDOW_WIDTH
+from config.settings import APP_DIR, WINDOW_HEIGHT, WINDOW_TITLE, WINDOW_WIDTH
 from app.widgets.empty_state import EmptyStateWidget
 from app.widgets.header import HeaderWidget
 from app.widgets.sidebar import SidebarWidget
@@ -90,7 +90,7 @@ class MainWindow(QMainWindow):
         self.stack = QStackedWidget()
 
         self.page_dashboard = DashboardPage(data_snapshot=self.data_snapshot)
-        self.page_monitoring = MonitoringPage()
+        self.page_monitoring = MonitoringPage(data_snapshot=self.data_snapshot)
         self.page_prediction = PredictionPage(data_snapshot=self.data_snapshot)
         self.page_region = RegionPage(data_snapshot=self.data_snapshot)
         self.page_evaluation = EvaluationPage()
@@ -109,9 +109,7 @@ class MainWindow(QMainWindow):
 
     def _apply_stylesheet(self) -> None:
         """Muat QSS tema dari app/styles/theme.qss."""
-        from pathlib import Path
-
-        qss_path = Path(__file__).resolve().parents[1] / "styles" / "theme.qss"
+        qss_path = APP_DIR / "styles" / "theme.qss"
         if qss_path.exists():
             with open(qss_path, "r", encoding="utf-8") as f:
                 self.setStyleSheet(f.read())

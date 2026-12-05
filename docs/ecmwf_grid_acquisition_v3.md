@@ -10,6 +10,9 @@ GUI, ML, and river-discharge code.
 
 # Explicitly acquire ONE live snapshot after passing the geometry gate.
 .\.venv\Scripts\python.exe -B scripts/acquire_ecmwf_grid.py --live
+
+# Request two extra timestamp endpoints for a complete future 72-hour rainfall window.
+.\.venv\Scripts\python.exe -B scripts/acquire_ecmwf_grid.py --live --forecast-hours 74
 ```
 
 Exit codes: `0` = geometry-only check passed or complete validated snapshot;
@@ -88,7 +91,11 @@ failure without an HTTP body has no raw file. Snapshot IDs are retrieval
 IDs, not forecast runs. Files and run directories are created exclusively.
 
 With full coverage the expected sizes are 5,184 grid-hour rows and 5,760
-district-hour rows. Seventy-two nodes do not mean 80 independent forecasts.
+district-hour rows for the default 72 timestamps. For 74 timestamps, the
+expected counts are 5,328 grid-hour rows and 5,920 district-hour rows.
+The forecast archive checks how many precipitation intervals start after
+retrieval and identifies the 72-hour window used by Monitoring. Seventy-two
+nodes do not mean 80 independent forecasts.
 District rainfall is a model-derived spatial estimate, not a gauge reading
 or flood probability. CHIRPS is not direct gauge ground truth. One snapshot
 establishes neither forecast skill nor operational readiness.

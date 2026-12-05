@@ -1,0 +1,81 @@
+adm1_code,adm1_name,adm2_code,adm2_name,adm3_code,kecamatan_name,source_page,expected_adm4
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.05,Cileunyi,1412,6
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.06,Cimenyan,1412,9
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.07,Cilengkrang,1412,6
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.08,Bojongsoang,1412,6
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.09,Margahayu,1413,5
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.10,Margaasih,1413,6
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.11,Katapang,1413,7
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.12,Dayeuhkolot,1413,6
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.13,Banjaran,1413,11
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.14,Pameungpeuk,1414,6
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.15,Pangalengan,1414,13
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.16,Arjasari,1415,11
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.17,Cimaung,1415,10
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.25,Cicalengka,1417,12
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.26,Nagreg,1418,8
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.27,Cikancung,1418,9
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.28,Rancaekek,1418,14
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.29,Ciparay,1419,14
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.30,Pacet,1419,13
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.31,Kertasari,1419,8
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.32,Baleendah,1420,8
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.33,Majalaya,1420,11
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.34,Solokanjeruk,1420,7
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.35,Paseh,1420,12
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.36,Ibun,1421,12
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.37,Soreang,1421,10
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.38,Pasirjambu,1422,10
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.39,Ciwidey,1422,7
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.40,Rancabali,1422,5
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.44,Cangkuang,1423,7
+32,Jawa Barat,32.04,Kabupaten Bandung,32.04.46,Kutawaringin,1424,11
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.01,Lembang,1555,16
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.02,Parongpong,1555,7
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.03,Cisarua,1555,8
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.04,Cikalongwetan,1555,13
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.05,Cipeundeuy,1556,12
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.06,Ngamprah,1556,11
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.07,Cipatat,1556,12
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.08,Padalarang,1557,10
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.09,Batujajar,1557,7
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.10,Cihampelas,1557,10
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.11,Cililin,1558,11
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.12,Cipongkor,1558,14
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.13,Rongga,1558,8
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.14,Sindangkerta,1559,11
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.15,Gununghalu,1559,9
+32,Jawa Barat,32.17,Kabupaten Bandung Barat,32.17.16,Saguling,1559,6
+32,Jawa Barat,32.73,Kota Bandung,32.73.01,Sukasari,1568,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.02,Coblong,1568,6
+32,Jawa Barat,32.73,Kota Bandung,32.73.03,Babakan Ciparay,1568,6
+32,Jawa Barat,32.73,Kota Bandung,32.73.04,Bojongloa Kaler,1568,5
+32,Jawa Barat,32.73,Kota Bandung,32.73.05,Andir,1568,6
+32,Jawa Barat,32.73,Kota Bandung,32.73.06,Cicendo,1568,6
+32,Jawa Barat,32.73,Kota Bandung,32.73.07,Sukajadi,1569,5
+32,Jawa Barat,32.73,Kota Bandung,32.73.08,Cidadap,1569,3
+32,Jawa Barat,32.73,Kota Bandung,32.73.09,Bandung Wetan,1569,3
+32,Jawa Barat,32.73,Kota Bandung,32.73.10,Astanaanyar,1569,6
+32,Jawa Barat,32.73,Kota Bandung,32.73.11,Regol,1569,7
+32,Jawa Barat,32.73,Kota Bandung,32.73.12,Batununggal,1569,8
+32,Jawa Barat,32.73,Kota Bandung,32.73.13,Lengkong,1570,7
+32,Jawa Barat,32.73,Kota Bandung,32.73.14,Cibeunying Kidul,1570,6
+32,Jawa Barat,32.73,Kota Bandung,32.73.15,Bandung Kulon,1570,8
+32,Jawa Barat,32.73,Kota Bandung,32.73.16,Kiaracondong,1570,6
+32,Jawa Barat,32.73,Kota Bandung,32.73.17,Bojongloa Kidul,1570,6
+32,Jawa Barat,32.73,Kota Bandung,32.73.18,Cibeunying Kaler,1571,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.19,Sumur Bandung,1571,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.20,Antapani,1571,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.21,Bandung Kidul,1571,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.22,Buahbatu,1571,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.23,Rancasari,1571,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.24,Arcamanik,1572,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.25,Cibiru,1572,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.26,Ujungberung,1572,5
+32,Jawa Barat,32.73,Kota Bandung,32.73.27,Gedebage,1572,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.28,Panyileukan,1572,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.29,Cinambo,1572,4
+32,Jawa Barat,32.73,Kota Bandung,32.73.30,Mandalajati,1573,4
+32,Jawa Barat,32.77,Kota Cimahi,32.77.01,Cimahi Selatan,1580,5
+32,Jawa Barat,32.77,Kota Cimahi,32.77.02,Cimahi Tengah,1580,6
+32,Jawa Barat,32.77,Kota Cimahi,32.77.03,Cimahi Utara,1580,4

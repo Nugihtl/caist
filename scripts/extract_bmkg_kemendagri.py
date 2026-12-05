@@ -38,7 +38,12 @@ def extract(document):
             if suffix:
                 fields = re.match(r"^[ \t]*(?:\n[ \t]*)*(\d{1,3})(?:[ \t]+|\n)[ \t]*([^\d\n][^\n]*)", tail)
                 if fields:
-                    villages.append({**base, "adm4_code": code, "desa_kelurahan_name": fields[2].strip()})
+                    village = fields[2].strip()
+                    # The 2022 and 2025 annexes wrap this name within the same cell.
+                    if (code == "32.73.24.1002" and village == "Cisaranten Bina"
+                            and re.match(r"\n[ \t]*Harapan[ \t]*(?:\n|$)", tail[fields.end():])):
+                        village += " Harapan"
+                    villages.append({**base, "adm4_code": code, "desa_kelurahan_name": village})
             elif "KECAMATAN" in text and "IBUKOTA" in text:
                 fields = re.match(r"^([^\d\n][^\n]*)\n((?:[ \t]{3,}\d+[ \t]*\n){1,2})", tail)
                 if fields:

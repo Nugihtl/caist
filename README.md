@@ -1,11 +1,12 @@
 # CAIST
 
-Aplikasi desktop untuk memprediksi probabilitas kejadian banjir di seluruh wilayah Bandung Raya (Kota Bandung, Kabupaten Bandung, Kabupaten Bandung Barat, dan Kota Cimahi).
+Aplikasi desktop untuk memantau data historis, peta, dan prakiraan cuaca di 80 kecamatan Bandung Raya. CAIST sedang dikembangkan untuk memprediksi probabilitas kejadian banjir hingga 72 jam ke depan di Kota Bandung, Kabupaten Bandung, Kabupaten Bandung Barat, dan Kota Cimahi.
 
 ## Fungsi utama
 
-- **Real-time Monitoring:** informasi curah hujan, tinggi muka air, dan debit sungai dari stasiun pemantauan.
-- **Flood Prediction:** prediksi probabilitas kejadian banjir per kecamatan dengan penilaian risiko pada peta interaktif.
+- **Dashboard:** peta kecamatan dan sungai, serta ringkasan riwayat banjir dan cakupan hujan historis dari SQLite.
+- **Monitoring:** arsip prakiraan cuaca BMKG dan prakiraan hujan ECMWF. Pengamatan stasiun langsung menunggu integrasi feed BBWS.
+- **Prediksi banjir:** target pengembangan 72 jam per kecamatan. Pelatihan dan tampilan probabilitas menunggu data kejadian dan non-kejadian yang terverifikasi.
 
 ## Tech stack
 
@@ -128,7 +129,22 @@ python -m src.database
 
 SQLite menggunakan `data/caist.sqlite` (diabaikan Git). Schema version 2 dicatat di `schema_migrations`; akses database melalui transaction manager dan repository di `src/database/`. Tabel fitur memisahkan fitur statis per kecamatan dan fitur harian per kecamatan-tanggal; `flood_label` menyimpan `1`, `0`, atau `-1` beserta status label. Kejadian yang tidak dapat ditempatkan tidak dimasukkan sebagai event kecamatan. Import ulang untuk `data_version` yang sama bersifat idempotent. Pada database lokal yang diaudit: integritas SQLite `ok`, 0 pelanggaran foreign key, 80 kecamatan, 345.760 fitur harian, dan 429 kecamatan-hari kejadian.
 
-UI Stage 5 membaca snapshot database dalam mode read-only. Dashboard menampilkan jumlah wilayah dan ringkasan BNPB; Data Wilayah menunjukkan jumlah/cakupan enam dataset utama; dropdown Prediksi menggunakan 80 kecamatan. File SQLite dan dataset besar tetap perlu disediakan terpisah pada checkout baru karena data mentah/olah tidak didorong ke Git.
+UI Stage 5 membaca snapshot database dalam mode read-only. Dashboard menampilkan jumlah wilayah dan ringkasan BNPB. Data Wilayah menunjukkan cakupan enam dataset utama dan dropdown Prediksi menggunakan 80 kecamatan. Unduh dataset Git LFS sebelum membangun `data/caist.sqlite` dari CSV olahan.
+
+## Arsip prakiraan di Monitoring
+
+Tab **Prakiraan cuaca BMKG** menampilkan suhu, kelembapan, angin, waktu berlaku, dan cakupan desa untuk setiap kecamatan pada siklus terbaru di arsip. Kolektor menggunakan daftar ADM4 terverifikasi dan uji koneksi sebelum pengambilan penuh. Tab **Prakiraan hujan ECMWF** membaca arsip Open-Meteo dan merangkum 72 interval satu jam menjadi tiga periode 24 jam. Kedua tab membaca arsip lokal ketika dibuka atau ketika pengguna menekan **Muat ulang**.
+
+```powershell
+git lfs pull
+.\.venv\Scripts\python.exe -B -m src.database
+.\.venv\Scripts\python.exe -B scripts/collect_bmkg.py --smoke-test --admin-id '<ID-audit>'
+.\.venv\Scripts\python.exe -B scripts/collect_bmkg.py --collect-weather --admin-id '<ID-audit>' --smoke-id '<ID-uji>'
+.\.venv\Scripts\python.exe -B scripts/acquire_ecmwf_grid.py --live --forecast-hours 74
+.\.venv\Scripts\python.exe -B scripts/archive_ecmwf_forecasts.py ingest-v3 '<ID-snapshot>'
+```
+
+Jika pengambilan BMKG terputus, jalankan `--collect-weather --run-id <ID-run>` untuk meneruskan arsip yang sama. Untuk mengaudit data kejadian, penakar hujan, dan kesiapan model banjir, lihat [audit bukti Bandung Raya](docs/bandung_flood_evidence.md).
 
 ## Target kandidat banjir H+1 (Stage 6A)
 

@@ -28,6 +28,7 @@ def test_mainwindow_initialization():
     window = MainWindow()
     assert window is not None
     assert window.windowTitle() == "CAIST — Prediksi Probabilitas Banjir Bandung Raya"
+    assert "#centralPanel" in window.styleSheet()
 
 
 def test_all_pages_created():
@@ -99,6 +100,7 @@ def test_dashboard_map_uses_full_width_and_keeps_summaries_below(monkeypatch, tm
     try:
         page = window.page_dashboard
         view = page.map_widget.view
+        page.map_widget.bridge.reportStatus("Resource peta tidak ditemukan: " + "x" * 160)
         content_layout = page.content.layout()
         assert [content_layout.itemAt(index).widget() for index in range(4)] == [
             page.kpi_row, page.map_section, page.risk_section, page.monitoring_section,
@@ -121,6 +123,8 @@ def test_dashboard_map_uses_full_width_and_keeps_summaries_below(monkeypatch, tm
 
         window.resize(1024, 700)
         app.processEvents()
+        menu = window.sidebar.menu
+        assert menu.visualItemRect(menu.item(menu.count() - 1)).bottom() < menu.viewport().height()
         scroller = page.scroll_area.verticalScrollBar()
         assert scroller.maximum() > 0
         scroller.setValue(scroller.maximum())

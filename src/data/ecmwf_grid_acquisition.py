@@ -24,6 +24,7 @@ from . import ecmwf_grid_crosswalk as geo
 ENDPOINT = "https://api.open-meteo.com/v1/ecmwf"
 OUTPUT = Path("data/CAIST_ECMWF_GRID/runs")
 HOURS = 72
+BUFFERED_HOURS = 74
 BATCH_SIZE = 10
 TIMEZONE = "Asia/Jakarta"
 JAKARTA = timezone(timedelta(hours=7), TIMEZONE)
@@ -81,7 +82,7 @@ def utc_text(value):
     return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def parameters(nodes):
+def parameters(nodes, *, forecast_hours=HOURS):
     if not 1 <= len(nodes) <= BATCH_SIZE:
         raise ValueError("A batch must contain 1 to 10 locations")
     return {
@@ -91,7 +92,7 @@ def parameters(nodes):
         "cell_selection": CELL_SELECTION,
         "elevation": ",".join([ELEVATION] * len(nodes)),
         "hourly": ",".join(UNITS),
-        "forecast_hours": HOURS,
+        "forecast_hours": forecast_hours,
         "timezone": TIMEZONE,
         "timeformat": "iso8601",
         "temperature_unit": "celsius",
@@ -125,9 +126,9 @@ def retry_delay(value, now):
             return None
 
 
-def fetch_batch(session, nodes, batch, out, *, clock=utc_now, sleep=time.sleep):
+def fetch_batch(session, nodes, batch, out, *, forecast_hours=HOURS, clock=utc_now, sleep=time.sleep):
     """Persist every HTTP body before validation. Retry only transient failures."""
-    params = parameters(nodes)
+    params = parameters(nodes, forecast_hours=forecast_hours)
     entry = {
         "batch": batch, "endpoint": ENDPOINT, "parameters": params,
         "node_ids": [n.node_id for n in nodes], "attempts": [],
@@ -178,9 +179,9 @@ def number(value, field, *, nullable=False):
     return float(value)
 
 
-def parse_axis(raw_times):
-    if not isinstance(raw_times, list) or len(raw_times) != HOURS:
-        raise ValueError(f"Expected {HOURS} hourly timestamps")
+def parse_axis(raw_times, *, forecast_hours=HOURS):
+    if not isinstance(raw_times, list) or len(raw_times) != forecast_hours:
+        raise ValueError(f"Expected {forecast_hours} hourly timestamps")
     axis = []
     for value in raw_times:
         if not isinstance(value, str) or "T" not in value:
@@ -216,7 +217,7 @@ def explicit_initialization(payload):
     return next(iter(values), None)
 
 
-def parse_location(payload, node, batch):
+def parse_location(payload, node, batch, *, forecast_hours=HOURS):
     if not isinstance(payload, dict) or payload.get("error"):
         raise ValueError("Location payload is not a successful object")
     if any(payload.get(k) not in (None, geo.MODEL) for k in ("model", "model_id")):
@@ -231,13 +232,13 @@ def parse_location(payload, node, batch):
         raise ValueError("Expected Asia/Jakarta UTC+07:00")
     units = payload["hourly_units"]
     hourly = payload["hourly"]
-    times = parse_axis(hourly["time"])
+    times = parse_axis(hourly["time"], forecast_hours=forecast_hours)
     values = {}
     for key, unit in UNITS.items():
         if units.get(key) != unit:
             raise ValueError(f"Unexpected {key} unit; expected {unit}")
-        if not isinstance(hourly[key], list) or len(hourly[key]) != HOURS:
-            raise ValueError(f"Expected {HOURS} values for {key}")
+        if not isinstance(hourly[key], list) or len(hourly[key]) != forecast_hours:
+            raise ValueError(f"Expected {forecast_hours} values for {key}")
         values[key] = tuple(number(v, key, nullable=True) for v in hourly[key])
     if any(v is not None and v < 0 for v in values["precipitation"]):
         raise ValueError("Negative precipitation")
@@ -245,7 +246,7 @@ def parse_location(payload, node, batch):
                       explicit_initialization(payload))
 
 
-def parse_batch(body, nodes, batch):
+def parse_batch(body, nodes, batch, *, forecast_hours=HOURS):
     if body is None:
         return [], [{"node_id": n.node_id, "status": "http_failed"} for n in nodes]
     try:
@@ -264,7 +265,7 @@ def parse_batch(body, nodes, batch):
                 raise ValueError("Invalid location object")
             if "location_id" in value and value["location_id"] != index:
                 raise ValueError("Unexpected location_id; not reordering by returned center")
-            record = parse_location(value, node, batch)
+            record = parse_location(value, node, batch, forecast_hours=forecast_hours)
             series.append(record)
             item.update(status="valid" if record.matched else "center_mismatch",
                         returned_latitude=record.latitude, returned_longitude=record.longitude,
@@ -394,7 +395,7 @@ def aggregate(crosswalk, axis, observations, base, *, blocked=False):
     return rows
 
 
-def assess(crosswalk, series, batch_log, snapshot_id):
+def assess(crosswalk, series, batch_log, snapshot_id, *, forecast_hours=HOURS):
     # Never merge values from differing valid-time axes into a district series.
     axis = next((r.times for r in series if r.matched), series[0].times if series else ())
     inconsistent_axes = bool(axis and any(r.times != axis for r in series))
@@ -419,13 +420,13 @@ def assess(crosswalk, series, batch_log, snapshot_id):
             "minimum_temperature_coverage_pct": min((r["mir_temperature_coverage_pct"] for r in records),
                                                     default=None),
         }
-    complete = sum(r["complete_hours"] == HOURS for r in coverage.values())
+    complete = sum(r["complete_hours"] == forecast_hours for r in coverage.values())
     statuses = Counter(item["status"] for batch in batch_log for item in batch["nodes"])
     successful_node_ids = {r.node.node_id for r in series if r.matched}
     requested_node_ids = {node for batch in batch_log if batch["attempts"] for node in batch["node_ids"]}
     nulls = {var: sum(v is None for r in series if r.matched for v in r.values[var]) for var in UNITS}
-    expected_grid_rows = len(crosswalk.nodes) * HOURS
-    expected_district_rows = len(crosswalk.districts) * HOURS
+    expected_grid_rows = len(crosswalk.nodes) * forecast_hours
+    expected_district_rows = len(crosswalk.districts) * forecast_hours
     http_ok = sum(b["status"] == "http_ok" for b in batch_log)
     problems = []
     if http_ok != len(batch_log) or statuses["valid"] != len(crosswalk.nodes):
@@ -502,7 +503,7 @@ def markdown_report(metadata, quality):
     ])
 
 
-def acquire(root, crosswalk, input_hash, session, *, clock=utc_now, sleep=time.sleep):
+def acquire(root, crosswalk, input_hash, session, *, forecast_hours=HOURS, clock=utc_now, sleep=time.sleep):
     geometry = geo.validate_geometry(crosswalk)
     if sha256((root / geo.BOUNDARY).read_bytes()).hexdigest() != input_hash:
         raise ValueError("Boundary hash changed before acquisition")
@@ -523,7 +524,7 @@ def acquire(root, crosswalk, input_hash, session, *, clock=utc_now, sleep=time.s
         geo.BOUNDARY.as_posix(): {"algorithm": "SHA-256", "digest": input_hash},
     })
     write_json(out / "metadata/request_manifest.json", [
-        {"batch": i, "endpoint": ENDPOINT, "parameters": parameters(group),
+        {"batch": i, "endpoint": ENDPOINT, "parameters": parameters(group, forecast_hours=forecast_hours),
          "node_ids": [node.node_id for node in group]}
         for i, group in enumerate(groups, 1)
     ])
@@ -532,23 +533,25 @@ def acquire(root, crosswalk, input_hash, session, *, clock=utc_now, sleep=time.s
     started = clock()
     for batch, group in enumerate(groups, 1):
         if pause_remaining:
-            entry = {"batch": batch, "endpoint": ENDPOINT, "parameters": parameters(group),
+            entry = {"batch": batch, "endpoint": ENDPOINT, "parameters": parameters(group, forecast_hours=forecast_hours),
                      "node_ids": [n.node_id for n in group], "attempts": [],
                      "nodes": [{"node_id": n.node_id, "status": "not_requested"} for n in group],
                      "status": "deferred_after_rate_limit_or_retry_after"}
         else:
-            body, entry, pause_remaining = fetch_batch(session, group, batch, out, clock=clock, sleep=sleep)
-            parsed, entry["nodes"] = parse_batch(body, group, batch)
+            body, entry, pause_remaining = fetch_batch(
+                session, group, batch, out, forecast_hours=forecast_hours, clock=clock, sleep=sleep,
+            )
+            parsed, entry["nodes"] = parse_batch(body, group, batch, forecast_hours=forecast_hours)
             series.extend(parsed)
         batch_log.append(entry)
         if batch < len(groups) and not pause_remaining:
             sleep(0.3)
     ended = clock()
     write_json(out / "batch_manifest.json", batch_log)
-    grid, districts, quality, base = assess(crosswalk, series, batch_log, snapshot_id)
+    grid, districts, quality, base = assess(crosswalk, series, batch_log, snapshot_id, forecast_hours=forecast_hours)
     metadata = base | {
         "pipeline_version": 3, "endpoint": ENDPOINT, "timezone": TIMEZONE,
-        "forecast_hours": HOURS, "hourly_units": UNITS, "max_batch_size": BATCH_SIZE,
+        "forecast_hours": forecast_hours, "hourly_units": UNITS, "max_batch_size": BATCH_SIZE,
         "retrieval_started_at_utc": utc_text(started), "retrieval_ended_at_utc": utc_text(ended),
         "model_initialization_status": "explicit" if base["model_initialization_utc"] else "UNKNOWN",
         "boundary_source_version": geo.BOUNDARY_VERSION, "boundary_path": geo.BOUNDARY.as_posix(),
@@ -567,6 +570,8 @@ def acquire(root, crosswalk, input_hash, session, *, clock=utc_now, sleep=time.s
 def main(root, argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="Acquire one snapshot after the geometry gate")
+    parser.add_argument("--forecast-hours", type=int, choices=(HOURS, BUFFERED_HOURS), default=HOURS,
+                        help="Use 74 timestamps to allow two boundary hours in a 72-hour rainfall window")
     args = parser.parse_args(argv)
     try:
         boundary = root / geo.BOUNDARY
@@ -577,7 +582,7 @@ def main(root, argv=None):
             print("Geometry validated; no HTTP and no files written.")
             return 0
         with requests.Session() as session:
-            out, quality = acquire(root, crosswalk, digest, session)
+            out, quality = acquire(root, crosswalk, digest, session, forecast_hours=args.forecast_hours)
     except (ValueError, OSError) as exc:
         print(f"NO-GO: {exc}", file=sys.stderr)
         return 2

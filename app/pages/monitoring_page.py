@@ -7,11 +7,14 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QTabWidget,
     QTableView,
     QVBoxLayout,
     QWidget,
 )
 
+from app.widgets.bmkg_forecast import BmkgForecastWidget
+from app.widgets.ecmwf_rainfall import EcmwfRainfallWidget
 from app.widgets.empty_state import EmptyStateWidget
 from app.widgets.section_header import SectionHeader
 from app.widgets.status_badge import StatusBadge
@@ -25,12 +28,22 @@ class MonitoringPage(QWidget):
     Karena backend FFWS belum terintegrasi, menampilkan empty state.
     """
 
-    def __init__(self, parent=None) -> None:
+    def __init__(self, parent=None, data_snapshot=None) -> None:
         super().__init__(parent)
-        self._build_ui()
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        tabs = QTabWidget()
+        layout.addWidget(tabs)
+        observations = QWidget()
+        tabs.addTab(observations, "Pengamatan stasiun")
+        self._build_ui(observations)
+        self.forecast = BmkgForecastWidget((data_snapshot or {}).get("regions", []))
+        tabs.addTab(self.forecast, "Prakiraan cuaca BMKG")
+        self.rainfall = EcmwfRainfallWidget()
+        tabs.addTab(self.rainfall, "Prakiraan hujan ECMWF")
 
-    def _build_ui(self) -> None:
-        root = QVBoxLayout(self)
+    def _build_ui(self, observations: QWidget) -> None:
+        root = QVBoxLayout(observations)
         root.setContentsMargins(24, 24, 24, 24)
         root.setSpacing(20)
 
@@ -127,3 +140,6 @@ class MonitoringPage(QWidget):
             " akan ditampilkan setelah integrasi BBWS Citarum FFWS dilakukan.",
         )
         root.addWidget(self.empty_state, stretch=1)
+        public_monitoring = QLabel('<a href="https://sih3.wscitarum.id/monitoring">Buka portal monitoring BBWS Citarum</a>')
+        public_monitoring.setOpenExternalLinks(True)
+        root.addWidget(public_monitoring)

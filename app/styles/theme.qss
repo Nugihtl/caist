@@ -3,32 +3,6 @@
    Flood Prediction & Monitoring System
    ============================================================ */
 
-/* ---------- Warna Dasar ---------- */
-* {
-    /* Warna teks utama */
-    -caist-text-primary: #1e293b;
-    /* Warna teks sekunder */
-    -caist-text-secondary: #64748b;
-    /* Warna teks terang */
-    -caist-text-light: #94a3b8;
-    /* Background utama aplikasi */
-    -caist-bg-primary: #f1f5f9;
-    /* Background kertas/card */
-    -caist-bg-card: #ffffff;
-    /* Warna primer: deep navy */
-    -caist-primary: #1e3a5f;
-    /* Warna primer variant (hover/pressed) */
-    -caist-primary-hover: #154a7a;
-    /* Warna sekunder: teal */
-    -caist-secondary: #2a9d8f;
-    /* Aksen risiko */
-    -caist-risk-high: #c0392b;
-    -caist-risk-medium: #e67e22;
-    -caist-risk-low: #27ae60;
-    -caist-border: #e2e8f0;
-    -caist-shadow: rgba(0, 0, 0, 0.06);
-}
-
 /* ---------- Jendela Utama ---------- */
 QMainWindow {
     background-color: #f1f5f9;
@@ -72,18 +46,14 @@ QMainWindow {
     background: transparent;
 }
 
-#sidebarMenu {
-    background: transparent;
-    padding: 12px 8px;
-}
-
 QListWidget#sidebarMenu {
-    background: transparent;
+    background-color: #1e3a5f;
+    padding: 12px 8px;
     border: none;
     outline: none;
 }
 
-QListWidget::item {
+QListWidget#sidebarMenu::item {
     background: transparent;
     color: #cbd5e1;
     border: none;
@@ -94,19 +64,19 @@ QListWidget::item {
     min-height: 40px;
 }
 
-QListWidget::item#sidebarItem:hover {
+QListWidget#sidebarMenu::item:hover {
     background-color: #2d527a;
     color: #ffffff;
 }
 
-QListWidget::item#sidebarItem:selected {
-    background-color: #2a9d8f;
+QListWidget#sidebarMenu::item:selected {
+    background-color: #16796f;
     color: #ffffff;
     font-weight: bold;
 }
 
-QListWidget::item#sidebarItem:selected:hover {
-    background-color: #248578;
+QListWidget#sidebarMenu::item:selected:hover {
+    background-color: #12675e;
 }
 
 #sidebarIcon {

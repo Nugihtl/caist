@@ -30,6 +30,7 @@ WEATHER_FIELDS = ["request_id", "sha256", "retrieved_at_utc", "record_sha256", "
                   "precipitation_raw", "precipitation_unit", "precipitation_semantics",
                   "extra_fields_json", "source_record_json"]
 PILOT = "32.73.01.1001"
+LOCATION_IDENTITY_VERSION = 2
 
 
 class BadLocation(ValueError):
@@ -62,14 +63,26 @@ def parse_time(value, zone):
     return dt
 
 
-def location(loc, expected):
+def location(loc, expected, *, identity_version=LOCATION_IDENTITY_VERSION):
     if not isinstance(loc, dict):
         raise BadLocation("Missing BMKG lokasi object")
     for key, field in admin.IDENTITY:
         actual = loc.get(key)
         want = expected[field]
-        norm = admin.parent_name if key == "kotkab" else admin.name
-        if not isinstance(actual, str) or (actual != want if key.startswith("adm") else norm(actual) != norm(want)):
+        if not isinstance(actual, str):
+            raise BadLocation(f"{key} mismatch: {actual!r} != {want!r}")
+        if key.startswith("adm"):
+            matches = actual == want
+        elif key == "kecamatan":
+            code = expected["adm3_code"]
+            matches = admin.place_name(code, actual) == admin.place_name(code, want)
+        elif key == "desa" and identity_version == 2:
+            code = expected["adm4_code"]
+            matches = admin.place_name(code, actual) == admin.place_name(code, want)
+        else:
+            normalize = admin.parent_name if key == "kotkab" else admin.name
+            matches = normalize(actual) == normalize(want)
+        if not matches:
             raise BadLocation(f"{key} mismatch: {actual!r} != {want!r}")
         if key == "kotkab":
             token = admin.name(actual)
@@ -85,10 +98,10 @@ def location(loc, expected):
         raise BadLocation(str(exc)) from exc
 
 
-def flatten(body, expected, geom=None):
+def flatten(body, expected, geom=None, *, identity_version=LOCATION_IDENTITY_VERSION):
     payload = source_json(body)
     root = payload["lokasi"]
-    coordinates = location(root, expected)
+    coordinates = location(root, expected, identity_version=identity_version)
     inside = geom.covers(Point(coordinates)) if geom is not None else None
     rows, records, sizes = [], [], []
     groups = payload["data"]
@@ -96,7 +109,7 @@ def flatten(body, expected, geom=None):
         raise ValueError("Expected data[]")
     for group in groups:
         nested = group["lokasi"]
-        if location(nested, expected) != coordinates:
+        if location(nested, expected, identity_version=identity_version) != coordinates:
             raise BadLocation("Root and nested locations have different coordinates")
         days = group["cuaca"]
         if not isinstance(days, list):
@@ -289,6 +302,7 @@ def new_run(root, aid, kind, *, smoke_id=None, historical=None):
         "manifest.json": json_bytes({
             "kind": kind, "admin_id": aid, "smoke_id": smoke_id, "source": ATTRIBUTION,
             "created_at_utc": utc_text(utc_now()), "requested_adm4": requested,
+            "location_identity_version": LOCATION_IDENTITY_VERSION,
             "historical_only": sorted(retired), "stage4_sha256": digest(boundary),
             "historical_review": review if kind == "historical_probe" else None,
         }),
@@ -309,6 +323,9 @@ def collect(root, path, client):
 def build_view(path, inputs):
     stage = districts(inputs["stage4.geojson"])
     plan = json.loads(inputs["manifest.json"])
+    identity_version = plan.get("location_identity_version", 1)
+    if identity_version not in (1, 2):
+        raise ValueError("Unsupported weather location identity version")
     registry = read_csv(inputs["registry.csv"])
     by_code = {r["adm4_code"]: r for r in registry + read_csv(inputs["historical_probe_targets.csv"])}
     rows, items, failed, log, axes, checks = ([] for _ in range(6))
@@ -327,7 +344,8 @@ def build_view(path, inputs):
             if status != 200:
                 raise ValueError("No successful HTTP response")
             category = "invalid_forecast"
-            raw_rows, values, sizes = flatten(body, expected, stage[expected["adm3_code"]][1])
+            raw_rows, values, sizes = flatten(body, expected, stage[expected["adm3_code"]][1],
+                                              identity_version=identity_version)
             retrieved = datetime.fromisoformat(meta["responded_at_utc"])
             clean, conflicts, duplicates = deduplicate(raw_rows)
             local_duplicates += duplicates
