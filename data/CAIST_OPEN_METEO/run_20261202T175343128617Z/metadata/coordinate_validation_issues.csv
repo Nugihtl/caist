@@ -1,0 +1,13 @@
+csv_row,district_code,district_name,original_latitude,original_longitude,issue,actual_district_codes
+8,32.73.15,Bandung Kulon,-6.925,107.562,point_outside_expected_polygon,32.77.01
+10,32.73.12,Batununggal,-6.932,107.628,point_outside_expected_polygon,32.73.13
+13,32.73.22,Buahbatu,-6.945,107.643,point_outside_expected_polygon,32.73.16
+24,32.73.30,Mandalajati,-6.908,107.677,point_outside_expected_polygon,32.73.24
+26,32.73.23,Rancasari,-6.949,107.662,point_outside_expected_polygon,32.73.22
+27,32.73.11,Regol,-6.941,107.606,point_outside_expected_polygon,32.73.10
+31,32.73.26,Ujungberung,-6.917,107.697,point_outside_expected_polygon,32.73.29
+42,32.04.07,Cilengkrang,-6.89,107.712,point_outside_expected_polygon,32.73.26
+58,32.04.14,Pameungpeuk,-7.015,107.603,point_outside_expected_polygon,32.04.32
+72,32.17.12,Cipongkor,-7.009,107.422,point_outside_expected_polygon,32.17.14
+78,32.17.02,Parongpong,-6.798,107.575,point_outside_expected_polygon,32.17.03
+79,32.17.13,Rongga,-7.043,107.311,point_outside_expected_polygon,32.17.15

@@ -1,160 +1,142 @@
-"""Halaman Dashboard CAIST."""
+"""Dashboard with a full-width map and read-only historical summaries."""
 
 from __future__ import annotations
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
-    QHBoxLayout,
     QLabel,
+    QScrollArea,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
 
-from src.database.ui_readers import load_ui_snapshot
-from app.widgets.empty_state import EmptyStateWidget
 from app.widgets.leaflet_map import LeafletMapWidget
-from app.widgets.section_header import SectionHeader
-from app.widgets.summary_card import SummaryCard
+from config.settings import APP_DIR
+from src.database.ui_readers import load_ui_snapshot
+
+
+def _label(text: str, style_name: str, *, wrap: bool = False) -> QLabel:
+    label = QLabel(text)
+    label.setObjectName(style_name)
+    label.setTextFormat(Qt.TextFormat.PlainText)
+    label.setWordWrap(wrap)
+    return label
+
+
+def _date_range(data: dict) -> str:
+    start, end = data.get("date_start"), data.get("date_end")
+    return f"{start} – {end}" if start and end else "—"
+
+
+def _count(value: int) -> str:
+    return f"{value:,}".replace(",", ".")
 
 
 class DashboardPage(QWidget):
-    """Halaman utama Dashboard CAIST.
+    """Show the map first, with the database and monitoring context around it."""
 
-    Menampilkan ringkasan monitoring dan potensi banjir Bandung Raya
-    tanpa menampilkan data fiktif karena backend belum terintegrasi.
-    """
+    # Leave room for the KPI row and map heading on shorter displays.
+    COMPACT_HEIGHT = 680
 
     def __init__(self, parent=None, data_snapshot=None) -> None:
         super().__init__(parent)
         self.data_snapshot = data_snapshot if data_snapshot is not None else load_ui_snapshot()
         self._build_ui()
+        self.setStyleSheet((APP_DIR / "styles" / "dashboard.qss").read_text(encoding="utf-8"))
 
     def _build_ui(self) -> None:
         root = QVBoxLayout(self)
-        root.setContentsMargins(24, 24, 24, 24)
-        root.setSpacing(20)
+        root.setContentsMargins(0, 0, 0, 0)
 
-        # Judul halaman
-        header = SectionHeader(
-            title="Dashboard",
-            description="Ringkasan monitoring dan potensi banjir Bandung Raya",
-        )
-        root.addWidget(header)
+        self.scroll_area = QScrollArea()
+        self.scroll_area.setObjectName("dashboardScroll")
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setWidgetResizable(True)
+        root.addWidget(self.scroll_area)
 
-        # Kartu ringkasan
-        cards = QGridLayout()
-        cards.setSpacing(16)
+        self.content = QWidget()
+        self.content.setObjectName("dashboardContent")
+        layout = QVBoxLayout(self.content)
+        layout.setContentsMargins(20, 12, 20, 16)
+        layout.setSpacing(12)
 
         snapshot = self.data_snapshot
+        connected = snapshot.get("connected", False)
         history = snapshot.get("history", {})
         daily = snapshot.get("daily", {})
-        region_count = len(snapshot.get("regions", [])) if snapshot.get("connected") else 0
-
-        self.card_wilayah = SummaryCard(
-            value=str(region_count) if snapshot.get("connected") else "-",
-            label="Kecamatan Terhubung",
+        date_range = _date_range(daily) if connected else "—"
+        values = (
+            ("Kecamatan terhubung", _count(len(snapshot.get("regions", []))), False),
+            ("Kecamatan-hari banjir BNPB", _count(history.get("district_days", 0)), False),
+            ("Baris sumber BNPB", _count(history.get("source_rows", 0)), False),
+            ("Rentang CHIRPS", date_range, True),
         )
-        self.card_wilayah.set_icon("🗺️")
+        self.kpi_row = QWidget()
+        cards = QGridLayout(self.kpi_row)
+        cards.setContentsMargins(0, 0, 0, 0)
+        cards.setSpacing(10)
+        for column, (title, value, is_date) in enumerate(values):
+            card = QFrame()
+            card.setObjectName("dashboardCard")
+            card_layout = QVBoxLayout(card)
+            card_layout.setContentsMargins(12, 8, 12, 8)
+            card_layout.setSpacing(4)
+            card_layout.addWidget(_label(title, "dashboardKpiLabel", wrap=True))
+            value_name = "dashboardKpiDate" if is_date else "dashboardKpiValue"
+            card_layout.addWidget(_label(value if connected else "—", value_name, wrap=is_date))
+            card_layout.addStretch()
+            cards.addWidget(card, 0, column)
+            cards.setColumnStretch(column, 1)
+        layout.addWidget(self.kpi_row)
 
-        self.card_station = SummaryCard(
-            value=f"{history.get('district_days', 0):,}" if snapshot.get("connected") else "-",
-            label="Kecamatan-Hari Banjir BNPB",
+        self.map_section = QWidget()
+        map_layout = QVBoxLayout(self.map_section)
+        map_layout.setContentsMargins(0, 0, 0, 0)
+        map_layout.setSpacing(6)
+        map_layout.addWidget(_label("Peta Interaktif Bandung Raya", "dashboardMapTitle"))
+        self.map_widget = LeafletMapWidget()
+        map_layout.addWidget(self.map_widget, stretch=1)
+        layout.addWidget(self.map_section, stretch=1)
+
+        self.risk_section = self._summary(
+            "Ringkasan Tingkat Risiko",
+            "Estimasi risiko banjir operasional belum tersedia. Peta menampilkan batas kecamatan "
+            "dan jaringan sungai, bukan kategori risiko.",
         )
-        self.card_station.set_icon("📡")
+        layout.addWidget(self.risk_section)
 
-        self.card_risk = SummaryCard(
-            value=f"{history.get('source_rows', 0):,}" if snapshot.get("connected") else "-",
-            label="Baris Sumber BNPB",
+        rainfall = (
+            f"CHIRPS: {_count(daily['rows'])} baris curah hujan harian per kecamatan "
+            f"({date_range})."
+            if connected and daily.get("rows") and date_range != "—"
+            else "Data historis CHIRPS belum tersedia dari database lokal."
         )
-        self.card_risk.set_icon("⚠️")
-
-        self.card_update = SummaryCard(
-            value=(f"{daily.get('date_start', '-')} to {daily.get('date_end', '-')}" if snapshot.get("connected") else "Tidak terhubung"),
-            label="Rentang CHIRPS",
+        self.monitoring_section = self._summary(
+            "Ringkasan Monitoring Historis",
+            rainfall,
+            "CHIRPS bukan data real-time. Pemantauan tinggi muka air dan debit sungai "
+            "dari BBWS Citarum FFWS belum terhubung.",
         )
-        self.card_update.set_icon("🔄")
+        layout.addWidget(self.monitoring_section)
 
-        cards.addWidget(self.card_wilayah, 0, 0)
-        cards.addWidget(self.card_station, 0, 1)
-        cards.addWidget(self.card_risk, 0, 2)
-        cards.addWidget(self.card_update, 0, 3)
+        self.scroll_area.setWidget(self.content)
 
-        cards_frame = QFrame()
-        cards_frame.setObjectName("groupFrame")
-        cards_frame.setLayout(cards)
-        root.addWidget(cards_frame)
+    @staticmethod
+    def _summary(title: str, *lines: str) -> QFrame:
+        panel = QFrame()
+        panel.setObjectName("dashboardCard")
+        panel.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
+        layout = QVBoxLayout(panel)
+        layout.setContentsMargins(12, 8, 12, 8)
+        layout.setSpacing(3)
+        layout.addWidget(_label(title, "dashboardSummaryTitle", wrap=True))
+        for line in lines:
+            layout.addWidget(_label(line, "dashboardSummaryText", wrap=True))
+        return panel
 
-        # Baris tengah: peta (kiri) + ringkasan risiko (kanan)
-        middle = QHBoxLayout()
-        middle.setSpacing(20)
-
-        # Peta Leaflet - mengambil 2/3 lebar
-        map_section = QVBoxLayout()
-        map_section.setSpacing(12)
-        map_title = QLabel("Peta Interaktif Bandung Raya")
-        map_title.setObjectName("sectionTitle")
-        map_section.addWidget(map_title)
-
-        self.map_placeholder = LeafletMapWidget()
-        map_section.addWidget(self.map_placeholder, stretch=1)
-        map_section.setStretch(0, 0)
-        map_section.setStretch(1, 1)
-
-        map_frame = QFrame()
-        map_frame.setObjectName("groupFrame")
-        map_frame.setLayout(map_section)
-        middle.addWidget(map_frame, stretch=2)
-
-        # Ringkasan risiko - mengambil 1/3 lebar
-        risk_section = QVBoxLayout()
-        risk_section.setSpacing(12)
-        risk_title = QLabel("Ringkasan Tingkat Risiko")
-        risk_title.setObjectName("sectionTitle")
-        risk_section.addWidget(risk_title)
-
-        self.risk_high = SummaryCard(value="Belum tersedia", label="Risiko Tinggi")
-        self.risk_high.set_icon("🔴")
-
-        self.risk_medium = SummaryCard(value="Belum tersedia", label="Risiko Sedang")
-        self.risk_medium.set_icon("🟡")
-
-        self.risk_low = SummaryCard(value="Belum tersedia", label="Risiko Rendah")
-        self.risk_low.set_icon("🟢")
-
-        self.risk_na = SummaryCard(value="Belum tersedia", label="Data Tidak Tersedia")
-        self.risk_na.set_icon("⚪")
-
-        risk_section.addWidget(self.risk_high)
-        risk_section.addWidget(self.risk_medium)
-        risk_section.addWidget(self.risk_low)
-        risk_section.addWidget(self.risk_na)
-        risk_section.addStretch()
-
-        risk_frame = QFrame()
-        risk_frame.setObjectName("groupFrame")
-        risk_frame.setLayout(risk_section)
-        middle.addWidget(risk_frame, stretch=1)
-
-        root.addLayout(middle, stretch=1)
-
-        # Ringkasan monitoring - empty state
-        mon_section = QVBoxLayout()
-        mon_section.setSpacing(12)
-        mon_title = QLabel("Ringkasan Monitoring")
-        mon_title.setObjectName("sectionTitle")
-        mon_section.addWidget(mon_title)
-
-        self.monitoring_empty = EmptyStateWidget(
-            title="Data monitoring belum terhubung.",
-            subtitle=(
-                "Ringkasan curah hujan historis tersedia di kartu Dashboard. "
-                "Data tinggi muka air dan debit sungai real-time belum tersedia karena integrasi BBWS Citarum FFWS belum dilakukan."
-            ),
-        )
-        mon_section.addWidget(self.monitoring_empty)
-
-        mon_frame = QFrame()
-        mon_frame.setObjectName("groupFrame")
-        mon_frame.setLayout(mon_section)
-        root.addWidget(mon_frame)
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self.map_widget.set_compact(event.size().height() < self.COMPACT_HEIGHT)

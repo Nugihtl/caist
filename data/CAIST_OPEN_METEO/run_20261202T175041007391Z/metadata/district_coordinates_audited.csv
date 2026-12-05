@@ -1,0 +1,81 @@
+district_code,district_name,administrative_region,original_latitude,original_longitude,latitude,longitude,coordinate_source,coordinate_validation_status
+32.73.05,Andir,Kota Bandung,-6.915,107.579,-6.915,107.579,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.20,Antapani,Kota Bandung,-6.915,107.656,-6.915,107.656,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.24,Arcamanik,Kota Bandung,-6.91,107.671,-6.91,107.671,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.10,Astana Anyar,Kota Bandung,-6.931,107.597,-6.931,107.597,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.03,Babakan Ciparay,Kota Bandung,-6.936,107.577,-6.936,107.577,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.21,Bandung Kidul,Kota Bandung,-6.953,107.625,-6.953,107.625,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.15,Bandung Kulon,Kota Bandung,-6.925,107.562,-6.925,107.562,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.73.09,Bandung Wetan,Kota Bandung,-6.903,107.617,-6.903,107.617,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.12,Batununggal,Kota Bandung,-6.932,107.628,-6.932,107.628,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.73.04,Bojongloa Kaler,Kota Bandung,-6.935,107.587,-6.935,107.587,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.17,Bojongloa Kidul,Kota Bandung,-6.95,107.594,-6.95,107.594,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.22,Buahbatu,Kota Bandung,-6.945,107.643,-6.945,107.643,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.73.18,Cibeunying Kaler,Kota Bandung,-6.885,107.627,-6.885,107.627,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.14,Cibeunying Kidul,Kota Bandung,-6.902,107.636,-6.902,107.636,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.25,Cibiru,Kota Bandung,-6.931,107.716,-6.931,107.716,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.06,Cicendo,Kota Bandung,-6.905,107.591,-6.905,107.591,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.08,Cidadap,Kota Bandung,-6.865,107.603,-6.865,107.603,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.29,Cinambo,Kota Bandung,-6.934,107.689,-6.934,107.689,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.02,Coblong,Kota Bandung,-6.884,107.612,-6.884,107.612,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.27,Gedebage,Kota Bandung,-6.948,107.689,-6.948,107.689,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.16,Kiaracondong,Kota Bandung,-6.924,107.645,-6.924,107.645,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.13,Lengkong,Kota Bandung,-6.927,107.618,-6.927,107.618,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.30,Mandalajati,Kota Bandung,-6.908,107.677,-6.908,107.677,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.73.28,Panyileukan,Kota Bandung,-6.936,107.703,-6.936,107.703,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.23,Rancasari,Kota Bandung,-6.949,107.662,-6.949,107.662,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.73.11,Regol,Kota Bandung,-6.941,107.606,-6.941,107.606,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.73.07,Sukajadi,Kota Bandung,-6.885,107.593,-6.885,107.593,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.01,Sukasari,Kota Bandung,-6.868,107.587,-6.868,107.587,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.19,Sumur Bandung,Kota Bandung,-6.917,107.612,-6.917,107.612,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.73.26,Ujungberung,Kota Bandung,-6.917,107.697,-6.917,107.697,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.77.01,Cimahi Selatan,Kota Cimahi,-6.896,107.535,-6.896,107.535,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.77.02,Cimahi Tengah,Kota Cimahi,-6.873,107.545,-6.873,107.545,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.77.03,Cimahi Utara,Kota Cimahi,-6.853,107.55,-6.853,107.55,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.16,Arjasari,Kabupaten Bandung,-7.065,107.621,-7.065,107.621,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.32,Baleendah,Kabupaten Bandung,-6.993,107.629,-6.993,107.629,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.13,Banjaran,Kabupaten Bandung,-7.042,107.584,-7.042,107.584,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.08,Bojongsoang,Kabupaten Bandung,-6.974,107.634,-6.974,107.634,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.44,Cangkuang,Kabupaten Bandung,-7.039,107.551,-7.039,107.551,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.25,Cicalengka,Kabupaten Bandung,-6.983,107.836,-6.983,107.836,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.27,Cikancung,Kabupaten Bandung,-7.021,107.839,-7.021,107.839,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.07,Cilengkrang,Kabupaten Bandung,-6.89,107.712,-6.89,107.712,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.04.05,Cileunyi,Kabupaten Bandung,-6.938,107.747,-6.938,107.747,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.17,Cimaung,Kabupaten Bandung,-7.081,107.575,-7.081,107.575,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.06,Cimenyan,Kabupaten Bandung,-6.864,107.653,-6.864,107.653,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.29,Ciparay,Kabupaten Bandung,-7.038,107.703,-7.038,107.703,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.39,Ciwidey,Kabupaten Bandung,-7.095,107.458,-7.095,107.458,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.12,Dayeuhkolot,Kabupaten Bandung,-6.985,107.618,-6.985,107.618,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.36,Ibun,Kabupaten Bandung,-7.108,107.784,-7.108,107.784,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.11,Katapang,Kabupaten Bandung,-6.99,107.547,-6.99,107.547,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.31,Kertasari,Kabupaten Bandung,-7.195,107.662,-7.195,107.662,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.46,Kutawaringin,Kabupaten Bandung,-6.993,107.518,-6.993,107.518,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.33,Majalaya,Kabupaten Bandung,-7.044,107.755,-7.044,107.755,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.10,Margaasih,Kabupaten Bandung,-6.953,107.535,-6.953,107.535,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.09,Margahayu,Kabupaten Bandung,-6.965,107.571,-6.965,107.571,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.26,Nagreg,Kabupaten Bandung,-7.018,107.886,-7.018,107.886,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.30,Pacet,Kabupaten Bandung,-7.114,107.721,-7.114,107.721,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.14,Pameungpeuk,Kabupaten Bandung,-7.015,107.603,-7.015,107.603,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.04.15,Pangalengan,Kabupaten Bandung,-7.195,107.565,-7.195,107.565,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.35,Paseh,Kabupaten Bandung,-7.058,107.783,-7.058,107.783,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.38,Pasirjambu,Kabupaten Bandung,-7.126,107.481,-7.126,107.481,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.40,Rancabali,Kabupaten Bandung,-7.152,107.391,-7.152,107.391,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.28,Rancaekek,Kabupaten Bandung,-6.963,107.759,-6.963,107.759,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.34,Solokanjeruk,Kabupaten Bandung,-7.011,107.742,-7.011,107.742,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.04.37,Soreang,Kabupaten Bandung,-7.032,107.525,-7.032,107.525,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.09,Batujajar,Kabupaten Bandung Barat,-6.911,107.484,-6.911,107.484,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.10,Cihampelas,Kabupaten Bandung Barat,-6.945,107.491,-6.945,107.491,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.04,Cikalongwetan,Kabupaten Bandung Barat,-6.741,107.458,-6.741,107.458,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.11,Cililin,Kabupaten Bandung Barat,-6.983,107.466,-6.983,107.466,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.07,Cipatat,Kabupaten Bandung Barat,-6.828,107.412,-6.828,107.412,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.05,Cipeundeuy,Kabupaten Bandung Barat,-6.746,107.382,-6.746,107.382,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.12,Cipongkor,Kabupaten Bandung Barat,-7.009,107.422,-7.009,107.422,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.17.03,Cisarua,Kabupaten Bandung Barat,-6.791,107.551,-6.791,107.551,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.15,Gununghalu,Kabupaten Bandung Barat,-7.042,107.353,-7.042,107.353,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.01,Lembang,Kabupaten Bandung Barat,-6.815,107.618,-6.815,107.618,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.06,Ngamprah,Kabupaten Bandung Barat,-6.837,107.518,-6.837,107.518,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.08,Padalarang,Kabupaten Bandung Barat,-6.84,107.478,-6.84,107.478,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.02,Parongpong,Kabupaten Bandung Barat,-6.798,107.575,-6.798,107.575,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.17.13,Rongga,Kabupaten Bandung Barat,-7.043,107.311,-7.043,107.311,data/koordinat_kecamatan_bandung_raya.csv,invalid
+32.17.16,Saguling,Kabupaten Bandung Barat,-6.903,107.417,-6.903,107.417,data/koordinat_kecamatan_bandung_raya.csv,valid
+32.17.14,Sindangkerta,Kabupaten Bandung Barat,-7.041,107.439,-7.041,107.439,data/koordinat_kecamatan_bandung_raya.csv,valid

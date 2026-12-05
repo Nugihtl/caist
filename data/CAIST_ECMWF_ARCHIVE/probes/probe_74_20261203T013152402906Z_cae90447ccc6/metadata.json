@@ -1,0 +1,20 @@
+{
+  "cell_selection": "nearest",
+  "districts": {},
+  "elevation_configuration": "nan",
+  "expected_timestamps": 74,
+  "initialization_provenance": "unknown",
+  "kind": "probe",
+  "model": "ecmwf_ifs",
+  "model_grid_version": "O1280",
+  "model_initialization_utc": null,
+  "retrieval_completed_at_utc": "2026-12-03T01:31:52.670711Z",
+  "retrieval_started_at_utc": "2026-12-03T01:31:52.402906Z",
+  "schema_version": 1,
+  "snapshot_id": "probe_74_20261203T013152402906Z_cae90447ccc6",
+  "source_endpoint": "https://api.open-meteo.com/v1/ecmwf",
+  "variables": [
+    "precipitation",
+    "temperature_2m"
+  ]
+}

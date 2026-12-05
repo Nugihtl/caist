@@ -1,0 +1,82 @@
+[
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-03T01:55:37.025964Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_001.json",
+        "raw_sha256": "416f81ef1600bf64fdc5d173d3d8f120ea0f01011e81c82570d5a360ae36b6ce",
+        "requested_at_utc": "2026-12-03T01:55:30.037043Z",
+        "responded_at_utc": "2026-12-03T01:55:37.025964Z"
+      }
+    ],
+    "batch": 1,
+    "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+    "node_ids": [
+      "O1280:1178:1415",
+      "O1280:1178:1417",
+      "O1280:1179:1414",
+      "O1280:1179:1415",
+      "O1280:1179:1416",
+      "O1280:1179:1417",
+      "O1280:1179:1418",
+      "O1280:1179:1419",
+      "O1280:1180:1416",
+      "O1280:1180:1417"
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-7.13532500,-7.13532500,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-6.99472746,-6.99472746",
+      "longitude": "107.65004227,107.80219780,107.48310811,107.55912162,107.63513514,107.71114865,107.78716216,107.86317568,107.54430380,107.62025316",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "run": "2025-03-05T00:00",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "GMT"
+    }
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-03T01:55:40.899731Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_002.json",
+        "raw_sha256": "7e9e791851acf9f1228c283a2e485308b64c3a975777ce9fb303266a2c2e9a18",
+        "requested_at_utc": "2026-12-03T01:55:37.327567Z",
+        "responded_at_utc": "2026-12-03T01:55:40.899731Z"
+      }
+    ],
+    "batch": 2,
+    "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+    "node_ids": [
+      "O1280:1180:1418",
+      "O1280:1180:1419",
+      "O1280:1180:1420",
+      "O1280:1181:1417",
+      "O1280:1181:1418",
+      "O1280:1181:1419",
+      "O1280:1181:1420",
+      "O1280:1182:1421"
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-6.99472746,-6.99472746,-6.99472746,-6.92442869,-6.92442869,-6.92442869,-6.92442869,-6.85412992",
+      "longitude": "107.69620253,107.77215190,107.84810127,107.52951096,107.60539629,107.68128162,107.75716695,107.74220725",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "run": "2025-03-05T00:00",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "GMT"
+    }
+  }
+]

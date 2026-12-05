@@ -1,0 +1,48 @@
+/* Dashboard-only styles using CAIST's navy, teal and slate palette. */
+QScrollArea#dashboardScroll, QWidget#dashboardContent {
+    background-color: #f1f5f9;
+}
+
+QFrame#dashboardCard {
+    background-color: #ffffff;
+    border: 1px solid #dce5ee;
+    border-radius: 8px;
+}
+
+QLabel#dashboardKpiLabel {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel#dashboardKpiValue, QLabel#dashboardKpiDate, QLabel#dashboardMapTitle,
+QLabel#dashboardSummaryTitle {
+    color: #1e3a5f;
+    font-weight: 700;
+}
+
+QLabel#dashboardKpiValue {
+    font-size: 25px;
+}
+
+QLabel#dashboardKpiDate {
+    font-size: 16px;
+}
+
+QLabel#dashboardMapTitle {
+    font-size: 20px;
+}
+
+QLabel#dashboardSummaryTitle {
+    font-size: 15px;
+}
+
+QLabel#dashboardSummaryText {
+    color: #334155;
+    font-size: 13px;
+}
+
+QLabel#leafletStatus {
+    color: #475569;
+    font-size: 11px;
+}

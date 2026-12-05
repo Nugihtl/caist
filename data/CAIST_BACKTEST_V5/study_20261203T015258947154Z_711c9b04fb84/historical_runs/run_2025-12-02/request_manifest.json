@@ -1,0 +1,119 @@
+[
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-03T01:56:57.316998Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_001.json",
+        "raw_sha256": "dfaec84248e817ab8a0dfafa7f92637e26496038b2d023e86df45dedcad94c3b",
+        "requested_at_utc": "2026-12-03T01:56:55.676814Z",
+        "responded_at_utc": "2026-12-03T01:56:57.316998Z"
+      }
+    ],
+    "batch": 1,
+    "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+    "node_ids": [
+      "O1280:1176:1409",
+      "O1280:1176:1410",
+      "O1280:1176:1411",
+      "O1280:1176:1412",
+      "O1280:1177:1410",
+      "O1280:1177:1411",
+      "O1280:1177:1412",
+      "O1280:1177:1413",
+      "O1280:1177:1414",
+      "O1280:1178:1412"
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-7.27592253,-7.27592253,-7.27592253,-7.27592253,-7.20562376,-7.20562376,-7.20562376,-7.20562376,-7.20562376,-7.13532500",
+      "longitude": "107.37510584,107.45131245,107.52751905,107.60372566,107.36040609,107.43654822,107.51269036,107.58883249,107.66497462,107.42180896",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "run": "2025-12-02T00:00",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "GMT"
+    }
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-03T01:57:00.190526Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_002.json",
+        "raw_sha256": "99be725c74f865fd2f728384d7490c4b1c388a51624af6070146bbd34cb21d50",
+        "requested_at_utc": "2026-12-03T01:56:57.617675Z",
+        "responded_at_utc": "2026-12-03T01:57:00.190526Z"
+      }
+    ],
+    "batch": 2,
+    "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+    "node_ids": [
+      "O1280:1178:1413",
+      "O1280:1178:1414",
+      "O1280:1178:1415",
+      "O1280:1179:1413",
+      "O1280:1179:1414",
+      "O1280:1179:1415",
+      "O1280:1179:1416",
+      "O1280:1179:1417",
+      "O1280:1180:1415",
+      "O1280:1180:1416"
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-7.13532500,-7.13532500,-7.13532500,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-6.99472746,-6.99472746",
+      "longitude": "107.49788673,107.57396450,107.65004227,107.40709459,107.48310811,107.55912162,107.63513514,107.71114865,107.46835443,107.54430380",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "run": "2025-12-02T00:00",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "GMT"
+    }
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-03T01:57:01.797931Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_003.json",
+        "raw_sha256": "a369fd7400a1fd093b9adffa8384a11f2ff56a860d9c6840a45d33dfc2be1a9c",
+        "requested_at_utc": "2026-12-03T01:57:00.491446Z",
+        "responded_at_utc": "2026-12-03T01:57:01.797931Z"
+      }
+    ],
+    "batch": 3,
+    "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+    "node_ids": [
+      "O1280:1180:1417",
+      "O1280:1180:1418",
+      "O1280:1181:1418",
+      "O1280:1181:1419"
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-6.99472746,-6.99472746,-6.92442869,-6.92442869",
+      "longitude": "107.62025316,107.69620253,107.60539629,107.68128162",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "run": "2025-12-02T00:00",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "GMT"
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "district_records": 292,
+  "expected_district_records": 292,
+  "expected_grid_records": 876,
+  "first_valid_time_utc": "2025-08-16T00:00:00Z",
+  "fully_future_precipitation_periods": 0,
+  "grid_records": 876,
+  "issues": [],
+  "last_valid_time_utc": "2025-08-19T00:00:00Z",
+  "null_district_values": {
+    "precipitation": 2
+  },
+  "null_grid_values": {
+    "precipitation": 6
+  },
+  "parsed_nodes": 6,
+  "requested_nodes": 6,
+  "snapshot_content_fingerprint": "f2d2ef48c71a7d8de2816822888aca7b268b88edd433f87f42d197d060791df2",
+  "time_axes_consistent": true,
+  "valid_timestamps": 73
+}

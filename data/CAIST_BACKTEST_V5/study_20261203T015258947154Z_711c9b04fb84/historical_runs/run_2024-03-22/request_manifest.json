@@ -1,0 +1,43 @@
+[
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": "ConnectionError",
+        "finished_at_utc": "2026-12-03T01:53:26.261582Z",
+        "http_status": null,
+        "raw_file": null,
+        "raw_sha256": null,
+        "requested_at_utc": "2026-12-03T01:53:14.909676Z",
+        "responded_at_utc": null
+      }
+    ],
+    "batch": 1,
+    "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+    "node_ids": [
+      "O1280:1180:1411",
+      "O1280:1180:1412",
+      "O1280:1180:1413",
+      "O1280:1180:1414",
+      "O1280:1181:1413",
+      "O1280:1181:1414",
+      "O1280:1181:1415",
+      "O1280:1181:1416",
+      "O1280:1182:1415",
+      "O1280:1182:1416"
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-6.99472746,-6.99472746,-6.99472746,-6.99472746,-6.92442869,-6.92442869,-6.92442869,-6.92442869,-6.85412992,-6.85412992",
+      "longitude": "107.16455696,107.24050633,107.31645570,107.39240506,107.22596965,107.30185497,107.37774030,107.45362563,107.28727885,107.36310025",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "run": "2024-03-22T00:00",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "GMT"
+    }
+  }
+]

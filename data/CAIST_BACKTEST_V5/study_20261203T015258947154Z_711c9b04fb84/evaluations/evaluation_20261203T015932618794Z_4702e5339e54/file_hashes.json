@@ -1,0 +1,22 @@
+{
+  "backtesting_report.md": "4cfad1213271bda91a57d18c90b159602ee0a3219f41430a4bd0575e046cfbe3",
+  "contingency_metrics.csv": "5b4937fe460530d9b5acef75d4fa4d57dda2bc446cb75ca58c72c7f62437465c",
+  "control_period_inventory.csv": "2e9061c511cab0b2bd7acf878bcc019eb41b3e995bbb70419c49b05e8eb6342c",
+  "district_event_comparison.csv": "443f14aacbd5a06e8ef9f7e47ce1f0000bcd07cef2f5f4819aa6becfbdc0e7e3",
+  "event_inventory.csv": "357cfd8a344a02b5c525e4e118be7f822f90abc8708eacc80d0d3bd928ef1305",
+  "figures/flood_associated_vs_controls.png": "08375afb83b3c0e7ceada46e531d0a72ae4ba8254a59d32dfcfeb112ab87cf81",
+  "figures/forecast_chirps_scatter.png": "2dc9a8cf1d5d059660e088a416982015c4e56e4d90bfa195772d64bed5270aa5",
+  "figures/forecast_chirps_time_series.png": "5fac285a0a4672cf850c9aecb0c3e36e3e8a3d70fee3a1812ce6824560335ac4",
+  "figures/mae_by_lead.png": "7ad93048e265a0f492293442853aa818e33c3e78b411943f54b888181e64ec2b",
+  "figures/mir_voronoi.png": "7deca5cdf66609658ea1865f70a0353cc46d1284d0a7cb11388cca6c7d5c5cf7",
+  "figures/rainfall_threshold_metrics.png": "cb07ee87fb9ffd2a27edf9af261925ea1854fc4b6c5c3941df06758d46b2f08c",
+  "figures/rmse_by_lead.png": "7df525c32d027f7b6f3147b72e1d1995ffb4a772b51de93211dc2d65d463c18a",
+  "flood_association_summary.csv": "77950441d4c3a583a60e1fe82c67ab089a0ad1c408e0021154fab9ac33123bab",
+  "forecast_revisions.csv": "11c695b11a169b3e71e661f35c48b104bd6f135218867509980184ddfab0363e",
+  "forecast_verification.csv": "7d6503960c4d2d959fd3aff6320beb11830dbd7d6ed9f7481b4154927e7aa801",
+  "historical_run_inventory.csv": "3c8f95138d435ad290c867c619024684ba59313b5b6ba70a4013306bb2c2c449",
+  "mir_voronoi_comparison.csv": "0b2e3569bea2d6a7412fb1f0ef7f9232ba556affef8e6a888e15e4afd90df565",
+  "quality_report.json": "e8bfcc846b4c30048773fc83c86744620bb8aeb46c0e3e02d6df8c69d07946c0",
+  "sample_selection_audit.csv": "486a2ec9121ef312149242308c09a03e82de26a66ccda22b08ea046f1519479e",
+  "verification_metrics.csv": "f7ab2a072345ac4db4c8feb862c3fff84e4eefc4c5ad090ed3f69a28800750c6"
+}

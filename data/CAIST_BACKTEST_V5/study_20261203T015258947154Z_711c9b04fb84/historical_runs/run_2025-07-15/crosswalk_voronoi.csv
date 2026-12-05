@@ -1,0 +1,2 @@
+node_id,district_code,district_name,node_latitude,node_longitude,intersection_area_m2,district_area_m2,coverage_weight,method,model_name,grid_definition
+O1280:1181:1419,32.73.20,Antapani,-6.924428689827662,107.68128161888701,4224991.54497217,4224991.544972174,0.9999999999999991,voronoi,ecmwf_ifs,O1280

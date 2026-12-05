@@ -1,0 +1,3 @@
+node_id,district_code,district_name,node_latitude,node_longitude,intersection_area_m2,district_area_m2,coverage_weight,method,model_name,grid_definition
+O1280:1182:1418,32.17.06,Ngamprah,-6.8541299214160185,107.51474304970515,26620687.392172076,32593435.807005506,0.816749960016499,mir,ecmwf_ifs,O1280
+O1280:1183:1419,32.17.06,Ngamprah,-6.78383115300398,107.5,5972748.409881718,32593435.807005506,0.18325003983157734,mir,ecmwf_ifs,O1280

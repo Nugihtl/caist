@@ -1,0 +1,45 @@
+{
+  "crosswalk_by_kind": {
+    "live": {
+      "district_hours_ranked": 5760,
+      "district_hours_with_rank_change": 2631,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.7967138834025984,
+      "max_absolute_rank_change": 38.5,
+      "mean_absolute_difference_mm": 0.0036593194775035036,
+      "paired_district_hours": 5760
+    },
+    "single_run": {
+      "district_hours_ranked": 288,
+      "district_hours_with_rank_change": 0,
+      "max_absolute_coverage_difference_pp": 0.0,
+      "max_absolute_difference_mm": 0.28069525987214705,
+      "max_absolute_rank_change": 0.0,
+      "mean_absolute_difference_mm": 0.008978993393513842,
+      "paired_district_hours": 360
+    }
+  },
+  "historical_complete_district_method_windows": 30,
+  "historical_total_district_method_windows": 30,
+  "matching_content_distinct_retrievals": [],
+  "revisions_by_kind": {
+    "live": {
+      "changed_pairs": 0,
+      "comparable_rainfall_pairs": 0,
+      "max_absolute_revision_mm": null,
+      "mean_absolute_revision_mm": null,
+      "pairs": 0
+    },
+    "single_run": {
+      "changed_pairs": 124,
+      "comparable_rainfall_pairs": 240,
+      "max_absolute_revision_mm": 7.882959504993522,
+      "mean_absolute_revision_mm": 0.4093180624451135,
+      "pairs": 240
+    }
+  },
+  "snapshots": {
+    "live": 1,
+    "single_run": 9
+  }
+}

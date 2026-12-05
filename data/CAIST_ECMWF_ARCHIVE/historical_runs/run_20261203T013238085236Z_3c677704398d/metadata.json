@@ -1,0 +1,27 @@
+{
+  "cell_selection": "nearest",
+  "districts": {
+    "32.04.33": "Majalaya"
+  },
+  "elevation_configuration": "nan",
+  "event_date": "2026-02-12",
+  "expected_timestamps": 73,
+  "initialization_provenance": "official Single Runs API run parameter",
+  "kind": "single_run",
+  "lead_window_end_hour": 48,
+  "lead_window_start_hour": 24,
+  "mir_source_revision": "a6aa934934a757a03e3399b8593a24598466e7d5",
+  "model": "ecmwf_ifs",
+  "model_grid_version": "O1280",
+  "model_initialization_utc": "2026-02-11T00:00:00Z",
+  "retrieval_completed_at_utc": "2026-12-03T01:32:41.512470Z",
+  "retrieval_started_at_utc": "2026-12-03T01:32:38.085236Z",
+  "run_parameter": "2026-02-11T00:00",
+  "schema_version": 1,
+  "snapshot_id": "run_20261203T013238085236Z_3c677704398d",
+  "source_endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+  "variables": [
+    "precipitation",
+    "temperature_2m"
+  ]
+}

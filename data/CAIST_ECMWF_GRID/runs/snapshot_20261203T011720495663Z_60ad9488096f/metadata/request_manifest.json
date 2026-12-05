@@ -1,0 +1,226 @@
+[
+  {
+    "batch": 1,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "parameters": {
+      "latitude": "-7.27592253,-7.27592253,-7.27592253,-7.27592253,-7.27592253,-7.27592253,-7.20562376,-7.20562376,-7.20562376,-7.20562376",
+      "longitude": "107.37510584,107.45131245,107.52751905,107.60372566,107.67993226,107.75613887,107.28426396,107.36040609,107.43654822,107.51269036",
+      "models": "ecmwf_ifs",
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "forecast_hours": 72,
+      "timezone": "Asia/Jakarta",
+      "timeformat": "iso8601",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm"
+    },
+    "node_ids": [
+      "O1280:1176:1409",
+      "O1280:1176:1410",
+      "O1280:1176:1411",
+      "O1280:1176:1412",
+      "O1280:1176:1413",
+      "O1280:1176:1414",
+      "O1280:1177:1409",
+      "O1280:1177:1410",
+      "O1280:1177:1411",
+      "O1280:1177:1412"
+    ]
+  },
+  {
+    "batch": 2,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "parameters": {
+      "latitude": "-7.20562376,-7.20562376,-7.20562376,-7.13532500,-7.13532500,-7.13532500,-7.13532500,-7.13532500,-7.13532500,-7.13532500",
+      "longitude": "107.58883249,107.66497462,107.74111675,107.26965342,107.34573119,107.42180896,107.49788673,107.57396450,107.65004227,107.72612003",
+      "models": "ecmwf_ifs",
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "forecast_hours": 72,
+      "timezone": "Asia/Jakarta",
+      "timeformat": "iso8601",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm"
+    },
+    "node_ids": [
+      "O1280:1177:1413",
+      "O1280:1177:1414",
+      "O1280:1177:1415",
+      "O1280:1178:1410",
+      "O1280:1178:1411",
+      "O1280:1178:1412",
+      "O1280:1178:1413",
+      "O1280:1178:1414",
+      "O1280:1178:1415",
+      "O1280:1178:1416"
+    ]
+  },
+  {
+    "batch": 3,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "parameters": {
+      "latitude": "-7.13532500,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623",
+      "longitude": "107.80219780,107.17905405,107.25506757,107.33108108,107.40709459,107.48310811,107.55912162,107.63513514,107.71114865,107.78716216",
+      "models": "ecmwf_ifs",
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "forecast_hours": 72,
+      "timezone": "Asia/Jakarta",
+      "timeformat": "iso8601",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm"
+    },
+    "node_ids": [
+      "O1280:1178:1417",
+      "O1280:1179:1410",
+      "O1280:1179:1411",
+      "O1280:1179:1412",
+      "O1280:1179:1413",
+      "O1280:1179:1414",
+      "O1280:1179:1415",
+      "O1280:1179:1416",
+      "O1280:1179:1417",
+      "O1280:1179:1418"
+    ]
+  },
+  {
+    "batch": 4,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "parameters": {
+      "latitude": "-7.06502623,-7.06502623,-6.99472746,-6.99472746,-6.99472746,-6.99472746,-6.99472746,-6.99472746,-6.99472746,-6.99472746",
+      "longitude": "107.86317568,107.93918919,107.16455696,107.24050633,107.31645570,107.39240506,107.46835443,107.54430380,107.62025316,107.69620253",
+      "models": "ecmwf_ifs",
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "forecast_hours": 72,
+      "timezone": "Asia/Jakarta",
+      "timeformat": "iso8601",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm"
+    },
+    "node_ids": [
+      "O1280:1179:1419",
+      "O1280:1179:1420",
+      "O1280:1180:1411",
+      "O1280:1180:1412",
+      "O1280:1180:1413",
+      "O1280:1180:1414",
+      "O1280:1180:1415",
+      "O1280:1180:1416",
+      "O1280:1180:1417",
+      "O1280:1180:1418"
+    ]
+  },
+  {
+    "batch": 5,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "parameters": {
+      "latitude": "-6.99472746,-6.99472746,-6.99472746,-6.92442869,-6.92442869,-6.92442869,-6.92442869,-6.92442869,-6.92442869,-6.92442869",
+      "longitude": "107.77215190,107.84810127,107.92405063,107.22596965,107.30185497,107.37774030,107.45362563,107.52951096,107.60539629,107.68128162",
+      "models": "ecmwf_ifs",
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "forecast_hours": 72,
+      "timezone": "Asia/Jakarta",
+      "timeformat": "iso8601",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm"
+    },
+    "node_ids": [
+      "O1280:1180:1419",
+      "O1280:1180:1420",
+      "O1280:1180:1421",
+      "O1280:1181:1413",
+      "O1280:1181:1414",
+      "O1280:1181:1415",
+      "O1280:1181:1416",
+      "O1280:1181:1417",
+      "O1280:1181:1418",
+      "O1280:1181:1419"
+    ]
+  },
+  {
+    "batch": 6,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "parameters": {
+      "latitude": "-6.92442869,-6.92442869,-6.85412992,-6.85412992,-6.85412992,-6.85412992,-6.85412992,-6.85412992,-6.85412992,-6.78383115",
+      "longitude": "107.75716695,107.90893761,107.28727885,107.36310025,107.43892165,107.51474305,107.59056445,107.66638585,107.74220725,107.27272727",
+      "models": "ecmwf_ifs",
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "forecast_hours": 72,
+      "timezone": "Asia/Jakarta",
+      "timeformat": "iso8601",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm"
+    },
+    "node_ids": [
+      "O1280:1181:1420",
+      "O1280:1181:1422",
+      "O1280:1182:1415",
+      "O1280:1182:1416",
+      "O1280:1182:1417",
+      "O1280:1182:1418",
+      "O1280:1182:1419",
+      "O1280:1182:1420",
+      "O1280:1182:1421",
+      "O1280:1183:1416"
+    ]
+  },
+  {
+    "batch": 7,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "parameters": {
+      "latitude": "-6.78383115,-6.78383115,-6.78383115,-6.78383115,-6.78383115,-6.78383115,-6.71353238,-6.71353238,-6.71353238,-6.71353238",
+      "longitude": "107.34848485,107.42424242,107.50000000,107.57575758,107.65151515,107.72727273,107.25820017,107.33389403,107.40958789,107.48528175",
+      "models": "ecmwf_ifs",
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "forecast_hours": 72,
+      "timezone": "Asia/Jakarta",
+      "timeformat": "iso8601",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm"
+    },
+    "node_ids": [
+      "O1280:1183:1417",
+      "O1280:1183:1418",
+      "O1280:1183:1419",
+      "O1280:1183:1420",
+      "O1280:1183:1421",
+      "O1280:1183:1422",
+      "O1280:1184:1417",
+      "O1280:1184:1418",
+      "O1280:1184:1419",
+      "O1280:1184:1420"
+    ]
+  },
+  {
+    "batch": 8,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "parameters": {
+      "latitude": "-6.71353238,-6.71353238",
+      "longitude": "107.56097561,107.63666947",
+      "models": "ecmwf_ifs",
+      "cell_selection": "nearest",
+      "elevation": "nan,nan",
+      "hourly": "precipitation,temperature_2m",
+      "forecast_hours": 72,
+      "timezone": "Asia/Jakarta",
+      "timeformat": "iso8601",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm"
+    },
+    "node_ids": [
+      "O1280:1184:1421",
+      "O1280:1184:1422"
+    ]
+  }
+]

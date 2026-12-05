@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <base href="/30/" />
+    <title>Pemberian Dan Pemutakhiran Kode, Data Wilayah Administrasi Pemerintahan, Dan Pulau | Database Peraturan | JDIH BPK</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" href="assets/media/logos/bpk-ico.ico" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
+    <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="/css/read-page.css" rel="stylesheet" type="text/css" />
+</head>
+<body class="read-page">
+    
+<div class="read-shell">
+    <header class="read-header">
+        <div class="read-header-left">
+            <button type="button" class="read-icon-btn read-sidebar-toggle" id="read-sidebar-toggle" title="Menu">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+            <a class="read-btn-back" href="/Details/322942/keputusan-mendagri-no-nomor-30022-2138-tahun">
+                <i class="bi bi-arrow-left"></i>
+                Kembali
+            </a>
+            <div class="read-title">
+                <h1 title="Pemberian Dan Pemutakhiran Kode, Data Wilayah Administrasi Pemerintahan, Dan Pulau">Pemberian Dan Pemutakhiran Kode, Data Wilayah Administrasi Pemerintahan, Dan Pulau</h1>
+                <p title="Keputusan Menteri Dalam Negeri Nomor Nomor 300.2.2-2138 Tahun 2025 Tahun 2025 &#x2014; Lampiran-Kepmen 300.2.2-2138 Tahun 2025.pdf">Keputusan Menteri Dalam Negeri Nomor Nomor 300.2.2-2138 Tahun 2025 Tahun 2025 &#x2014; Lampiran-Kepmen 300.2.2-2138 Tahun 2025.pdf</p>
+            </div>
+        </div>
+        <div class="read-header-center">
+            <div class="read-search" id="read-search-wrap">
+                <i class="bi bi-search"></i>
+                <input id="read-search" type="search" placeholder="Cari dalam dokumen" autocomplete="off" />
+                <span class="read-search-spinner" aria-hidden="true"></span>
+            </div>
+            <div class="read-pager">
+                <button type="button" class="read-icon-btn" id="read-prev-page" title="Halaman sebelumnya">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <span id="read-page-label">Hal. 1 / 1</span>
+                <button type="button" class="read-icon-btn" id="read-next-page" title="Halaman berikutnya">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="read-header-right">
+            <div class="read-zoom">
+                <button type="button" class="read-icon-btn" id="read-zoom-out" title="Perkecil">−</button>
+                <span id="read-zoom-label">100%</span>
+                <button type="button" class="read-icon-btn" id="read-zoom-in" title="Perbesar">+</button>
+            </div>
+            <a class="read-btn-download" href="/Download/384753/Lampiran-Kepmen%20300.2.2-2138%20Tahun%202025.pdf">Unduh PDF</a>
+            <button type="button" class="read-btn-cite" id="read-cite">Salin sitasi</button>
+        </div>
+    </header>
+    <div class="read-body">
+        <aside class="read-sidebar" id="read-sidebar">
+            <div class="read-tabs">
+                <button type="button" class="read-tab is-active" data-tab="struktur">Struktur</button>
+                <button type="button" class="read-tab" data-tab="hasil" id="read-tab-hasil">Pencarian</button>
+                <button type="button" class="read-tab" data-tab="halaman">Halaman</button>
+            </div>
+            <div class="read-panel is-active" id="read-struktur">
+                <div class="read-empty">Memuat daftar isi…</div>
+            </div>
+            <div class="read-panel" id="read-hasil">
+                <div class="read-empty">Cari kata atau frasa di dalam dokumen.</div>
+            </div>
+            <div class="read-panel" id="read-halaman">
+                <div class="read-empty">Memuat halaman…</div>
+            </div>
+        </aside>
+        <div class="read-viewer-wrap">
+            <div id="viewer"></div>
+        </div>
+    </div>
+</div>
+
+
+    <script src="assets/plugins/global/plugins.bundle.js"></script>
+    
+    <script src="/lib/pdfjs-express-viewer/webviewer.min.js"></script>
+    <script>
+        window.readPageConfig = {"fileUrl":"/Download/384753/Lampiran-Kepmen%20300.2.2-2138%20Tahun%202025.pdf?embed=True","downloadUrl":"/Download/384753/Lampiran-Kepmen%20300.2.2-2138%20Tahun%202025.pdf","fileName":"Lampiran-Kepmen 300.2.2-2138 Tahun 2025.pdf","citation":"Keputusan Menteri Dalam Negeri Nomor Nomor 300.2.2-2138 Tahun 2025 Tahun 2025 tentang Pemberian Dan Pemutakhiran Kode, Data Wilayah Administrasi Pemerintahan, Dan Pulau.\r\nhttp://peraturan.bpk.go.id/Download/384753/Lampiran-Kepmen%20300.2.2-2138%20Tahun%202025.pdf\r\nDatabase Peraturan JDIH BPK RI.","initialPage":1};
+    </script>
+    <script src="/js/read-viewer.js"></script>
+
+</body>
+</html>
