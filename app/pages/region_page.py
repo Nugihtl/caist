@@ -43,8 +43,8 @@ class RegionPage(QWidget):
         if not self.data_snapshot.get("connected"):
             entries = [{"name": "Database CAIST", "status": "Belum tersedia",
                         "detail": self.data_snapshot.get("error") or "Database lokal belum tersedia."}]
-        entries.append({"name": "Monitoring BBWS Citarum FFWS", "status": "Belum tersedia",
-                        "detail": "Feed real-time belum diintegrasikan."})
+        entries.append({"name": "BBWS Citarum SIH3", "status": "Sumber daring",
+                        "detail": "Lihat pembacaan terbaru di Monitoring → Pengamatan stasiun."})
         self.table.setRowCount(len(entries))
         for row, source in enumerate(entries):
             for column, value in enumerate((source["name"], source["status"], source["detail"])):

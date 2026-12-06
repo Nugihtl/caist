@@ -156,7 +156,17 @@ def test_leaflet_canvas_follows_webview_after_resize_and_reshow(monkeypatch):
         assert expected[1] >= 420
 
     payload = {
-        "boundaries": {"status": "unavailable", "count": 0},
+        "boundaries": {
+            "status": "available", "count": 1,
+            "geojson": {"type": "FeatureCollection", "features": [{
+                "type": "Feature",
+                "properties": {"district_code": "test", "district_name": "Test district"},
+                "geometry": {"type": "Polygon", "coordinates": [[
+                    [107.0, -7.0], [107.005, -7.0], [107.005, -6.995],
+                    [107.0, -6.995], [107.0, -7.0],
+                ]]},
+            }]},
+        },
         "rivers": {"status": "unavailable", "count": 0},
         "coverage_note": "Test fixture only",
     }
@@ -180,7 +190,17 @@ def test_leaflet_canvas_follows_webview_after_resize_and_reshow(monkeypatch):
         wait_for(lambda: "Test fixture only" in widget.status_label.text(), timeout=10)
         assert_canvas_matches_view()
         assert evaluate("getComputedStyle(document.getElementById('map-status')).display") == "none"
-        evaluate("window.caistMap.map.setView([-6.92, 107.61], 11, {animate: false}); void 0;")
+        widget.bridge.set_h1_index({"test": {"rain_mm": 13, "score": 64}})
+        wait_for(lambda: evaluate("document.querySelector('.h1-legend').hidden") is False)
+        values_script = """JSON.stringify(Object.values(window.caistMap.map._layers)
+            .filter(layer => layer.feature?.properties.score === 64)
+            .map(layer => [layer.feature.properties.rain_mm, layer.options.fillColor]))"""
+        values = json.loads(evaluate(values_script))
+        assert len(values) == 1 and values[0][0] == 13 and values[0][1].startswith("rgb(")
+        widget.bridge.set_h1_index({})
+        wait_for(lambda: evaluate("document.querySelector('.h1-legend').hidden") is True)
+        wait_for(lambda: evaluate("window.caistMap.map.getZoom()") == 12)
+        assert evaluate("window.caistMap.map.setView([-6.92, 107.61], 11, {animate: false}).getZoom()") == 11
 
         stack.setCurrentWidget(blank)
         stack.resize(555, 440)

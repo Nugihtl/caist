@@ -197,7 +197,7 @@ QScrollArea {
 }
 
 #statusBadge[status="available"] {
-    background-color: #27ae60;
+    background-color: #167247;
 }
 
 #statusBadge[status="unavailable"] {
@@ -205,7 +205,7 @@ QScrollArea {
 }
 
 #statusBadge[status="pending"] {
-    background-color: #e67e22;
+    background-color: #9a4b05;
 }
 
 /* ---------- Map Placeholder ---------- */
@@ -295,6 +295,44 @@ QPushButton#secondaryButton:hover {
     background-color: #f8fafc;
 }
 
+/* ---------- Tab Monitoring ---------- */
+QTabWidget#monitoringTabs::pane {
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+}
+
+#monitoringTabs QTabBar::tab {
+    background-color: #e2e8f0;
+    color: #1e3a5f;
+    padding: 10px 14px;
+    margin-right: 2px;
+    border: 1px solid #cbd5e1;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+#monitoringTabs QTabBar::tab:selected {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    border-color: #1e3a5f;
+}
+
+#stationObservations #summaryCard {
+    min-height: 76px;
+    max-height: 76px;
+    padding: 0;
+}
+
+#stationObservations #emptyState {
+    min-height: 0;
+    padding: 0;
+    border: none;
+}
+
+#stationObservations #emptyStateSubtitle {
+    color: #64748b;
+}
+
 /* ---------- Tabel ---------- */
 QTableView {
     background-color: #ffffff;
@@ -312,6 +350,11 @@ QTableView::item {
 
 QTableView::item:selected {
     background-color: #e0f2f1;
+}
+
+QTableView QTableCornerButton::section {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
 }
 
 QHeaderView::section {

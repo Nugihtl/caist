@@ -6,8 +6,9 @@ antarmuka desktop yang modular dan konsisten.
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import (
+    QApplication,
     QFrame,
     QHBoxLayout,
     QMainWindow,
@@ -17,7 +18,6 @@ from PySide6.QtWidgets import (
 )
 
 from config.settings import APP_DIR, WINDOW_HEIGHT, WINDOW_TITLE, WINDOW_WIDTH
-from app.widgets.empty_state import EmptyStateWidget
 from app.widgets.header import HeaderWidget
 from app.widgets.sidebar import SidebarWidget
 
@@ -27,6 +27,27 @@ from app.pages.monitoring_page import MonitoringPage
 from app.pages.prediction_page import PredictionPage
 from app.pages.region_page import RegionPage
 from src.database.ui_readers import load_ui_snapshot
+
+
+def configure_theme(app: QApplication) -> None:
+    """Samakan palet widget dan popup Qt dengan tema terang CAIST."""
+    app.setStyle("Fusion")
+    palette = QPalette(QColor("#ffffff"), QColor("#f1f5f9"))
+    role = QPalette.ColorRole
+    for color_role, color in (
+        (role.WindowText, "#1e293b"),
+        (role.Text, "#1e293b"),
+        (role.ButtonText, "#1e293b"),
+        (role.Base, "#ffffff"),
+        (role.AlternateBase, "#f8fafc"),
+        (role.Highlight, "#e0f2f1"),
+        (role.HighlightedText, "#1e3a5f"),
+        (role.Link, "#075985"),
+    ):
+        palette.setColor(color_role, QColor(color))
+    for color_role in (role.WindowText, role.Text, role.ButtonText):
+        palette.setColor(QPalette.ColorGroup.Disabled, color_role, QColor("#64748b"))
+    app.setPalette(palette)
 
 
 class MainWindow(QMainWindow):
@@ -60,7 +81,7 @@ class MainWindow(QMainWindow):
         self.stack.setCurrentWidget(self.page_dashboard)
         self.header.set_page_info(
             "Dashboard",
-            "Ringkasan monitoring dan potensi banjir Bandung Raya",
+            "Ringkasan pemantauan dan riwayat banjir Bandung Raya",
         )
         self.sidebar.set_active_page("dashboard")
 
@@ -108,7 +129,6 @@ class MainWindow(QMainWindow):
         self.statusBar().setObjectName("statusBar")
 
     def _apply_stylesheet(self) -> None:
-        """Muat QSS tema dari app/styles/theme.qss."""
         qss_path = APP_DIR / "styles" / "theme.qss"
         if qss_path.exists():
             with open(qss_path, "r", encoding="utf-8") as f:
@@ -120,11 +140,11 @@ class MainWindow(QMainWindow):
     def _on_page_changed(self, page_key: str) -> None:
         """Handler navigasi sidebar: pindah halaman dan perbarui header."""
         page_map = {
-            "dashboard": (self.page_dashboard, "Dashboard", "Ringkasan monitoring dan potensi banjir Bandung Raya"),
+            "dashboard": (self.page_dashboard, "Dashboard", "Ringkasan pemantauan dan riwayat banjir Bandung Raya"),
             "monitoring": (self.page_monitoring, "Monitoring", "Informasi curah hujan, tinggi muka air, dan debit sungai dari stasiun pemantauan"),
-            "prediction": (self.page_prediction, "Prediksi", "Pilih wilayah kecamatan dan jalankan prediksi probabilitas kejadian banjir"),
+            "prediction": (self.page_prediction, "Prediksi H+1", "Demo historis banjir terlapor pada hari berikutnya"),
             "region": (self.page_region, "Data Wilayah", "Ketersediaan dan status integrasi sumber data geografis Bandung Raya"),
-            "evaluation": (self.page_evaluation, "Evaluasi Model", "Hasil evaluasi model prediksi probabilitas banjir"),
+            "evaluation": (self.page_evaluation, "Evaluasi Model", "Perbandingan baseline H+1 pada validasi historis"),
         }
 
         if page_key in page_map:

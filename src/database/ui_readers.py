@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
+from datetime import date
 from pathlib import Path
 from typing import Any
 
 from config.settings import DATABASE_PATH, RIVERS_FILE, BOUNDARIES_FILE
+from src.database.repositories import FeatureRepository
 
 
 def _connect_readonly(path: Path) -> sqlite3.Connection:
@@ -113,3 +116,16 @@ def load_ui_snapshot(
         for key, name, available, detail in dataset_rows
     ]
     return result
+
+def load_daily_label(
+    district_code: str, target_date: date, data_version: str, db_path: Path | None = None
+) -> str | None:
+    """Read the selected day's recorded label for the active UI snapshot."""
+    database = DATABASE_PATH if db_path is None else db_path
+    key = target_date.isoformat()
+    try:
+        with closing(_connect_readonly(database)) as connection:
+            rows = FeatureRepository.get_daily(connection, district_code, key, key, data_version)
+            return rows[0]["label_status"] if rows else None
+    except (OSError, sqlite3.Error):
+        return None

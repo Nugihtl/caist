@@ -62,9 +62,10 @@ def main() -> int:
     # Impor GUI hanya saat menjalankan aplikasi (bukan saat --check).
     from PySide6.QtWidgets import QApplication
 
-    from app.main_window import MainWindow
+    from app.main_window import MainWindow, configure_theme
 
     app = QApplication(sys.argv)
+    configure_theme(app)
     window = MainWindow()
     window.show()
     return app.exec()

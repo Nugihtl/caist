@@ -27,7 +27,7 @@ from app.widgets.sidebar import SidebarWidget  # noqa: E402
 def test_mainwindow_initialization():
     window = MainWindow()
     assert window is not None
-    assert window.windowTitle() == "CAIST — Prediksi Probabilitas Banjir Bandung Raya"
+    assert window.windowTitle() == "CAIST — Monitoring dan Eksperimen Banjir H+1"
     assert "#centralPanel" in window.styleSheet()
 
 
@@ -141,11 +141,93 @@ def test_disconnected_dashboard_does_not_show_numeric_kpis(monkeypatch):
     assert "belum tersedia" in page.monitoring_section.findChild(QLabel, "dashboardSummaryText").text()
 
 
-def test_empty_state_widgets_exist():
+def test_monitoring_initial_state_and_h1_pages():
     window = MainWindow()
     assert window.page_monitoring.empty_state is not None
-    assert window.page_prediction.result_empty is not None
-    assert window.page_evaluation.cm_empty is not None
+    assert window.page_prediction.btn_predict.isEnabled()
+    assert window.page_prediction.result.isHidden()
+    table = window.page_evaluation.metrics_table
+    assert table.rowCount() == 2
+    assert table.item(1, 1).text() == "0.044451"
+    window.close()
+
+
+def test_light_content_colors_under_dark_system_palette():
+    from PySide6.QtGui import QColor, QPalette
+
+    previous_palette = app.palette()
+    previous_style = app.style().name()
+    dark = QPalette(QColor("#282828"), QColor("#282828"))
+    role = QPalette.ColorRole
+    for color_role in (role.Text, role.WindowText, role.ButtonText):
+        dark.setColor(color_role, QColor("#ffffff"))
+    app.setPalette(dark)
+    try:
+        main_window.configure_theme(app)
+        window = MainWindow()
+        window.ensurePolished()
+        prediction = window.page_prediction
+        for widget in (prediction.target_value, prediction.history_value):
+            assert widget.palette().color(role.WindowText).lightness() < 100
+        for widget in (
+            prediction.tanggal_edit, prediction.tanggal_edit.calendarWidget(),
+            prediction.wilayah_combo, prediction.wilayah_combo.view(),
+            window.page_region.table, window.page_evaluation.metrics_table,
+        ):
+            assert widget.palette().color(role.Text).lightness() < 100
+            assert widget.palette().color(role.Base).lightness() > 220
+        assert window.page_monitoring.station_tab.palette().color(role.Window).lightness() > 220
+        window.close()
+    finally:
+        app.setStyle(previous_style)
+        app.setPalette(previous_palette)
+
+
+def test_h1_demo_updates_history_and_keeps_same_day_score(monkeypatch):
+    from datetime import date
+
+    from PySide6.QtCore import QDate
+
+    from app.pages import prediction_page
+
+    calls = []
+
+    def daily_label(code, target, version):
+        calls.append((code, target, version))
+        return "reported_event" if code == "32.04.12" else "unknown_no_report"
+
+    monkeypatch.setattr(prediction_page, "load_daily_label", daily_label)
+    page = PredictionPage(data_snapshot={
+        "data_version": "test",
+        "regions": [
+            {"district_code": "32.04.12", "district_name": "Dayeuhkolot", "parent_name": "Bandung"},
+            {"district_code": "32.04.05", "district_name": "Cileunyi", "parent_name": "Bandung"},
+        ],
+    })
+    page.tanggal_edit.setDate(QDate(2024, 1, 31))
+    page.btn_predict.click()
+    assert page.target_value.text() == "01/02/2024"
+    assert page.history_value.text().endswith("Banjir terlapor dalam data BNPB.")
+    assert calls == [("32.04.12", date(2024, 2, 1), "test")]
+    score = page.score_card.value_label.text()
+    page.wilayah_combo.setCurrentIndex(1)
+    assert page.result.isHidden()
+    page.btn_predict.click()
+    assert page.history_value.text().endswith("tidak ada laporan yang dapat dipakai.")
+    assert page.score_card.value_label.text() == score
+    page.close()
+
+
+def test_h1_pages_can_open_without_the_frozen_report(monkeypatch, tmp_path):
+    from src.ml import h1_demo
+
+    monkeypatch.setattr(h1_demo, "REPORT_PATH", tmp_path / "missing.json")
+    prediction = PredictionPage(data_snapshot={})
+    evaluation = EvaluationPage()
+    assert not prediction.btn_predict.isEnabled()
+    assert evaluation.metrics_table.rowCount() == 0
+    prediction.close()
+    evaluation.close()
 
 
 def test_widgets_instantiable():

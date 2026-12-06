@@ -67,6 +67,24 @@ body.caist-embedded #map {
     width: 15px;
 }
 
+.h1-legend {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 5px;
+    padding-top: 4px;
+}
+
+.h1-gradient {
+    background: linear-gradient(90deg, #f5efff, #5b21b6);
+    border: 1px solid #c4b5fd;
+    height: 8px;
+    margin-top: 2px;
+}
+
+.h1-scale {
+    display: flex;
+    justify-content: space-between;
+}
+
 .fit-map {
     background: #fff;
     border: 2px solid rgba(0, 0, 0, 0.2);

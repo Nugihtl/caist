@@ -572,7 +572,10 @@ def main(root, argv=None):
     parser.add_argument("--live", action="store_true", help="Acquire one snapshot after the geometry gate")
     parser.add_argument("--forecast-hours", type=int, choices=(HOURS, BUFFERED_HOURS), default=HOURS,
                         help="Use 74 timestamps to allow two boundary hours in a 72-hour rainfall window")
+    parser.add_argument("--archive", action="store_true", help="Archive the validated live snapshot for Monitoring")
     args = parser.parse_args(argv)
+    if args.archive and not args.live:
+        parser.error("--archive requires --live")
     try:
         boundary = root / geo.BOUNDARY
         digest = sha256(boundary.read_bytes()).hexdigest()
@@ -587,4 +590,19 @@ def main(root, argv=None):
         print(f"NO-GO: {exc}", file=sys.stderr)
         return 2
     print(f"{quality['status']}: {out}")
-    return 0 if quality["status"] == "GO" else 1
+    if quality["status"] != "GO":
+        return 1
+    if args.archive:
+        from .ecmwf_forecast_archive import import_v3
+
+        try:
+            archive, report = import_v3(root, out.name)
+        except (ValueError, OSError, KeyError) as exc:
+            print(f"Archive failed for {out.name}: {exc}", file=sys.stderr)
+            return 2
+        hours = report["fully_future_precipitation_periods"]
+        print(f"Archived {archive.name}: {hours} complete future precipitation periods")
+        if report["issues"] or hours < HOURS:
+            print("The snapshot does not meet the 72-hour Monitoring criteria.", file=sys.stderr)
+            return 1
+    return 0

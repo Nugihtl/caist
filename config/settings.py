@@ -11,7 +11,7 @@ APP_ORG = "CAIST"
 APP_DOMAIN = "caist.local"
 
 # Jendela utama
-WINDOW_TITLE = "CAIST — Prediksi Probabilitas Banjir Bandung Raya"
+WINDOW_TITLE = "CAIST — Monitoring dan Eksperimen Banjir H+1"
 WINDOW_WIDTH = 1200
 WINDOW_HEIGHT = 800
 

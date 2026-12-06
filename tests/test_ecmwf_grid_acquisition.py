@@ -236,3 +236,41 @@ def test_mocked_snapshot_outputs_metadata_and_does_not_access_database(tmp_path,
     assert metadata["snapshot_id"] == out.name and metadata["endpoint"] == acq.ENDPOINT
     assert [p.read_bytes() for p in sorted((out / "raw").glob("*.json"))] == raw
     assert json.loads((out / "metadata/input_hashes.json").read_bytes())[geo.BOUNDARY.as_posix()]["digest"] == digest
+
+
+@pytest.mark.parametrize("grid_status,archive_hours,expected", [
+    ("GO", 72, 0), ("GO", 70, 1), ("NO-GO", None, 1),
+])
+def test_live_archive_flag_publishes_only_valid_acquisition(
+    monkeypatch, tmp_path, grid_status, archive_hours, expected
+):
+    from src.data import ecmwf_forecast_archive as archive
+
+    boundary = tmp_path / geo.BOUNDARY
+    boundary.parent.mkdir(parents=True)
+    boundary.write_bytes(b"boundary fixture")
+    monkeypatch.setattr(geo, "load_boundaries", lambda path: path)
+    monkeypatch.setattr(geo, "build_crosswalk", lambda value: value)
+    monkeypatch.setattr(geo, "validate_geometry", lambda _: {})
+    published = []
+
+    def acquire(root, crosswalk, digest, session, *, forecast_hours):
+        assert forecast_hours == acq.BUFFERED_HOURS
+        return root / acq.OUTPUT / "snapshot_fixture", {"status": grid_status}
+
+    def archive_snapshot(root, snapshot):
+        published.append(snapshot)
+        return root / "archive" / snapshot, {
+            "issues": [], "fully_future_precipitation_periods": archive_hours,
+        }
+
+    monkeypatch.setattr(acq, "acquire", acquire)
+    monkeypatch.setattr(archive, "import_v3", archive_snapshot)
+    assert acq.main(tmp_path, ["--live", "--forecast-hours", "74", "--archive"]) == expected
+    assert published == (["snapshot_fixture"] if grid_status == "GO" else [])
+
+
+def test_archive_flag_requires_explicit_live_mode(tmp_path):
+    with pytest.raises(SystemExit) as error:
+        acq.main(tmp_path, ["--archive"])
+    assert error.value.code == 2

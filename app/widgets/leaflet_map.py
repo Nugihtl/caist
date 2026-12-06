@@ -38,15 +38,25 @@ class _MapView(QWebEngineView):
 
 class _MapBridge(QObject):
     statusChanged = Signal(str)
+    h1IndexChanged = Signal(str)
 
     def __init__(self, payload: dict, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self._payload = json.dumps(payload, ensure_ascii=False)
+        self._h1_index = "{}"
 
     @Slot(result=str)
     def getMapData(self) -> str:
         """Expose a fixed, prevalidated payload, not filesystem operations."""
         return self._payload
+
+    @Slot(result=str)
+    def getH1Index(self) -> str:
+        return self._h1_index
+
+    def set_h1_index(self, districts: dict) -> None:
+        self._h1_index = json.dumps(districts, allow_nan=False)
+        self.h1IndexChanged.emit(self._h1_index)
 
     @Slot(str)
     def reportStatus(self, status: str) -> None:
@@ -62,7 +72,7 @@ class _MapPage(QWebEnginePage):
 
 
 class LeafletMapWidget(QWidget):
-    """Desktop map view for local administrative and river GeoJSON layers."""
+    """Desktop map view for local geographic layers and the H+1 index."""
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)

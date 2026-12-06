@@ -34,7 +34,7 @@ class SidebarWidget(QWidget):
         self._menu_items: list[tuple[str, str, str]] = [
             ("dashboard", "Dashboard", "🏠"),
             ("monitoring", "Monitoring", "🌧️"),
-            ("prediction", "Prediksi", "🔮"),
+            ("prediction", "Prediksi H+1", "🔮"),
             ("region", "Data Wilayah", "🗺️"),
             ("evaluation", "Evaluasi Model", "📊"),
         ]

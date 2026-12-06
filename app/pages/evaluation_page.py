@@ -1,113 +1,64 @@
-"""Halaman Evaluasi Model CAIST.
-
-Menampilkan metrik evaluasi model machine learning setelah model
-dilatih dan dievaluasi. Saat ini menampilkan empty state.
-"""
+"""Present validation metrics from the frozen H+1 calendar baseline."""
 
 from __future__ import annotations
 
 from PySide6.QtWidgets import (
-    QFrame,
-    QGridLayout,
-    QHBoxLayout,
-    QLabel,
-    QVBoxLayout,
-    QWidget,
+    QAbstractItemView, QHeaderView, QLabel, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
 from app.widgets.empty_state import EmptyStateWidget
 from app.widgets.section_header import SectionHeader
-from app.widgets.status_badge import StatusBadge
-from app.widgets.summary_card import SummaryCard
+from src.ml.h1_demo import load_h1_demo
 
 
 class EvaluationPage(QWidget):
-    """Halaman Evaluasi Model machine learning.
-
-    Menampilkan accuracy, precision, recall, F1-score, ROC-AUC,
-    confusion matrix, dan perbandingan model.
-    """
+    """Compare the constant and seasonal models on the same historical sample."""
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
-        self._build_ui()
+        baseline = load_h1_demo()
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(16)
+        layout.addWidget(SectionHeader(
+            title="Evaluasi H+1",
+            description="Perbandingan baseline pada validasi historis banjir terlapor.",
+        ))
+        self.metrics_table = QTableWidget(0, 3, self)
+        if baseline is None:
+            self.metrics_table.hide()
+            layout.addWidget(EmptyStateWidget(
+                title="Laporan validasi tidak tersedia",
+                subtitle="Metrik tampil setelah laporan eksperimen Stage 6B dapat dibaca.",
+            ))
+            return
 
-    def _build_ui(self) -> None:
-        root = QVBoxLayout(self)
-        root.setContentsMargins(24, 24, 24, 24)
-        root.setSpacing(20)
-
-        header = SectionHeader(
-            title="Evaluasi Model",
-            description="Hasil evaluasi model prediksi probabilitas banjir",
+        first = baseline.first_target.strftime("%d/%m/%Y")
+        last = baseline.last_target.strftime("%d/%m/%Y")
+        count = baseline.reported_events + baseline.dry_controls
+        coverage = QLabel(
+            f"Validasi {first}–{last} · {count:,} pasangan kecamatan–tanggal\n"
+            f"{baseline.reported_events:,} banjir terlapor dan {baseline.dry_controls:,} hari kering pembanding"
         )
-        root.addWidget(header)
+        coverage.setWordWrap(True)
+        layout.addWidget(coverage)
 
-        # Status model
-        status_row = QHBoxLayout()
-        status_row.setSpacing(12)
+        self.metrics_table.setHorizontalHeaderLabels(["Model", "Average precision ↑", "Brier score ↓"])
+        self.metrics_table.setRowCount(2)
+        self.metrics_table.setAlternatingRowColors(True)
+        self.metrics_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.metrics_table.verticalHeader().hide()
+        self.metrics_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        for index, (name, metrics) in enumerate((
+            ("Skor konstan", baseline.constant), ("Regresi logistik kalender", baseline.seasonal),
+        )):
+            for column, value in enumerate((name, f"{metrics.average_precision:.6f}", f"{metrics.brier_score:.6f}")):
+                self.metrics_table.setItem(index, column, QTableWidgetItem(value))
+        layout.addWidget(self.metrics_table, stretch=1)
 
-        status_label = QLabel("Status Model:")
-        status_label.setObjectName("sectionTitle")
-
-        self.status_badge = StatusBadge(
-            text="Belum ada model yang dilatih",
-            status="unavailable",
+        note = QLabel(
+            f"{baseline.unknown_days:,} pasangan berstatus belum diketahui dikecualikan dari metrik. "
+            "Angka di atas mengukur performa pada sampel proksi historis."
         )
-
-        status_row.addWidget(status_label)
-        status_row.addWidget(self.status_badge)
-        status_row.addStretch()
-
-        status_frame = QFrame()
-        status_frame.setObjectName("groupFrame")
-        status_frame.setLayout(status_row)
-        root.addWidget(status_frame)
-
-        # Kartu metrik evaluasi
-        metrics_section = QVBoxLayout()
-        metrics_section.setSpacing(12)
-        metrics_title = QLabel("Metrik Evaluasi")
-        metrics_title.setObjectName("sectionTitle")
-        metrics_section.addWidget(metrics_title)
-
-        cards = QGridLayout()
-        cards.setSpacing(16)
-
-        self.card_accuracy = SummaryCard(value="—", label="Accuracy")
-        self.card_precision = SummaryCard(value="—", label="Precision")
-        self.card_recall = SummaryCard(value="—", label="Recall")
-        self.card_f1 = SummaryCard(value="—", label="F1-Score")
-        self.card_roc = SummaryCard(value="—", label="ROC-AUC")
-
-        cards.addWidget(self.card_accuracy, 0, 0)
-        cards.addWidget(self.card_precision, 0, 1)
-        cards.addWidget(self.card_recall, 0, 2)
-        cards.addWidget(self.card_f1, 0, 3)
-        cards.addWidget(self.card_roc, 0, 4)
-
-        cards_frame = QFrame()
-        cards_frame.setObjectName("groupFrame")
-        cards_frame.setLayout(cards)
-        metrics_section.addWidget(cards_frame)
-
-        root.addLayout(metrics_section)
-
-        # Confusion matrix
-        cm_section = QVBoxLayout()
-        cm_section.setSpacing(12)
-        cm_title = QLabel("Confusion Matrix")
-        cm_title.setObjectName("sectionTitle")
-        cm_section.addWidget(cm_title)
-
-        self.cm_empty = EmptyStateWidget(
-            title="Belum ada model yang dilatih dan dievaluasi.",
-            subtitle="Confusion matrix, calibration assessment, dan perbandingan model"
-            " akan ditampilkan setelah pelatihan model dilakukan.",
-        )
-        cm_section.addWidget(self.cm_empty)
-
-        cm_frame = QFrame()
-        cm_frame.setObjectName("groupFrame")
-        cm_frame.setLayout(cm_section)
-        root.addWidget(cm_frame, stretch=1)
+        note.setWordWrap(True)
+        layout.addWidget(note)

@@ -73,6 +73,44 @@
 
     var overlays = {};
     var fitLayers = [];
+    var indexLayer;
+    var indexLegend;
+    var districtFeatures = [];
+
+    function indexColor(score) {
+        var fraction = Math.min(100, Math.max(0, score)) / 100;
+        var light = [245, 239, 255];
+        var dark = [91, 33, 182];
+        return "rgb(" + light.map(function (value, i) {
+            return Math.round(value + fraction * (dark[i] - value));
+        }).join(", ") + ")";
+    }
+
+    function syncIndexLegend() {
+        if (indexLegend) {
+            indexLegend.hidden = !(indexLayer && map.hasLayer(indexLayer) && indexLayer.getLayers().length);
+        }
+    }
+
+    function updateH1Index(serialized) {
+        if (!indexLayer) {
+            return;
+        }
+        var values = JSON.parse(serialized);
+        indexLayer.clearLayers();
+        districtFeatures.forEach(function (feature) {
+            var result = values[feature.properties.district_code];
+            if (!result || !Number.isFinite(result.score) || !Number.isFinite(result.rain_mm)) {
+                return;
+            }
+            indexLayer.addData({
+                type: "Feature",
+                geometry: feature.geometry,
+                properties: Object.assign({}, feature.properties, result)
+            });
+        });
+        syncIndexLegend();
+    }
     function addLayer(layer, name, style, popupKeys) {
         if (!layer || layer.status !== "available" || !layer.geojson) {
             return;
@@ -95,7 +133,7 @@
         }
         var group = L.featureGroup(fitLayers);
         if (group.getBounds().isValid()) {
-            map.fitBounds(group.getBounds(), {padding: [18, 18], maxZoom: 12});
+            map.fitBounds(group.getBounds(), {padding: [18, 18], maxZoom: 12, animate: false});
         }
     }
 
@@ -112,6 +150,19 @@
                     row.appendChild(document.createTextNode(entry[1]));
                     div.appendChild(row);
                 });
+            indexLegend = document.createElement("div");
+            indexLegend.className = "h1-legend";
+            indexLegend.hidden = true;
+            indexLegend.textContent = "Indeks H+1 eksperimental";
+            var gradient = document.createElement("div");
+            gradient.className = "h1-gradient";
+            indexLegend.appendChild(gradient);
+            var range = document.createElement("div");
+            range.className = "h1-scale";
+            range.appendChild(document.createElement("span")).textContent = "0";
+            range.appendChild(document.createElement("span")).textContent = "100";
+            indexLegend.appendChild(range);
+            div.appendChild(indexLegend);
             return div;
         };
         legend.addTo(map);
@@ -125,6 +176,26 @@
             color: "#168aad", weight: 1.5, opacity: 0.85
         }, ["name", "waterway", "width", "@id"]);
 
+        if (payload.boundaries.status === "available" && payload.boundaries.geojson) {
+            districtFeatures = payload.boundaries.geojson.features;
+            indexLayer = L.geoJSON(null, {
+                style: function (feature) {
+                    return {color: "#5b21b6", weight: 1, fillColor: indexColor(feature.properties.score), fillOpacity: 0.72};
+                },
+                onEachFeature: function (feature, item) {
+                    var properties = feature.properties;
+                    item.bindPopup(popupContent({
+                        "Kecamatan": properties.district_name,
+                        "Kabupaten/kota": properties.parent_name,
+                        "Hujan H+1": properties.rain_mm.toLocaleString("id-ID", {maximumFractionDigits: 1}) + " mm",
+                        "Indeks H+1 eksperimental": properties.score.toLocaleString("id-ID", {maximumFractionDigits: 1}) + " / 100"
+                    }, ["Kecamatan", "Kabupaten/kota", "Hujan H+1", "Indeks H+1 eksperimental"]));
+                }
+            });
+            indexLayer.addTo(map);
+            overlays["Indeks potensi banjir H+1"] = indexLayer;
+            map.on("overlayadd overlayremove", syncIndexLegend);
+        }
         if (Object.keys(overlays).length) {
             L.control.layers(null, overlays, {collapsed: false}).addTo(map);
             initialFitPending = true;
@@ -166,6 +237,8 @@
         window.caistBridge.getMapData(function (serialized) {
             try {
                 initialize(JSON.parse(serialized));
+                window.caistBridge.h1IndexChanged.connect(updateH1Index);
+                window.caistBridge.getH1Index(updateH1Index);
             } catch (error) {
                 report("Data peta gagal diproses: " + error.message);
             }

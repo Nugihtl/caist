@@ -1,159 +1,140 @@
-"""Halaman Prediksi CAIST."""
+"""Show a historical H+1 score and the recorded outcome for the chosen district."""
 
 from __future__ import annotations
 
+from datetime import date, timedelta
+
+from PySide6.QtCore import QDate, Qt
 from PySide6.QtWidgets import (
-    QComboBox,
-    QDateEdit,
-    QFrame,
-    QGridLayout,
-    QHBoxLayout,
-    QLabel,
-    QPushButton,
-    QVBoxLayout,
-    QWidget,
+    QComboBox, QDateEdit, QFrame, QGridLayout, QLabel, QPushButton, QVBoxLayout, QWidget,
 )
 
 from app.widgets.empty_state import EmptyStateWidget
 from app.widgets.section_header import SectionHeader
 from app.widgets.status_badge import StatusBadge
-from src.database.ui_readers import load_ui_snapshot
+from app.widgets.summary_card import SummaryCard
+from src.database.ui_readers import load_daily_label, load_ui_snapshot
+from src.ml.h1_demo import load_h1_demo
+
+
+DAY = timedelta(days=1)
+LABEL_DESCRIPTIONS = {
+    "reported_event": "Banjir terlapor dalam data BNPB.",
+    "pseudo_absence_hydro": "Hari kering yang dipakai sebagai pembanding proksi.",
+    "unknown_no_report": "Belum diketahui karena tidak ada laporan yang dapat dipakai.",
+}
 
 
 class PredictionPage(QWidget):
-    """Halaman Prediksi banjir.
-
-    Tempat untuk memilih wilayah dan menjalankan prediksi.
-    Tombol prediksi dinonaktifkan karena model belum tersedia.
-    """
+    """Demonstrate the calendar-only baseline within its validation dates."""
 
     def __init__(self, parent=None, data_snapshot=None) -> None:
         super().__init__(parent)
         self.data_snapshot = data_snapshot if data_snapshot is not None else load_ui_snapshot()
+        self.baseline = load_h1_demo()
         self._build_ui()
 
     def _build_ui(self) -> None:
-        root = QVBoxLayout(self)
-        root.setContentsMargins(24, 24, 24, 24)
-        root.setSpacing(20)
-
-        header = SectionHeader(
-            title="Prediksi",
-            description="Pilih wilayah kecamatan dan jalankan prediksi probabilitas kejadian banjir",
-        )
-        root.addWidget(header)
-
-        # Status model
-        status_row = QHBoxLayout()
-        status_row.setSpacing(12)
-
-        status_label = QLabel("Status Model:")
-        status_label.setObjectName("sectionTitle")
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(16)
+        layout.addWidget(SectionHeader(
+            title="Prediksi H+1",
+            description="Demo historis banjir terlapor dari regresi logistik kalender.",
+        ))
 
         self.status_badge = StatusBadge(
-            text="Model prediksi belum tersedia",
-            status="unavailable",
+            "Validasi historis tersedia" if self.baseline else "Laporan validasi belum tersedia",
+            "available" if self.baseline else "unavailable",
         )
-
-        status_row.addWidget(status_label)
-        status_row.addWidget(self.status_badge)
-        status_row.addStretch()
-
-        status_frame = QFrame()
-        status_frame.setObjectName("groupFrame")
-        status_frame.setLayout(status_row)
-        root.addWidget(status_frame)
-
-        # Form input prediksi
-        form_section = QVBoxLayout()
-        form_section.setSpacing(16)
-
-        form_title = QLabel("Parameter Prediksi")
-        form_title.setObjectName("sectionTitle")
-        form_section.addWidget(form_title)
-
-        form_grid = QGridLayout()
-        form_grid.setSpacing(16)
-
-        # Pemilihan wilayah
-        wilayah_label = QLabel("Wilayah Kecamatan:")
-        wilayah_label.setObjectName("sectionTitle")
+        layout.addWidget(self.status_badge, alignment=Qt.AlignmentFlag.AlignLeft)
 
         self.wilayah_combo = QComboBox()
         for region in self.data_snapshot.get("regions", []):
             self.wilayah_combo.addItem(
-                f"{region['district_name']} - {region['parent_name']}",
-                region["district_code"],
+                f"{region['district_name']} - {region['parent_name']}", region["district_code"],
             )
-        if self.wilayah_combo.count() == 0:
-            self.wilayah_combo.addItem("Database wilayah belum tersedia", None)
-        self.wilayah_combo.setMinimumWidth(260)
-
-        # Tanggal prediksi
-        tanggal_label = QLabel("Tanggal Prediksi:")
-        tanggal_label.setObjectName("sectionTitle")
+        if not self.wilayah_combo.count():
+            self.wilayah_combo.addItem("Data wilayah belum tersedia", None)
 
         self.tanggal_edit = QDateEdit()
-        self.tanggal_edit.setMinimumWidth(260)
-        from PySide6.QtCore import QDate
+        self.tanggal_edit.setDisplayFormat("dd/MM/yyyy")
+        self.tanggal_edit.setCalendarPopup(True)
+        self.tanggal_edit.setEnabled(self.baseline is not None)
+        if self.baseline:
+            first = self.baseline.first_target - DAY
+            last = self.baseline.last_target - DAY
+            self.tanggal_edit.setDateRange(
+                QDate(first.year, first.month, first.day), QDate(last.year, last.month, last.day)
+            )
+            self.tanggal_edit.setDate(self.tanggal_edit.maximumDate())
 
-        self.tanggal_edit.setDate(QDate.currentDate())
-
-        # Tombol jalankan prediksi
-        self.btn_predict = QPushButton("Jalankan Prediksi")
+        self.target_value = QLabel()
+        self.btn_predict = QPushButton("Hitung skor H+1")
         self.btn_predict.setObjectName("primaryButton")
-        self.btn_predict.setEnabled(False)
-        self.btn_predict.setMinimumWidth(200)
-
-        form_grid.addWidget(wilayah_label, 0, 0)
-        form_grid.addWidget(self.wilayah_combo, 0, 1)
-        form_grid.addWidget(tanggal_label, 1, 0)
-        form_grid.addWidget(self.tanggal_edit, 1, 1)
-        form_grid.addWidget(self.btn_predict, 2, 0, 1, 2)
-
-        form_frame = QFrame()
-        form_frame.setObjectName("groupFrame")
-        form_frame.setLayout(form_grid)
-        form_section.addWidget(form_frame)
-
-        root.addLayout(form_section)
-
-        # Hasil prediksi
-        result_section = QVBoxLayout()
-        result_section.setSpacing(12)
-
-        result_title = QLabel("Hasil Prediksi")
-        result_title.setObjectName("sectionTitle")
-        result_section.addWidget(result_title)
+        self.btn_predict.setEnabled(self.baseline is not None)
+        self.btn_predict.clicked.connect(self._show_result)
+        form = QFrame()
+        form.setObjectName("groupFrame")
+        grid = QGridLayout(form)
+        grid.setSpacing(12)
+        grid.addWidget(QLabel("Kecamatan untuk riwayat"), 0, 0)
+        grid.addWidget(self.wilayah_combo, 0, 1)
+        grid.addWidget(QLabel("Tanggal acuan"), 1, 0)
+        grid.addWidget(self.tanggal_edit, 1, 1)
+        grid.addWidget(QLabel("Tanggal target H+1"), 2, 0)
+        grid.addWidget(self.target_value, 2, 1)
+        grid.addWidget(self.btn_predict, 3, 1)
+        layout.addWidget(form)
 
         self.result_empty = EmptyStateWidget(
-            title="Model prediksi belum tersedia.",
-            subtitle="Hasil probabilitas dan tingkat potensi banjir akan ditampilkan"
-            " setelah model machine learning dilatih dan dievaluasi.",
+            title="Pilih tanggal untuk menghitung skor H+1",
+            subtitle="Demo memakai tanggal target pada periode validasi 2023–2024.",
         )
-        result_section.addWidget(self.result_empty)
+        if self.baseline is None:
+            self.result_empty.set_title("Laporan validasi tidak tersedia")
+            self.result_empty.set_subtitle("Laporan baseline Stage 6B diperlukan untuk membuka demo.")
+        layout.addWidget(self.result_empty)
 
-        result_frame = QFrame()
-        result_frame.setObjectName("groupFrame")
-        result_frame.setLayout(result_section)
-        root.addWidget(result_frame, stretch=1)
-
-        # Faktor pengaruh
-        factor_section = QVBoxLayout()
-        factor_section.setSpacing(12)
-
-        factor_title = QLabel("Faktor yang Mempengaruhi Prediksi")
-        factor_title.setObjectName("sectionTitle")
-        factor_section.addWidget(factor_title)
-
-        self.factor_empty = EmptyStateWidget(
-            title="Belum tersedia.",
-            subtitle="Faktor geografis dan curah hujan yang memengaruhi prediksi"
-            " akan ditampilkan setelah integrasi data spasial dilakukan.",
+        self.result = QFrame()
+        self.result.setObjectName("groupFrame")
+        result_layout = QVBoxLayout(self.result)
+        self.score_card = SummaryCard(value="—", label="Skor kalender eksperimental · skala 0–1")
+        result_layout.addWidget(self.score_card)
+        self.history_value = QLabel()
+        self.history_value.setWordWrap(True)
+        result_layout.addWidget(self.history_value)
+        note = QLabel(
+            "Model memakai musim kalender. Skor pada tanggal yang sama berlaku seragam "
+            "untuk semua kecamatan dan dinilai terhadap label proksi."
         )
-        factor_section.addWidget(self.factor_empty)
+        note.setWordWrap(True)
+        result_layout.addWidget(note)
+        layout.addWidget(self.result)
+        layout.addStretch()
 
-        factor_frame = QFrame()
-        factor_frame.setObjectName("groupFrame")
-        factor_frame.setLayout(factor_section)
-        root.addWidget(factor_frame)
+        self.tanggal_edit.dateChanged.connect(self._reset_result)
+        self.wilayah_combo.currentIndexChanged.connect(self._reset_result)
+        self._reset_result()
+
+    def _target_date(self) -> date:
+        return self.tanggal_edit.date().toPython() + DAY
+
+    def _reset_result(self) -> None:
+        self.target_value.setText(self._target_date().strftime("%d/%m/%Y") if self.baseline else "—")
+        self.result.hide()
+        self.result_empty.show()
+
+    def _show_result(self) -> None:
+        if self.baseline is None:
+            return
+        target = self._target_date()
+        score = self.baseline.score(target)
+        district = self.wilayah_combo.currentData()
+        version = self.data_snapshot.get("data_version")
+        label = load_daily_label(district, target, version) if district and version else None
+        self.score_card.set_value(f"{score:.6f}")
+        history = LABEL_DESCRIPTIONS.get(label, "Riwayat kecamatan untuk tanggal ini belum tersedia.")
+        self.history_value.setText(f"Riwayat tanggal target · {history}")
+        self.result_empty.hide()
+        self.result.show()
