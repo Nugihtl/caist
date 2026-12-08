@@ -4,20 +4,11 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (
-    QAbstractItemView,
-    QComboBox,
-    QHeaderView,
-    QHBoxLayout,
-    QLabel,
-    QPushButton,
-    QTableWidget,
-    QTableWidgetItem,
-    QVBoxLayout,
-    QWidget,
-)
+from PySide6.QtCore import Qt, Slot
+from PySide6.QtWidgets import QComboBox, QLabel, QVBoxLayout, QWidget
 
+from app.widgets.archive_refresh import ArchiveRefresh
+from app.widgets.data_table import DataTable, district_controls, table_panel
 from src.data.bmkg.storage import ATTRIBUTION
 from src.data.bmkg.ui_reader import load_latest_weather
 from src.data.bmkg.weather import WIB
@@ -31,38 +22,34 @@ class BmkgForecastWidget(QWidget):
         self._loaded = False
 
         layout = QVBoxLayout(self)
-        source = QLabel(f"Sumber data {ATTRIBUTION}")
-        source.setWordWrap(True)
-        layout.addWidget(source)
-
-        controls = QHBoxLayout()
-        label = QLabel("&Kecamatan")
+        layout.setContentsMargins(20, 12, 20, 16)
+        layout.setSpacing(10)
         self.district = QComboBox()
-        label.setBuddy(self.district)
-        controls.addWidget(label)
-        controls.addWidget(self.district, stretch=1)
-        reload_button = QPushButton("Muat ulang")
-        reload_button.clicked.connect(self.reload)
-        controls.addWidget(reload_button)
+        controls, self.reload_button = district_controls(self.district)
         layout.addLayout(controls)
 
         self.archive_status = QLabel()
         self.district_status = QLabel()
         for status in (self.archive_status, self.district_status):
+            status.setObjectName("pageDetail")
             status.setTextFormat(Qt.TextFormat.PlainText)
             status.setWordWrap(True)
             layout.addWidget(status)
 
-        self.table = QTableWidget(0, 5)
-        self.table.setHorizontalHeaderLabels([
-            "Waktu berlaku (WIB)", "Suhu (°C)", "Kelembapan (%)", "Angin (km/jam)", "Cakupan desa",
-        ])
-        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.table.setAlternatingRowColors(True)
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        self.table.verticalHeader().hide()
-        layout.addWidget(self.table, stretch=1)
+        self.table = DataTable(
+            ["Waktu berlaku (WIB)", "Suhu (°C)", "Kelembapan (%)", "Angin (km/jam)", "Cakupan wilayah"],
+            numeric_columns=(1, 2, 3, 4),
+        )
+        layout.addWidget(table_panel(self.table), stretch=1)
+        source = QLabel(f"Sumber data {ATTRIBUTION}")
+        source.setObjectName("pageDetail")
+        source.setWordWrap(True)
+        layout.addWidget(source)
         self.district.currentIndexChanged.connect(self._show_district)
+        self._refresh = ArchiveRefresh(
+            self, self.reload_button, lambda: load_latest_weather(), "Membaca arsip prakiraan cuaca BMKG…",
+        )
+        self._refresh.loaded.connect(self._apply_archive)
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
@@ -70,21 +57,23 @@ class BmkgForecastWidget(QWidget):
             self.reload()
 
     def reload(self) -> None:
+        if self.reload_button.isEnabled():
+            self._refresh.read_now()
+
+    @Slot(object, bool)
+    def _apply_archive(self, archive: dict | None, failed: bool) -> None:
         self._loaded = True
         selected = self.district.currentData()
-        try:
-            self._archive = load_latest_weather()
-        except (OSError, KeyError, TypeError, ValueError):
-            self._archive = None
+        self._archive = archive
+        if failed:
             self.archive_status.setText("Arsip prakiraan gagal diverifikasi.")
+        elif archive is None:
+            self.archive_status.setText("Belum ada arsip prakiraan BMKG untuk Bandung Raya.")
         else:
-            if self._archive is None:
-                self.archive_status.setText("Belum ada arsip prakiraan BMKG untuk Bandung Raya.")
-            else:
-                quality = self._archive["quality"]
-                self.archive_status.setText(
-                    f"Cakupan pengambilan {quality['accepted_adm4']}/{quality['requested_adm4']} desa dan kelurahan."
-                )
+            quality = archive["quality"]
+            self.archive_status.setText(
+                f"Cakupan pengambilan {quality['accepted_adm4']}/{quality['requested_adm4']} desa dan kelurahan."
+            )
 
         self.district.blockSignals(True)
         self.district.clear()
@@ -124,5 +113,4 @@ class BmkgForecastWidget(QWidget):
             values = [valid.strftime("%d/%m/%Y %H:%M")]
             values.extend(f"{float(row[field]):.1f}" if row[field] else "—" for field in ("t_mean", "hu_mean", "ws_mean"))
             values.append(f"{row['returned_villages']}/{district['expected']}")
-            for column, value in enumerate(values):
-                self.table.setItem(index, column, QTableWidgetItem(value))
+            self.table.set_row(index, values)

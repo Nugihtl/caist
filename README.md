@@ -1,12 +1,12 @@
 # CAIST
 
-Aplikasi desktop untuk tugas satu semester yang memadukan Monitoring cuaca dan eksperimen banjir terlapor H+1 di 80 kecamatan Bandung Raya. Cakupannya meliputi Kota Bandung, Kabupaten Bandung, Kabupaten Bandung Barat, dan Kota Cimahi.
+Aplikasi desktop untuk tugas satu semester yang memadukan Monitoring cuaca dan peta cuaca 611 desa dan kelurahan serta peringkat banjir H+1 di Bandung Raya. Cakupannya meliputi Kota Bandung, Kabupaten Bandung, Kabupaten Bandung Barat, dan Kota Cimahi.
 
 ## Fungsi utama
 
-- **Dashboard:** peta indeks potensi banjir H+1, batas kecamatan, jaringan sungai, serta ringkasan BNPB dan CHIRPS.
+- **Dashboard:** peta 611 desa dan kelurahan, prakiraan BMKG, riwayat laporan BNPB, dan satu lapisan indeks banjir H+1 dengan ambang historis tetap.
 - **Monitoring:** pengamatan stasiun BBWS Citarum serta arsip prakiraan cuaca BMKG dan prakiraan hujan ECMWF.
-- **Prediksi H+1:** demo skor kalender historis untuk target banjir terlapor pada hari berikutnya, disertai metrik validasi pada halaman Evaluasi Model.
+- **Prediksi H+1:** daftar peringkat dari model yang sama dengan Dashboard. Hasil uji historis tersedia di Evaluasi Model.
 
 ## Tech stack
 
@@ -148,51 +148,36 @@ Jika pengambilan BMKG terputus, jalankan `--collect-weather --run-id <ID-run>` u
 
 Panduan pengambilan data stasiun dan pengarsipan berkala tersedia di [penyegaran data Monitoring](docs/monitoring_data_refresh.md).
 
-## Demo untuk tugas satu semester
+## Prediksi banjir H+1
 
-Jalankan aplikasi dengan `.\.venv\Scripts\python.exe run.py`. Di **Prediksi H+1**, pilih tanggal acuan. Aplikasi menampilkan tanggal target sehari setelahnya dan menghitung skor kalender dari parameter regresi logistik Stage 6B. Demo dibatasi pada target **4 Januari 2023 sampai 28 Desember 2024**, sesuai periode validasi. Pilihan kecamatan menampilkan riwayat lokal pada hari target jika SQLite tersedia.
+Jalankan aplikasi dengan `.\.venv\Scripts\python.exe run.py`. Buka **Dashboard** untuk
+melihat kelas indeks banjir pada peta atau **Prediksi H+1** untuk melihat daftar peringkat.
+Keduanya memakai hujan ECMWF, riwayat BNPB, elevasi, tutupan lahan, dan pembacaan
+tinggi muka air serta debit dari pos yang cocok. [Cara kerja dan evaluasi H+1](docs/h1_unified.md)
 
-Di **Evaluasi Model**, bandingkan *average precision* dan Brier untuk skor konstan dan model kalender. Validasi memakai laporan BNPB dan hari kering sebagai pembanding proksi. Sampel berstatus belum diketahui dikecualikan dari metrik. Skor kalender sama untuk semua kecamatan pada tanggal yang sama dan hanya untuk demonstrasi historis. [Laporan validasi](experiments/stage6b_phase3/validation_report.json)
+Prakiraan **hujan** ECMWF 72 jam tersedia di Monitoring. Riset [model banjir 72 jam](docs/flood_window_label_verification.md) tercatat sebagai pengembangan lanjutan.
 
-Riset [model banjir 72 jam](docs/flood_window_label_verification.md) dicatat sebagai pengembangan lanjutan. Prakiraan **hujan** ECMWF 72 jam tetap tersedia di Monitoring.
+## Dashboard desa dan kelurahan
 
-## Peta indeks potensi banjir H+1
+Cari nama desa/kelurahan atau kode ADM4 di peta, atau klik poligonnya langsung.
+Popup memuat prakiraan BMKG mendatang, siklus prakiraan, serta jumlah dan tanggal terakhir
+laporan BNPB yang namanya cocok dengan registri. Untuk lokasi tanpa kecocokan, popup
+menampilkan status riwayat yang tersedia dalam arsip. Dashboard membaca kembali arsip tiap
+lima menit selama halaman terlihat. Tombol **Muat ulang data** membaca arsip dan dapat mencoba lagi pengambilan pembacaan FFWS.
 
-Dashboard menampilkan gradasi indeks **0–100** untuk tanggal berikutnya pukul **00.00–24.00 WIB**.
-Klik kecamatan untuk membaca skor dan prakiraan total hujan ECMWF. Peta dibuka dengan data arsip
-lokal, diperiksa ulang setiap lima menit saat Dashboard terlihat, dan bisa dimuat ulang dengan tombol **Muat ulang H+1**.
-Arsip harus diambil dalam 24 jam terakhir, memuat 24 interval satu jam yang utuh untuk hari target,
-serta cocok dengan batas 80 kecamatan. Jika data itu belum tersedia, status di atas peta menjelaskan
-kondisinya dan layer indeks dikosongkan. Akuisisi ECMWF memakai kolektor yang sudah tersedia.
+Batas mencakup **611 desa dan kelurahan**, dengan kode dan induk kecamatan yang cocok
+dengan registri CAIST. Berkas GeoJSON disimpan lokal agar batas tersedia saat basemap
+OpenStreetMap sulit dijangkau. Data batas berasal dari BIG edisi Juni 2026.
+Pengambilan ulang memakai modul `src.gis.village_boundaries`.
+[Sumber batas BIG](https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_DESAKEL_AR/MapServer)
+· [Prakiraan cuaca BMKG](https://data.bmkg.go.id/prakiraan-cuaca/)
+
+Untuk memperbarui arsip ECMWF secara manual, jalankan perintah ini dari folder CAIST.
+Arsip BMKG tersedia melalui kolektor yang mendasari tab Monitoring.
+[Pembaruan arsip](docs/monitoring_data_refresh.md)
 
 ```powershell
 .\.venv\Scripts\python.exe -B scripts/acquire_ecmwf_grid.py --live --forecast-hours 74 --archive
-```
-
-Indeks memakai prakiraan hujan, faktor spasial dari riwayat laporan BNPB, dan acuan hujan CHIRPS.
-Faktor spasial diestimasi dengan regresi Poisson pada jumlah kecamatan-hari yang tercatat dilaporkan
-pada 2019–2022. Masukannya meliputi elevasi persentil ke-10 dan kemiringan dari SRTM, proporsi area
-terbangun dari WorldCover, serta kepadatan dan jarak ke sungai dari OSM. Jumlah laporan dapat
-mencerminkan cakupan pelaporan. CHIRPS dipakai untuk acuan skala melalui median hujan harian
-positif pada periode latih. Hujan tertimbang dihitung sebagai mm prakiraan dikali faktor spasial.
-Skornya adalah `100 × hujan_tertimbang / (hujan_tertimbang + acuan_CHIRPS)`.
-Pengamatan BBWS tersedia di Monitoring. Cakupan stasiun belum mendukung masukan yang seragam untuk indeks ini.
-
-Pada 94 laporan periode validasi 2023–2024, komponen spasial memberi peringkat rata-rata **24,9
-dari 80**, dibandingkan **40,5** pada acuan seragam. Uji deskriptif tambahan menggunakan arsip
-ECMWF Single Runs 00 UTC sehari sebelum tanggal target pada subset studi V5 tahun 2024.
-Pada jendela 24 jam WIB yang lengkap, median indeks adalah **75,3** pada 27 pasangan kecamatan-tanggal dengan laporan banjir,
-**43,0** pada 7 hari biasa tanpa laporan, dan **60,5** pada 5 hari basah tanpa laporan.
-Sampel V5 dipilih untuk studi hujan, dan waktu publikasi historis tidak diketahui. Data spasial memakai
-vintage snapshot saat ini. Hasil ini belum memberi probabilitas banjir terkalibrasi atau ambang peringatan.
-Hari tanpa laporan tetap berstatus belum diketahui. Musim kalender di halaman Prediksi H+1
-tetap memakai eksperimen Stage 6B.
-
-Parameter tersedia di [laporan model spasial](experiments/h1_spatial/report.json). Untuk menghasilkan
-laporan baru dengan SQLite lokal, pilih nama keluaran yang belum ada.
-
-```powershell
-.\.venv\Scripts\python.exe -B -m src.ml.h1_spatial --output experiments/h1_spatial/report-rebuild.json
 ```
 
 ## Target kandidat banjir H+1 (Stage 6A)

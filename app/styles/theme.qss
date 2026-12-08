@@ -93,9 +93,11 @@ QListWidget#sidebarMenu::item:selected:hover {
     border-bottom: 1px solid #e2e8f0;
 }
 
-#headerTitle {
+#headerTitle,
+#sectionTitle,
+#dashboardMapTitle {
     color: #1e3a5f;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: bold;
     background: transparent;
 }
@@ -104,16 +106,6 @@ QListWidget#sidebarMenu::item:selected:hover {
     color: #64748b;
     font-size: 12px;
     background: transparent;
-}
-
-#headerStatus {
-    color: #64748b;
-    font-size: 11px;
-    font-weight: bold;
-    background: transparent;
-    padding: 4px 10px;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
 }
 
 /* ---------- Konten Halaman ---------- */
@@ -137,52 +129,36 @@ QScrollArea {
     margin-bottom: 16px;
 }
 
-#sectionTitle {
-    color: #1e3a5f;
-    font-size: 20px;
-    font-weight: bold;
-    background: transparent;
-}
-
 #sectionDescription {
     color: #64748b;
     font-size: 13px;
     background: transparent;
 }
 
-/* ---------- Summary Card ---------- */
-#summaryCard {
+/* ---------- Kartu Ringkasan ---------- */
+QFrame#dashboardCard,
+QFrame#summaryCard,
+QFrame#stationPanel,
+QFrame#dataPanel {
     background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 20px;
-    min-height: 120px;
+    border: 1px solid #dce5ee;
+    border-radius: 8px;
 }
 
-#summaryCard:hover {
-    border-color: #2a9d8f;
+QLabel#dashboardKpiLabel,
+QLabel#summaryCardLabel {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
 }
 
-#summaryCardValue {
+QLabel#dashboardKpiValue,
+QLabel#summaryCardValue {
     color: #1e3a5f;
-    font-size: 28px;
-    font-weight: bold;
+    font-size: 17px;
+    font-weight: 700;
     background: transparent;
-}
-
-#summaryCardLabel {
-    color: #64748b;
-    font-size: 13px;
-    font-weight: bold;
-    background: transparent;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-#summaryCardIcon {
-    min-width: 32px;
-    max-width: 32px;
-    color: #2a9d8f;
 }
 
 /* ---------- Status Badge ---------- */
@@ -295,6 +271,105 @@ QPushButton#secondaryButton:hover {
     background-color: #f8fafc;
 }
 
+QWidget#dashboardContent QPushButton,
+QPushButton#dataReload,
+QPushButton#predictionDetailsButton {
+    min-height: 24px;
+    border: 1px solid #aabacb;
+    border-radius: 4px;
+    padding: 3px 10px;
+    color: #1e3a5f;
+    background-color: #edf4fa;
+}
+
+QWidget#dashboardContent QPushButton:focus,
+QPushButton#dataReload:focus,
+QPushButton#predictionDetailsButton:focus {
+    border-color: #527ea1;
+}
+
+QWidget#dashboardContent QPushButton:hover,
+QPushButton#dataReload:hover,
+QPushButton#predictionDetailsButton:hover {
+    background-color: #e1edf7;
+}
+
+QWidget#dashboardContent QPushButton:disabled,
+QPushButton#dataReload:disabled,
+QPushButton#predictionDetailsButton:disabled {
+    color: #64748b;
+    background-color: #f1f5f9;
+}
+
+QDialog#predictionDetails {
+    background-color: #f1f5f9;
+}
+
+QLabel#predictionDetailValue {
+    color: #1e3a5f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QDialog#reloadProgress {
+    background-color: #f8fafc;
+}
+
+QLabel#reloadProgressMessage {
+    color: #1e3a5f;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QProgressBar#reloadProgressBar {
+    background-color: #e2e8f0;
+    border: none;
+    border-radius: 5px;
+    min-height: 10px;
+    max-height: 10px;
+}
+
+QProgressBar#reloadProgressBar::chunk {
+    background-color: #16796f;
+    border-radius: 5px;
+}
+
+QComboBox#districtPicker {
+    min-height: 24px;
+    min-width: 200px;
+    padding: 3px 10px;
+    border: 1px solid #aabacb;
+    border-radius: 4px;
+    color: #1e3a5f;
+    background-color: #ffffff;
+}
+
+QComboBox#districtPicker::drop-down {
+    width: 22px;
+    border: none;
+}
+
+QComboBox#districtPicker::down-arrow {
+    image: url(:/qt-project.org/styles/commonstyle/images/arrow-down-16.png);
+    width: 10px;
+    height: 10px;
+}
+
+QComboBox#districtPicker:focus {
+    border-color: #527ea1;
+}
+
+QComboBox#districtPicker:disabled {
+    color: #64748b;
+    background-color: #f1f5f9;
+}
+
+QLabel#dataFieldLabel {
+    color: #1e3a5f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
 /* ---------- Tab Monitoring ---------- */
 QTabWidget#monitoringTabs::pane {
     background-color: #f1f5f9;
@@ -317,10 +392,27 @@ QTabWidget#monitoringTabs::pane {
     border-color: #1e3a5f;
 }
 
-#stationObservations #summaryCard {
-    min-height: 76px;
-    max-height: 76px;
-    padding: 0;
+#stationObservations #statusBadge {
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+QLabel#pageDetail,
+QLabel#stationDetail,
+QLabel#stationTimestamp {
+    color: #475569;
+    font-size: 12px;
+}
+
+QLabel#stationTimestamp {
+    color: #1e3a5f;
+    font-weight: 600;
+}
+
+QLabel#stationTableTitle {
+    color: #1e3a5f;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 #stationObservations #emptyState {
@@ -341,6 +433,11 @@ QTableView {
     gridline-color: #f1f5f9;
     selection-background-color: #e0f2f1;
     selection-color: #1e3a5f;
+}
+
+QTableView#stationTable,
+QTableView#panelTable {
+    border: none;
 }
 
 QTableView::item {
@@ -365,15 +462,6 @@ QHeaderView::section {
     padding: 8px;
     border: none;
     border-bottom: 1px solid #e2e8f0;
-}
-
-/* ---------- Status Bar ---------- */
-#statusBar {
-    background-color: #ffffff;
-    color: #64748b;
-    border-top: 1px solid #e2e8f0;
-    min-height: 28px;
-    padding: 4px 12px;
 }
 
 /* ---------- Scrollbar ---------- */

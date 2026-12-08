@@ -1,0 +1,25 @@
+{
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261207,
+  "candidate": "log(count + 1) offset, nonnegative log1p of 17h and 24h forecast totals",
+  "episode_gap_days": 3,
+  "fit_period_wib": [
+    "2024-03-15",
+    "2025-12-28"
+  ],
+  "history_period_wib": [
+    "2015-01-01",
+    "2023-12-31"
+  ],
+  "history_smoothing_count": 1,
+  "initialization": "D-1 00 UTC / 07 WIB, historical release time unverified",
+  "minimum_test_episodes": 10,
+  "primary": "episode-weighted mean test log score gain over history",
+  "reference_heuristic": "(count + 1) times target rainfall in mm, floored at 0.01 mm",
+  "ridge_strength": 0.1,
+  "test_period_wib": [
+    "2026-01-04",
+    "2026-10-31"
+  ],
+  "version": 1
+}

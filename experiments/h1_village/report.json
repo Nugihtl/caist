@@ -1,0 +1,576 @@
+{
+  "archived_forecast_validation": {
+    "district_days": 7,
+    "equal_rainfall_district_days": 2,
+    "mean_report_percentile": {
+      "rain": 0.3673469387755102,
+      "rain_x_frequency": 0.7734693877551021,
+      "rain_x_terrain": 0.48775510204081635,
+      "report_frequency": 0.8653061224489795,
+      "terrain_rivers": 0.6816326530612244,
+      "uniform": 0.5
+    },
+    "results": [
+      {
+        "date": "2024-09-11",
+        "district": "32.04.08",
+        "percentiles": {
+          "rain": 1.0,
+          "rain_x_frequency": 1.0,
+          "rain_x_terrain": 0.8,
+          "report_frequency": 1.0,
+          "terrain_rivers": 0.8,
+          "uniform": 0.5
+        },
+        "rainfall_range_mm": [
+          23.1,
+          23.3
+        ],
+        "reported_adm4": [
+          "32.04.08.2002"
+        ]
+      },
+      {
+        "date": "2024-11-11",
+        "district": "32.04.08",
+        "percentiles": {
+          "rain": 0.0,
+          "rain_x_frequency": 1.0,
+          "rain_x_terrain": 0.4,
+          "report_frequency": 1.0,
+          "terrain_rivers": 0.8,
+          "uniform": 0.5
+        },
+        "rainfall_range_mm": [
+          7.8,
+          13.700000000000001
+        ],
+        "reported_adm4": [
+          "32.04.08.2002"
+        ]
+      },
+      {
+        "date": "2024-11-21",
+        "district": "32.04.08",
+        "percentiles": {
+          "rain": 0.0,
+          "rain_x_frequency": 1.0,
+          "rain_x_terrain": 0.2,
+          "report_frequency": 1.0,
+          "terrain_rivers": 0.8,
+          "uniform": 0.5
+        },
+        "rainfall_range_mm": [
+          8.0,
+          16.1
+        ],
+        "reported_adm4": [
+          "32.04.08.2002"
+        ]
+      },
+      {
+        "date": "2024-09-11",
+        "district": "32.04.12",
+        "percentiles": {
+          "rain": 0.5,
+          "rain_x_frequency": 0.6,
+          "rain_x_terrain": 0.4,
+          "report_frequency": 0.6,
+          "terrain_rivers": 0.4,
+          "uniform": 0.5
+        },
+        "rainfall_range_mm": [
+          23.3,
+          23.3
+        ],
+        "reported_adm4": [
+          "32.04.12.1001"
+        ]
+      },
+      {
+        "date": "2024-11-21",
+        "district": "32.04.12",
+        "percentiles": {
+          "rain": 0.5,
+          "rain_x_frequency": 0.6,
+          "rain_x_terrain": 0.4,
+          "report_frequency": 0.6,
+          "terrain_rivers": 0.4,
+          "uniform": 0.5
+        },
+        "rainfall_range_mm": [
+          8.0,
+          8.0
+        ],
+        "reported_adm4": [
+          "32.04.12.1001"
+        ]
+      },
+      {
+        "date": "2024-05-04",
+        "district": "32.04.32",
+        "percentiles": {
+          "rain": 0.21428571428571427,
+          "rain_x_frequency": 0.21428571428571427,
+          "rain_x_terrain": 0.21428571428571427,
+          "report_frequency": 0.8571428571428571,
+          "terrain_rivers": 0.5714285714285714,
+          "uniform": 0.5
+        },
+        "rainfall_range_mm": [
+          0.0,
+          1.014513535622857
+        ],
+        "reported_adm4": [
+          "32.04.32.1001"
+        ]
+      },
+      {
+        "date": "2024-11-21",
+        "district": "32.04.32",
+        "percentiles": {
+          "rain": 0.35714285714285715,
+          "rain_x_frequency": 1.0,
+          "rain_x_terrain": 1.0,
+          "report_frequency": 1.0,
+          "terrain_rivers": 1.0,
+          "uniform": 0.5
+        },
+        "rainfall_range_mm": [
+          7.986003780858894,
+          14.249819638117943
+        ],
+        "reported_adm4": [
+          "32.04.32.1002"
+        ]
+      }
+    ],
+    "run_inventory": [
+      {
+        "acquisition_archive": "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-05-03",
+        "expected_nodes": 5,
+        "hourly_axis_ok": true,
+        "http_200": 1,
+        "http_other": 0,
+        "http_statuses": "200",
+        "initialization_utc": "2024-05-03T00:00:00Z",
+        "issues": "",
+        "parsed_nodes": 5,
+        "planned_districts": 1,
+        "retrieval_completed_at_utc": "2026-12-03T01:54:00.912516Z",
+        "snapshot_id": "run_2024-05-03",
+        "status": "retrieved_complete_axis"
+      },
+      {
+        "acquisition_archive": "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-09-10",
+        "expected_nodes": 11,
+        "hourly_axis_ok": true,
+        "http_200": 2,
+        "http_other": 0,
+        "http_statuses": "200;200",
+        "initialization_utc": "2024-09-10T00:00:00Z",
+        "issues": "",
+        "parsed_nodes": 11,
+        "planned_districts": 5,
+        "retrieval_completed_at_utc": "2026-12-03T01:54:34.155797Z",
+        "snapshot_id": "run_2024-09-10",
+        "status": "retrieved_complete_axis"
+      },
+      {
+        "acquisition_archive": "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-11-10",
+        "expected_nodes": 7,
+        "hourly_axis_ok": true,
+        "http_200": 1,
+        "http_other": 0,
+        "http_statuses": "200",
+        "initialization_utc": "2024-11-10T00:00:00Z",
+        "issues": "",
+        "parsed_nodes": 7,
+        "planned_districts": 4,
+        "retrieval_completed_at_utc": "2026-12-03T01:54:41.404480Z",
+        "snapshot_id": "run_2024-11-10",
+        "status": "retrieved_complete_axis"
+      },
+      {
+        "acquisition_archive": "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-11-20",
+        "expected_nodes": 17,
+        "hourly_axis_ok": true,
+        "http_200": 2,
+        "http_other": 0,
+        "http_statuses": "200;200",
+        "initialization_utc": "2024-11-20T00:00:00Z",
+        "issues": "",
+        "parsed_nodes": 17,
+        "planned_districts": 11,
+        "retrieval_completed_at_utc": "2026-12-03T01:54:52.399693Z",
+        "snapshot_id": "run_2024-11-20",
+        "status": "retrieved_complete_axis"
+      }
+    ],
+    "unique_dates": 4,
+    "unpaired_district_days": {
+      "missing_archived_run": 18
+    },
+    "village_day_reports": 7
+  },
+  "districts": {
+    "32.04.08": "Bojongsoang",
+    "32.04.12": "Dayeuhkolot",
+    "32.04.32": "Baleendah"
+  },
+  "method": "village_flood_report_ranking_pilot_v1",
+  "selected_by": "largest training-only counts of district-days with matched village reports",
+  "source_hashes": {
+    "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/design/file_hashes.json": "8054a88976f553a9e3ffc7bf80478378d331ca087fe440c6d0edaadc88772c46",
+    "data/DEMNAS_1208-63_v1.0.tif": "211458abbed35604c0b2e8b6823f42c0210579839f6d206e0ea2e82f5913415d",
+    "data/DEMNAS_1209-31_v1.0.tif": "5459f76318ac273f7336e1cc261e68a82999b6e053aaa1ddc693fd0f467e64ee",
+    "data/processed/bmkg/admin/admin_20261205T075514315852Z_c0d3bf69dd/adm4_registry.csv": "634e6d1d7e910c5aa5bf6528650439c88951741ca903e3bf82f815511c207add",
+    "data/processed/kejadian_banjir_kecamatan_harian.csv": "0d311c21ea6c049988fca5145719eaf326235c69519817690da94c41c2965137",
+    "data/raw/osm/jaringan_sungai_bandung_raya.geojson": "f907dd9eeb59819734dcde24bb0d2bfaec27012ba84a3815a7297423974a60e5",
+    "experiments/h1_village/big_boundaries.geojson": "7566e9fca985a7ac2d9d1b9cc5a326951158e7a771d5ea9e12ceae0063cae219"
+  },
+  "static_validation": {
+    "by_district": {
+      "32.04.08": {
+        "district_days": 9,
+        "mean_report_percentile": {
+          "report_frequency": 1.0,
+          "terrain_rivers": 0.8,
+          "uniform": 0.5
+        },
+        "unique_dates": 9,
+        "village_day_reports": 9
+      },
+      "32.04.12": {
+        "district_days": 11,
+        "mean_report_percentile": {
+          "report_frequency": 0.8363636363636363,
+          "terrain_rivers": 0.8181818181818182,
+          "uniform": 0.5
+        },
+        "unique_dates": 11,
+        "village_day_reports": 11
+      },
+      "32.04.32": {
+        "district_days": 5,
+        "mean_report_percentile": {
+          "report_frequency": 0.9142857142857143,
+          "terrain_rivers": 0.7428571428571429,
+          "uniform": 0.5
+        },
+        "unique_dates": 5,
+        "village_day_reports": 5
+      }
+    },
+    "district_days": 25,
+    "mean_report_percentile": {
+      "report_frequency": 0.9108571428571429,
+      "terrain_rivers": 0.7965714285714286,
+      "uniform": 0.5
+    },
+    "unique_dates": 13,
+    "village_day_reports": 25
+  },
+  "train_district_days": 87,
+  "train_period": [
+    "2019-01-04",
+    "2022-12-28"
+  ],
+  "train_village_day_reports": 88,
+  "validation_period": [
+    "2023-01-04",
+    "2024-12-28"
+  ],
+  "villages": {
+    "32.04.08.2001": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.08",
+      "elevation_p10_m": 659.4150390625,
+      "name": "Lengkong",
+      "rain_grid_nodes": [
+        "O1280:1180:1417",
+        "O1280:1180:1418"
+      ],
+      "representative_point_to_river_km": 0.28431186655789165,
+      "river_density_km_per_km2": 1.209914752738219,
+      "slope_mean_deg": 3.431866407394409,
+      "terrain_report_intensity": 3.654773288419164,
+      "train_report_days": 0
+    },
+    "32.04.08.2002": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.08",
+      "elevation_p10_m": 658.64306640625,
+      "name": "Bojongsoang",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.31605040414141716,
+      "river_density_km_per_km2": 1.2083676813387472,
+      "slope_mean_deg": 3.5391643047332764,
+      "terrain_report_intensity": 4.60192805390767,
+      "train_report_days": 23
+    },
+    "32.04.08.2003": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.08",
+      "elevation_p10_m": 659.9175415039062,
+      "name": "Buahbatu",
+      "rain_grid_nodes": [
+        "O1280:1180:1418"
+      ],
+      "representative_point_to_river_km": 0.11817609354899754,
+      "river_density_km_per_km2": 0.9937849724692976,
+      "slope_mean_deg": 3.2785584926605225,
+      "terrain_report_intensity": 3.15811735839079,
+      "train_report_days": 1
+    },
+    "32.04.08.2004": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.08",
+      "elevation_p10_m": 662.7764892578125,
+      "name": "Cipagalo",
+      "rain_grid_nodes": [
+        "O1280:1180:1417",
+        "O1280:1180:1418"
+      ],
+      "representative_point_to_river_km": 0.46265123186918333,
+      "river_density_km_per_km2": 1.0831481364352236,
+      "slope_mean_deg": 3.500763416290283,
+      "terrain_report_intensity": 1.171383109753948,
+      "train_report_days": 0
+    },
+    "32.04.08.2005": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.08",
+      "elevation_p10_m": 658.275634765625,
+      "name": "Bojongsari",
+      "rain_grid_nodes": [
+        "O1280:1180:1417",
+        "O1280:1180:1418"
+      ],
+      "representative_point_to_river_km": 0.2450268139525277,
+      "river_density_km_per_km2": 1.5752766744112452,
+      "slope_mean_deg": 3.621189594268799,
+      "terrain_report_intensity": 6.1344182317894616,
+      "train_report_days": 2
+    },
+    "32.04.08.2006": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.08",
+      "elevation_p10_m": 659.715087890625,
+      "name": "Tegalluar",
+      "rain_grid_nodes": [
+        "O1280:1180:1418"
+      ],
+      "representative_point_to_river_km": 0.38381364995375294,
+      "river_density_km_per_km2": 1.5035507212307822,
+      "slope_mean_deg": 3.451876163482666,
+      "terrain_report_intensity": 3.4679032135204957,
+      "train_report_days": 0
+    },
+    "32.04.12.1001": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.12",
+      "elevation_p10_m": 659.798828125,
+      "name": "Pasawahan",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.5866207464343381,
+      "river_density_km_per_km2": 1.0553552044464407,
+      "slope_mean_deg": 5.965513706207275,
+      "terrain_report_intensity": 2.7463423561224416,
+      "train_report_days": 4
+    },
+    "32.04.12.2002": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.12",
+      "elevation_p10_m": 654.6658935546875,
+      "name": "Dayeuhkolot",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.12433548667031469,
+      "river_density_km_per_km2": 1.7599088016129376,
+      "slope_mean_deg": 5.735151290893555,
+      "terrain_report_intensity": 20.196618363258537,
+      "train_report_days": 19
+    },
+    "32.04.12.2003": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.12",
+      "elevation_p10_m": 659.282958984375,
+      "name": "Cangkuang Wetan",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.009872434669968263,
+      "river_density_km_per_km2": 0.8924700520917277,
+      "slope_mean_deg": 4.828412055969238,
+      "terrain_report_intensity": 3.478585326064988,
+      "train_report_days": 1
+    },
+    "32.04.12.2004": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.12",
+      "elevation_p10_m": 661.7232666015625,
+      "name": "Cangkuang Kulon",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.1923454108738377,
+      "river_density_km_per_km2": 1.264392508015461,
+      "slope_mean_deg": 4.017506122589111,
+      "terrain_report_intensity": 1.4462595849025317,
+      "train_report_days": 0
+    },
+    "32.04.12.2005": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.12",
+      "elevation_p10_m": 662.7205810546875,
+      "name": "Sukapura",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.29239850671711914,
+      "river_density_km_per_km2": 1.2199923625666342,
+      "slope_mean_deg": 4.25651216506958,
+      "terrain_report_intensity": 1.0435970845550329,
+      "train_report_days": 0
+    },
+    "32.04.12.2006": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.12",
+      "elevation_p10_m": 659.03857421875,
+      "name": "Citeureup",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.03007513185896155,
+      "river_density_km_per_km2": 1.769133709484253,
+      "slope_mean_deg": 4.790012359619141,
+      "terrain_report_intensity": 4.8623060947206325,
+      "train_report_days": 5
+    },
+    "32.04.32.1001": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.32",
+      "elevation_p10_m": 660.4049682617188,
+      "name": "Baleendah",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 1.2158450114105583,
+      "river_density_km_per_km2": 0.17598126687667492,
+      "slope_mean_deg": 10.656929969787598,
+      "terrain_report_intensity": 3.895430321371939,
+      "train_report_days": 14
+    },
+    "32.04.32.1002": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.32",
+      "elevation_p10_m": 658.3548583984375,
+      "name": "Andir",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.10422849673457964,
+      "river_density_km_per_km2": 1.3446595938331192,
+      "slope_mean_deg": 6.909688949584961,
+      "terrain_report_intensity": 10.003715842546312,
+      "train_report_days": 19
+    },
+    "32.04.32.1003": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.32",
+      "elevation_p10_m": 660.8443603515625,
+      "name": "Manggahang",
+      "rain_grid_nodes": [
+        "O1280:1179:1416",
+        "O1280:1180:1417",
+        "O1280:1180:1418"
+      ],
+      "representative_point_to_river_km": 1.2187718078670184,
+      "river_density_km_per_km2": 0.12937904715464393,
+      "slope_mean_deg": 12.141729354858398,
+      "terrain_report_intensity": 4.491577955272355,
+      "train_report_days": 0
+    },
+    "32.04.32.1004": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.32",
+      "elevation_p10_m": 660.2849731445312,
+      "name": "Jelekong",
+      "rain_grid_nodes": [
+        "O1280:1179:1416",
+        "O1280:1180:1417",
+        "O1280:1180:1418"
+      ],
+      "representative_point_to_river_km": 1.629113151690863,
+      "river_density_km_per_km2": 0.059547089477967274,
+      "slope_mean_deg": 10.739538192749023,
+      "terrain_report_intensity": 3.058992866110992,
+      "train_report_days": 0
+    },
+    "32.04.32.1008": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.32",
+      "elevation_p10_m": 660.1782836914062,
+      "name": "Wargamekar",
+      "rain_grid_nodes": [
+        "O1280:1179:1416",
+        "O1280:1179:1417",
+        "O1280:1180:1418"
+      ],
+      "representative_point_to_river_km": 2.222263150973562,
+      "river_density_km_per_km2": 0.12940134420759528,
+      "slope_mean_deg": 8.223550796508789,
+      "terrain_report_intensity": 1.3682120147602577,
+      "train_report_days": 0
+    },
+    "32.04.32.2005": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.32",
+      "elevation_p10_m": 658.8436889648438,
+      "name": "Bojongmalaka",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.41039446738727975,
+      "river_density_km_per_km2": 0.4832527381057054,
+      "slope_mean_deg": 3.536468505859375,
+      "terrain_report_intensity": 2.8063076882360956,
+      "train_report_days": 0
+    },
+    "32.04.32.2006": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.32",
+      "elevation_p10_m": 657.7196655273438,
+      "name": "Rancamanyar",
+      "rain_grid_nodes": [
+        "O1280:1180:1416",
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.7233905362155743,
+      "river_density_km_per_km2": 1.1667540698458492,
+      "slope_mean_deg": 4.209798812866211,
+      "terrain_report_intensity": 4.589714007636972,
+      "train_report_days": 0
+    },
+    "32.04.32.2007": {
+      "dem_pixel_coverage": 1.0,
+      "district": "32.04.32",
+      "elevation_p10_m": 660.57177734375,
+      "name": "Malakasari",
+      "rain_grid_nodes": [
+        "O1280:1180:1417"
+      ],
+      "representative_point_to_river_km": 0.4863618378669169,
+      "river_density_km_per_km2": 0.6839899850570257,
+      "slope_mean_deg": 3.8749163150787354,
+      "terrain_report_intensity": 1.8247029519400937,
+      "train_report_days": 0
+    }
+  }
+}

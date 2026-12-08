@@ -2,12 +2,11 @@
 
 from datetime import datetime
 
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (
-    QAbstractItemView, QComboBox, QHeaderView, QHBoxLayout, QLabel, QPushButton,
-    QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
-)
+from PySide6.QtCore import Qt, Slot
+from PySide6.QtWidgets import QComboBox, QLabel, QVBoxLayout, QWidget
 
+from app.widgets.archive_refresh import ArchiveRefresh
+from app.widgets.data_table import DataTable, district_controls, table_panel
 from src.data.ecmwf_grid_acquisition import JAKARTA
 from src.data.ecmwf_rainfall_reader import load_latest_rainfall
 
@@ -18,32 +17,33 @@ class EcmwfRainfallWidget(QWidget):
         self._archive = None
         self._loaded = False
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel("Sumber data ECMWF IFS melalui Open-Meteo"))
-
-        controls = QHBoxLayout()
-        label = QLabel("&Kecamatan")
+        layout.setContentsMargins(20, 12, 20, 16)
+        layout.setSpacing(10)
         self.district = QComboBox()
-        label.setBuddy(self.district)
-        reload_button = QPushButton("Muat ulang")
-        reload_button.clicked.connect(self.reload)
-        controls.addWidget(label)
-        controls.addWidget(self.district, stretch=1)
-        controls.addWidget(reload_button)
+        controls, self.reload_button = district_controls(self.district)
         layout.addLayout(controls)
 
         self.status = QLabel()
+        self.status.setObjectName("pageDetail")
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
 
-        self.table = QTableWidget(0, 3)
-        self.table.setHorizontalHeaderLabels(["Mulai (WIB)", "Selesai (WIB)", "Akumulasi hujan (mm)"])
-        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.table.setAlternatingRowColors(True)
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        self.table.verticalHeader().hide()
-        layout.addWidget(self.table, stretch=1)
+        self.table = DataTable(
+            ["Mulai (WIB)", "Selesai (WIB)", "Akumulasi hujan (mm)"],
+            numeric_columns=(2,), visible_rows=3,
+        )
+        layout.addWidget(table_panel(self.table))
+        source = QLabel("Sumber data ECMWF IFS melalui Open-Meteo · Akumulasi per 24 jam")
+        source.setObjectName("pageDetail")
+        source.setWordWrap(True)
+        layout.addWidget(source)
+        layout.addStretch()
         self.district.currentIndexChanged.connect(self._show_district)
+        self._refresh = ArchiveRefresh(
+            self, self.reload_button, lambda: load_latest_rainfall(), "Membaca arsip prakiraan hujan ECMWF…",
+        )
+        self._refresh.loaded.connect(self._apply_archive)
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
@@ -51,16 +51,18 @@ class EcmwfRainfallWidget(QWidget):
             self.reload()
 
     def reload(self) -> None:
+        if self.reload_button.isEnabled():
+            self._refresh.read_now()
+
+    @Slot(object, bool)
+    def _apply_archive(self, archive: dict | None, failed: bool) -> None:
         self._loaded = True
         selected = self.district.currentData()
-        try:
-            self._archive = load_latest_rainfall()
-        except (OSError, KeyError, TypeError, ValueError):
-            self._archive = None
+        self._archive = archive
+        if failed:
             self.status.setText("Arsip prakiraan hujan gagal diverifikasi.")
-        else:
-            if self._archive is None:
-                self.status.setText("Belum ada arsip dengan 72 interval hujan lengkap.")
+        elif archive is None:
+            self.status.setText("Belum ada arsip dengan 72 interval hujan lengkap.")
 
         self.district.blockSignals(True)
         self.district.clear()
@@ -88,5 +90,4 @@ class EcmwfRainfallWidget(QWidget):
         for index, period in enumerate(periods):
             values = (f"{period['start']:%d/%m/%Y %H:%M}", f"{period['end']:%d/%m/%Y %H:%M}",
                       f"{period['rainfall_mm']:.1f}")
-            for column, value in enumerate(values):
-                self.table.setItem(index, column, QTableWidgetItem(value))
+            self.table.set_row(index, values)

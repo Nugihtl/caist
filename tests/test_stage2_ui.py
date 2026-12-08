@@ -6,7 +6,7 @@ import os
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtWidgets import QApplication, QLabel  # noqa: E402
+from PySide6.QtWidgets import QApplication, QLabel, QStatusBar  # noqa: E402
 
 app = QApplication.instance() or QApplication([])  # noqa: E402
 
@@ -71,19 +71,38 @@ def test_sidebar_navigation_changes_page():
     assert window.stack.currentWidget() is window.page_dashboard
 
 
-def test_header_updates_with_page():
+def test_header_is_hidden_on_dashboard_and_updates_on_other_pages():
     window = MainWindow()
-    window.sidebar.pageChanged.emit("monitoring")
-    assert "Monitoring" in window.header.title_label.text()
+    assert window.header.isHidden()
+    assert not window.header.title_label.text()
+    assert not window.header.subtitle_label.text()
 
-    window.sidebar.pageChanged.emit("prediction")
-    assert "Prediksi" in window.header.title_label.text()
+    map_title = window.page_dashboard.findChild(QLabel, "dashboardMapTitle")
+    map_title.ensurePolished()
+    assert map_title.font().pixelSize() == 20
+    for page_key, title in (
+        ("monitoring", "Monitoring"),
+        ("prediction", "Prediksi H+1"),
+        ("region", "Data Wilayah"),
+        ("evaluation", "Evaluasi Model"),
+    ):
+        window.sidebar.pageChanged.emit(page_key)
+        assert not window.header.isHidden()
+        assert window.header.title_label.text() == title
+        window.header.title_label.ensurePolished()
+        assert window.header.title_label.font().pixelSize() == map_title.font().pixelSize()
+        if page_key == "prediction":
+            description = window.header.subtitle_label.text()
+            for term in ("ECMWF", "BNPB", "DEMNAS", "ESA WorldCover", "debit", "BBWS", "jika keduanya tersedia"):
+                assert term in description
 
     window.sidebar.pageChanged.emit("dashboard")
-    assert "Dashboard" in window.header.title_label.text()
+    assert window.header.isHidden()
+    assert not window.header.title_label.text()
+    assert not window.header.subtitle_label.text()
 
 
-def test_dashboard_map_uses_full_width_and_keeps_summaries_below(monkeypatch, tmp_path):
+def test_dashboard_map_uses_full_width_and_has_controls_above_it(monkeypatch, tmp_path):
     # Test Qt layout deterministically without data files or internet tiles.
     snapshot = {
         "connected": True,
@@ -102,14 +121,27 @@ def test_dashboard_map_uses_full_width_and_keeps_summaries_below(monkeypatch, tm
         view = page.map_widget.view
         page.map_widget.bridge.reportStatus("Resource peta tidak ditemukan: " + "x" * 160)
         content_layout = page.content.layout()
-        assert [content_layout.itemAt(index).widget() for index in range(4)] == [
-            page.kpi_row, page.map_section, page.risk_section, page.monitoring_section,
+        assert content_layout.count() == 1
+        assert content_layout.itemAt(0).widget() is page.map_section
+        assert [label.text() for label in page.kpi_row.findChildren(QLabel, "dashboardKpiLabel")] == [
+            "Indeks banjir sangat tinggi", "Indeks banjir rendah", "Prakiraan cuaca Bandung Raya",
+            "Data prakiraan diambil",
         ]
         assert [label.text() for label in page.kpi_row.findChildren(QLabel, "dashboardKpiValue")] == [
-            "0", "3", "4",
+            "—", "—", "—", "—",
         ]
-        assert page.kpi_row.findChild(QLabel, "dashboardKpiDate").text() == "2022-01-01 – 2022-01-12"
-        assert "SQLite terhubung" in window.header.status_label.text()
+        assert page.retrieved_time.isHidden()
+        assert all(label.text() != "Peringkat relatif" for label in page.kpi_row.findChildren(QLabel))
+        assert page.map_section.findChild(QLabel, "dashboardMapTitle").text() == "Peta Bandung Raya"
+        assert page.village_search.placeholderText() == "Cari kelurahan/desa"
+        assert page.reload_button.text() == "Muat ulang data"
+        assert window.header.findChild(QLabel, "headerStatus") is None
+        assert window.stack.geometry().top() == window.centralWidget().contentsRect().top()
+        assert window.findChild(QStatusBar) is None
+        region_table = window.page_region.table
+        assert [region_table.item(0, column).text() for column in range(3)] == [
+            "Database lokal (SQLite)", "Terhubung", "0 kecamatan · versi test",
+        ]
 
         for width, height, map_height in ((1200, 800, 480), (1024, 700, 420), (1440, 900, 480)):
             window.resize(width, height)
@@ -120,36 +152,146 @@ def test_dashboard_map_uses_full_width_and_keeps_summaries_below(monkeypatch, tm
             assert view.width() == page.kpi_row.width()
             assert view.width() == page.scroll_area.viewport().width() - margins.left() - margins.right()
             assert page.scroll_area.horizontalScrollBar().maximum() == 0
+            for control in (page.village_search, page.search_button, page.reload_button):
+                assert page.forecast_heading.geometry().bottom() < control.geometry().top()
+                assert control.geometry().bottom() < page.kpi_row.geometry().top()
+            assert page.kpi_row.geometry().bottom() < page.map_widget.geometry().top()
 
         window.resize(1024, 700)
         app.processEvents()
         menu = window.sidebar.menu
         assert menu.visualItemRect(menu.item(menu.count() - 1)).bottom() < menu.viewport().height()
         scroller = page.scroll_area.verticalScrollBar()
-        assert scroller.maximum() > 0
         scroller.setValue(scroller.maximum())
-        assert page.monitoring_section.geometry().bottom() - scroller.value() < page.scroll_area.viewport().height()
+        assert page.map_section.geometry().bottom() - scroller.value() < page.scroll_area.viewport().height()
     finally:
         window.close()
 
 
-def test_disconnected_dashboard_does_not_show_numeric_kpis(monkeypatch):
+def test_dashboard_without_geography_and_data_wilayah_without_database(monkeypatch):
     monkeypatch.setattr(leaflet_map, "load_map_payload", dict)
-    page = DashboardPage(data_snapshot={"connected": False})
-    assert {label.text() for label in page.kpi_row.findChildren(QLabel, "dashboardKpiValue")} == {"—"}
-    assert page.kpi_row.findChild(QLabel, "dashboardKpiDate").text() == "—"
-    assert "belum tersedia" in page.monitoring_section.findChild(QLabel, "dashboardSummaryText").text()
+    page = DashboardPage()
+    assert not page.reload_button.isEnabled()
+    region = RegionPage(data_snapshot={"connected": False, "error": "Data uji belum tersedia"})
+    assert [region.table.item(0, column).text() for column in range(3)] == [
+        "Database lokal (SQLite)", "Belum tersedia", "Data uji belum tersedia",
+    ]
+    region.close()
 
 
 def test_monitoring_initial_state_and_h1_pages():
     window = MainWindow()
     assert window.page_monitoring.empty_state is not None
-    assert window.page_prediction.btn_predict.isEnabled()
-    assert window.page_prediction.result.isHidden()
-    table = window.page_evaluation.metrics_table
-    assert table.rowCount() == 2
-    assert table.item(1, 1).text() == "0.044451"
+    assert window.page_prediction.reload_button.isEnabled()
+    assert window.page_prediction.table.model().rowCount() == 0
+    evaluation = window.page_evaluation
+    assert evaluation.layout().itemAt(0).widget().text().startswith("Evaluasi 2026")
+    table = evaluation.metrics_table
+    assert table.rowCount() == 1
+    assert table.item(0, 0).text() == "Gabungan H+1"
     window.close()
+
+
+def test_data_pages_fit_their_tables_at_minimum_window_width(monkeypatch):
+    from datetime import datetime, timedelta
+    from pathlib import Path
+
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QFontDatabase
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QPushButton
+
+    from app.widgets import bmkg_forecast, ecmwf_rainfall
+    from src.data.bmkg.weather import WIB
+
+    start = datetime(2026, 12, 8, tzinfo=WIB)
+    code = "32.73.05"
+    monkeypatch.setattr(bmkg_forecast, "load_latest_weather", lambda: {
+        "quality": {"accepted_adm4": 1, "requested_adm4": 1},
+        "districts": {code: {
+            "cycle": start, "expected": 1, "rows": [{
+                "valid_utc": start.isoformat(), "t_mean": "23", "hu_mean": "90",
+                "ws_mean": "3", "returned_villages": 1,
+            }],
+        }},
+    })
+    monkeypatch.setattr(ecmwf_rainfall, "load_latest_rainfall", lambda: {
+        "retrieved_at": start,
+        "districts": {code: {
+            "name": "Andir",
+            "periods": [
+                {
+                    "start": start + timedelta(days=day), "end": start + timedelta(days=day + 1),
+                    "rainfall_mm": day + 1,
+                }
+                for day in range(3)
+            ],
+        }},
+    })
+    monkeypatch.setattr(DashboardPage, "request_h1", lambda *args, **kwargs: None)
+
+    previous_palette = app.palette()
+    previous_style = app.style().name()
+    # The offscreen Windows platform cannot discover the normal desktop fonts.
+    font_ids = []
+    if os.name == "nt":
+        fonts = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+        for name in ("segoeui.ttf", "segoeuib.ttf", "seguisb.ttf"):
+            font_id = QFontDatabase.addApplicationFont(str(fonts / name))
+            if font_id >= 0:
+                font_ids.append(font_id)
+    main_window.configure_theme(app)
+    window = MainWindow()
+    window.resize(1024, 700)
+    monitoring = window.page_monitoring
+    monitoring._station_requested = True
+    prediction = window.page_prediction
+    village_code = next(iter(prediction.village_labels))
+    prediction.show_prediction(
+        {"rankings": {village_code: {"rank": 1, "rain_mm": 3, "river": None}}},
+        "Prakiraan H+1",
+    )
+    window.show()
+    try:
+        for page, widget, table, numeric_column in (
+            ("monitoring", monitoring.forecast, monitoring.forecast.table, 1),
+            ("monitoring", monitoring.rainfall, monitoring.rainfall.table, 2),
+            ("prediction", window.page_prediction, window.page_prediction.table, 4),
+            ("region", window.page_region, window.page_region.table, None),
+            ("evaluation", window.page_evaluation, window.page_evaluation.metrics_table, 1),
+        ):
+            window.sidebar.pageChanged.emit(page)
+            if page == "monitoring":
+                monitoring.tabs.setCurrentWidget(widget)
+                assert widget.findChild(QPushButton, "dataReload").text() == "Muat ulang data"
+                assert widget.district.width() <= 320
+            QTest.qWait(100)
+
+            if page == "prediction":
+                description = window.header.subtitle_label
+                assert description.height() >= description.heightForWidth(description.width())
+            assert table.parentWidget().objectName() == "dataPanel"
+            assert table.isVisible()
+            assert not table.verticalHeader().isVisible()
+            widths = (table.horizontalHeader().length(), table.viewport().width())
+            assert table.horizontalScrollBar().maximum() == 0, (page, widths)
+            assert widths[0] == widths[1], (page, widths)
+            model = table.model()
+            if numeric_column is not None and model.rowCount():
+                alignment = model.index(0, numeric_column).data(Qt.ItemDataRole.TextAlignmentRole)
+                assert alignment & Qt.AlignmentFlag.AlignRight
+            if widget is monitoring.rainfall or page in {"region", "evaluation"}:
+                assert table.verticalScrollBar().maximum() == 0
+                assert table.height() < widget.height()
+        assert monitoring.rainfall.table.rowCount() == 3
+        assert monitoring.rainfall.table.item(2, 2).text() == "3.0"
+        assert window.page_region.findChild(QLabel, "sectionTitle") is None
+    finally:
+        window.close()
+        app.setStyle(previous_style)
+        app.setPalette(previous_palette)
+        for font_id in font_ids:
+            QFontDatabase.removeApplicationFont(font_id)
 
 
 def test_light_content_colors_under_dark_system_palette():
@@ -167,13 +309,8 @@ def test_light_content_colors_under_dark_system_palette():
         window = MainWindow()
         window.ensurePolished()
         prediction = window.page_prediction
-        for widget in (prediction.target_value, prediction.history_value):
-            assert widget.palette().color(role.WindowText).lightness() < 100
-        for widget in (
-            prediction.tanggal_edit, prediction.tanggal_edit.calendarWidget(),
-            prediction.wilayah_combo, prediction.wilayah_combo.view(),
-            window.page_region.table, window.page_evaluation.metrics_table,
-        ):
+        assert prediction.status.palette().color(role.WindowText).lightness() < 100
+        for widget in (prediction.table, window.page_region.table, window.page_evaluation.metrics_table):
             assert widget.palette().color(role.Text).lightness() < 100
             assert widget.palette().color(role.Base).lightness() > 220
         assert window.page_monitoring.station_tab.palette().color(role.Window).lightness() > 220
@@ -183,48 +320,187 @@ def test_light_content_colors_under_dark_system_palette():
         app.setPalette(previous_palette)
 
 
-def test_h1_demo_updates_history_and_keeps_same_day_score(monkeypatch):
-    from datetime import date
+def test_prediction_table_shows_the_same_forecast_sent_to_the_map():
+    import json
 
-    from PySide6.QtCore import QDate
+    window = MainWindow()
+    dashboard = window.page_dashboard
+    villages = dashboard.map_widget.village_labels
+    first, second, third = sorted(villages)[:3]
+    common = {"elevation_p10_m": 660, "built_up_share": 0.2, "report_days": 2}
+    h1 = {
+        "target": "08/12/2026",
+        "retrieved": "07/12/2026 20:00 WIB",
+        "score_thresholds": [1.0, 2.0, 3.0],
+        "rankings": {
+            first: common | {"rank": 2, "score": 0.5, "rain_mm": 10, "river": None},
+            second: common | {"rank": 1, "score": 3.5, "rain_mm": 20, "river": {"water_level_m": 5.5, "discharge_m3_s": 52}},
+        },
+    }
+    weather = {
+        first: {"slots": [
+            {"valid": "07/12 13:00", "weather": "Cerah", "temperature": "35", "humidity": "65"},
+            {"valid": "08/12 13:00", "weather": "Hujan Ringan", "temperature": "27", "humidity": "76"},
+        ]},
+        second: {"slots": [
+            {"valid": "08/12 12:00", "weather": "Berawan", "temperature": "25", "humidity": "75"},
+            {"valid": "08/12 13:00", "weather": "Hujan petir", "temperature": "24", "humidity": "85"},
+        ]},
+        third: {"slots": [
+            {"valid": "08/12 13:00", "weather": "Hujan ringan", "temperature": "22", "humidity": "92"},
+            {"valid": "09/12 13:00", "weather": "Cerah", "temperature": "32", "humidity": "68"},
+        ]},
+    }
+    dashboard._show_village_data({"weather": weather, "h1": h1}, "Tanggal 08/12/2026 WIB")
+    assert dashboard.forecast_heading.text() == "Prakiraan banjir (08/12/2026)"
+    assert dashboard.retrieved_date.text() == "07/12/2026"
+    assert dashboard.retrieved_time.text() == "Pukul 20:00 WIB"
+    dashboard.retrieved_date.ensurePolished()
+    dashboard.retrieved_time.ensurePolished()
+    assert dashboard.retrieved_date.font().bold()
+    assert not dashboard.retrieved_time.font().bold()
+    assert dashboard.weather_value.text() == "Hujan ringan"
+    assert dashboard.weather_detail.text().splitlines() == [
+        "22–27 °C · Kelembapan 75–92%", f"12:00–13:00 WIB · 3/{len(villages)} wilayah",
+    ]
+    assert window.page_prediction.status.text() == "Tanggal 08/12/2026 WIB"
+    model = window.page_prediction.table.model()
+    assert model.rowCount() == 2
+    assert model.index(0, 1).data() == villages[second][0]
+    assert model.columnCount() == 5
+    assert model.index(0, 3).data() == "Sangat tinggi"
+    assert model.index(1, 3).data() == "Rendah"
+    assert model.index(0, 4).data() == "20.0"
+    assert model.index(1, 4).data() == "10.0"
+    map_data = json.loads(dashboard.map_widget.bridge.getVillageData())
+    assert map_data["h1"] == h1
+    assert map_data["h1_groups"]["by_village"] == {first: 0, second: 3}
+    assert dashboard.very_high_count.text() == "1 wilayah"
+    assert dashboard.low_count.text() == "1 wilayah"
 
-    from app.pages import prediction_page
+    dashboard._show_village_data({"weather": weather, "h1": {"target": "08/12/2026"}}, "Peringkat belum tersedia")
+    assert dashboard.very_high_count.text() == "—"
+    assert dashboard.low_count.text() == "—"
+    assert dashboard.weather_value.text() == "Hujan ringan"
+    assert dashboard.retrieved_date.text() == "—"
+    assert dashboard.retrieved_time.isHidden()
 
-    calls = []
-
-    def daily_label(code, target, version):
-        calls.append((code, target, version))
-        return "reported_event" if code == "32.04.12" else "unknown_no_report"
-
-    monkeypatch.setattr(prediction_page, "load_daily_label", daily_label)
-    page = PredictionPage(data_snapshot={
-        "data_version": "test",
-        "regions": [
-            {"district_code": "32.04.12", "district_name": "Dayeuhkolot", "parent_name": "Bandung"},
-            {"district_code": "32.04.05", "district_name": "Cileunyi", "parent_name": "Bandung"},
-        ],
-    })
-    page.tanggal_edit.setDate(QDate(2024, 1, 31))
-    page.btn_predict.click()
-    assert page.target_value.text() == "01/02/2024"
-    assert page.history_value.text().endswith("Banjir terlapor dalam data BNPB.")
-    assert calls == [("32.04.12", date(2024, 2, 1), "test")]
-    score = page.score_card.value_label.text()
-    page.wilayah_combo.setCurrentIndex(1)
-    assert page.result.isHidden()
-    page.btn_predict.click()
-    assert page.history_value.text().endswith("tidak ada laporan yang dapat dipakai.")
-    assert page.score_card.value_label.text() == score
-    page.close()
+    dashboard._show_village_data({"weather": {}, "h1": {}}, "Belum tersedia")
+    assert dashboard.weather_value.text() == "—"
+    assert dashboard.weather_detail.isHidden()
+    window.close()
 
 
-def test_h1_pages_can_open_without_the_frozen_report(monkeypatch, tmp_path):
-    from src.ml import h1_demo
+def test_prediction_opens_details_with_model_inputs_for_the_selected_region():
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QDialog
 
-    monkeypatch.setattr(h1_demo, "REPORT_PATH", tmp_path / "missing.json")
-    prediction = PredictionPage(data_snapshot={})
+    page = PredictionPage({"a": ("Desa uji A", "Kecamatan uji A"), "b": ("Desa uji B", "Kecamatan uji B")})
+    region_inputs = {"elevation_p10_m": 650.4, "built_up_share": 0.23, "report_days": 3, "rain_mm": 18.7}
+    forecast = {
+        "target": "09/12/2026",
+        "river_time": "08/12/2026 07.00 WIB",
+        "score_thresholds": [1.0, 2.0, 3.0],
+        "rankings": {
+            "a": region_inputs | {"rank": 2, "score": 0.7, "station": "Pos uji A", "river": None},
+            "b": region_inputs | {
+                "rank": 1, "score": 3.2, "station": "Pos uji B",
+                "river": {"water_level_m": 2.55, "discharge_m3_s": 32.4},
+            },
+        },
+    }
+
+    page.resize(860, 540)
+    page.show_prediction(forecast, "Dua wilayah berperingkat")
+    page.show()
+    try:
+        QTest.qWait(50)
+        model = page.table.model()
+        row = model.index(0, 1)
+        QTest.mouseClick(
+            page.table.viewport(), Qt.MouseButton.LeftButton, pos=page.table.visualRect(row).center()
+        )
+        assert page.details_button.isEnabled()
+        page.details_button.click()
+        dialog = page.findChild(QDialog, "predictionDetails")
+        assert dialog.isVisible()
+        labels = {label.text() for label in dialog.findChildren(QLabel)}
+        assert {
+            "Desa uji B", "Kecamatan Kecamatan uji B · Prakiraan 09/12/2026 WIB",
+            "Peringkat 1 · Kategori sangat tinggi · Skor indeks 3.200",
+            "18.7 mm", "3 hari", "650.4 m", "23.0%", "2.55 m", "32.40 m³/s",
+            "Pos BBWS Pos uji B · 08/12/2026 07.00 WIB",
+        } <= labels
+        dialog.accept()
+        QTest.qWait(20)
+
+        page.table.setCurrentIndex(model.index(1, 1))
+        QTest.keyClick(page.table, Qt.Key.Key_Return)
+        dialog = page.findChild(QDialog, "predictionDetails")
+        assert dialog.isVisible()
+        labels = [label.text() for label in dialog.findChildren(QLabel)]
+        assert "Desa uji A" in labels
+        assert labels.count("—") == 2
+        assert "Pos BBWS Pos uji A · Pembacaan tinggi muka air dan debit belum tersedia." in labels
+        dialog.accept()
+
+        page.show_prediction({}, "Prakiraan belum tersedia")
+        assert not page.details_button.isEnabled()
+    finally:
+        page.close()
+
+
+def test_prediction_reloads_full_visible_ranking_in_one_update():
+    from PySide6.QtTest import QSignalSpy, QTest
+
+    village_labels = {str(rank): (f"Kelurahan uji {rank}", "Kecamatan uji") for rank in range(1, 612)}
+    first_snapshot = {
+        code: {"rank": int(code), "rain_mm": 3, "river": None} for code in village_labels
+    }
+    next_snapshot = {
+        code: result | {"rank": 612 - result["rank"], "rain_mm": 18}
+        for code, result in first_snapshot.items()
+    }
+    page = PredictionPage(village_labels)
+    page.resize(860, 580)
+    model = page.table.model()
+    resets = QSignalSpy(model.modelReset)
+    page.show()
+    try:
+        page.show_prediction({"rankings": first_snapshot}, "Prakiraan pertama")
+        QTest.qWait(50)
+        assert model.rowCount() == 611
+        assert model.index(0, 1).data() == "Kelurahan uji 1"
+
+        page.show_prediction({"rankings": next_snapshot}, "Prakiraan terbaru")
+        QTest.qWait(50)
+        assert model.rowCount() == 611
+        assert model.index(0, 1).data() == "Kelurahan uji 611"
+        assert model.index(610, 1).data() == "Kelurahan uji 1"
+        assert model.index(0, 3).data() == "Belum tersedia"
+        assert model.index(0, 4).data() == "18.0"
+        assert model.index(610, 0).data() == "611"
+        assert resets.count() == 2
+
+        page.show_prediction({"rankings": next_snapshot}, "Data telah diperiksa")
+        assert resets.count() == 2
+        assert page.status.text() == "Data telah diperiksa"
+
+        page.show_prediction({}, "Prakiraan belum tersedia")
+        assert resets.count() == 3
+        assert model.rowCount() == 0
+    finally:
+        page.close()
+
+
+def test_evaluation_can_open_without_the_model(monkeypatch, tmp_path):
+    from src.ml import h1_unified
+
+    monkeypatch.setattr(h1_unified, "MODEL", tmp_path / "missing.json")
+    prediction = PredictionPage({})
     evaluation = EvaluationPage()
-    assert not prediction.btn_predict.isEnabled()
+    assert prediction.table.model().rowCount() == 0
     assert evaluation.metrics_table.rowCount() == 0
     prediction.close()
     evaluation.close()

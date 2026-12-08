@@ -72,3 +72,10 @@ data/raw/
 *.log
 
 **/.collector.lock
+
+# Local immutable H+1 validation snapshots and forecast responses.
+/data/CAIST_H1_VILLAGE_VALIDATION/
+/experiments/h1_village_validation/study_*/
+
+# Official local source rasters and hydrology captures for the village experiments.
+/data/CAIST_H1_CONDITIONS/

@@ -49,6 +49,7 @@ body.caist-embedded #map {
 }
 
 .legend-line,
+.legend-district,
 .legend-area {
     display: inline-block;
     margin-right: 7px;
@@ -57,6 +58,11 @@ body.caist-embedded #map {
 
 .legend-line {
     border-top: 3px solid #168aad;
+    width: 18px;
+}
+
+.legend-district {
+    border-top: 2px solid #334155;
     width: 18px;
 }
 
@@ -73,17 +79,15 @@ body.caist-embedded #map {
     padding-top: 4px;
 }
 
-.h1-gradient {
-    background: linear-gradient(90deg, #f5efff, #5b21b6);
-    border: 1px solid #c4b5fd;
-    height: 8px;
-    margin-top: 2px;
+.legend-index {
+    border: 1px solid rgba(15, 64, 55, 0.35);
+    display: inline-block;
+    height: 9px;
+    margin-right: 7px;
+    vertical-align: middle;
+    width: 15px;
 }
 
-.h1-scale {
-    display: flex;
-    justify-content: space-between;
-}
 
 .fit-map {
     background: #fff;
@@ -93,4 +97,58 @@ body.caist-embedded #map {
     cursor: pointer;
     font-weight: 600;
     padding: 6px 9px;
+}
+
+
+.village-popup h2, .village-popup h3 {
+    margin: 0 0 4px;
+    color: #182e48;
+}
+
+.village-popup h2 { font-size: 16px; }
+.village-popup h3 { font-size: 13px; }
+
+.leaflet-popup-content .village-popup p {
+    margin: 4px 0 8px;
+}
+
+.village-popup .village-parent, .village-popup .village-source {
+    color: #475569;
+}
+
+.village-popup .village-index {
+    padding: 6px;
+    color: #075b49;
+    background: #def5ee;
+    font-weight: 600;
+}
+
+.village-popup table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 260px;
+    font-size: 11px;
+}
+
+.village-popup th, .village-popup td {
+    padding: 3px 4px;
+    text-align: left;
+    border-bottom: 1px solid #dce4ec;
+}
+
+.village-popup th {
+    background: #edf4fa;
+}
+
+.village-popup th:first-child,
+.village-popup td:first-child {
+    white-space: nowrap;
+}
+
+
+@media (max-width: 860px) {
+    .village-popup-open .map-legend,
+    .village-popup-open .leaflet-control-layers {
+        visibility: hidden;
+    }
 }

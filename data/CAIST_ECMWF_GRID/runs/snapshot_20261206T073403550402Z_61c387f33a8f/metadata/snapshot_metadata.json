@@ -1,0 +1,40 @@
+{
+  "snapshot_id": "snapshot_20261206T073403550402Z_61c387f33a8f",
+  "model": "ecmwf_ifs",
+  "model_initialization_utc": null,
+  "grid_version": "O1280",
+  "cell_selection": "nearest",
+  "elevation_configuration": "nan",
+  "pipeline_version": 3,
+  "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+  "timezone": "Asia/Jakarta",
+  "forecast_hours": 74,
+  "hourly_units": {
+    "precipitation": "mm",
+    "temperature_2m": "°C"
+  },
+  "max_batch_size": 10,
+  "retrieval_started_at_utc": "2026-12-06T07:34:03.566647Z",
+  "retrieval_ended_at_utc": "2026-12-06T07:34:07.985550Z",
+  "model_initialization_status": "UNKNOWN",
+  "boundary_source_version": "TASWIL1000020221227_DATA_BATAS_DESAKELURAHAN",
+  "boundary_path": "data/processed/spatial/batas_kecamatan_bandung_raya.geojson",
+  "mir_source_revision": "a6aa934934a757a03e3399b8593a24598466e7d5",
+  "metric_crs": "EPSG:32748",
+  "crosswalk": {
+    "mir": {
+      "nodes": 72,
+      "districts": 80,
+      "links": 294,
+      "shared_nodes": 53,
+      "max_weight_sum_error": 2.187481085158538e-09
+    },
+    "voronoi": {
+      "nodes": 72,
+      "districts": 80,
+      "links": 291,
+      "shared_nodes": 53,
+      "max_weight_sum_error": 1.3988810110276972e-14
+    }
+  }
+}

@@ -3,21 +3,22 @@
 from __future__ import annotations
 
 from PySide6.QtWidgets import (
-    QFrame,
     QHBoxLayout,
     QLabel,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
 
 
 class HeaderWidget(QWidget):
-    """Header bagian atas dengan judul halaman, deskripsi, dan status."""
+    """Header bagian atas dengan judul dan deskripsi halaman."""
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("header")
-        self.setFixedHeight(64)
+        self.setMinimumHeight(64)
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Maximum)
         self._build_ui()
 
     def _build_ui(self) -> None:
@@ -35,22 +36,13 @@ class HeaderWidget(QWidget):
 
         self.subtitle_label = QLabel("Ringkasan monitoring dan potensi banjir Bandung Raya")
         self.subtitle_label.setObjectName("headerSubtitle")
+        self.subtitle_label.setWordWrap(True)
 
         text_column.addWidget(self.title_label)
         text_column.addWidget(self.subtitle_label)
         layout.addLayout(text_column)
-        layout.addStretch()
-
-        # Kolom kanan: status aplikasi
-        self.status_label = QLabel("Memeriksa koneksi database...")
-        self.status_label.setObjectName("headerStatus")
-        layout.addWidget(self.status_label)
 
     def set_page_info(self, title: str, description: str) -> None:
         """Perbarui judul dan deskripsi halaman aktif."""
         self.title_label.setText(title)
         self.subtitle_label.setText(description)
-
-    def set_status(self, status: str) -> None:
-        """Perbarui teks status di kanan header."""
-        self.status_label.setText(status)

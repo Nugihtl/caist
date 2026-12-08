@@ -1,0 +1,3705 @@
+{
+  "adm4_boundary_sha256": "ec22d9dcd3b53284a4ab2b24f2b8e91a74b5bfc1aedfd662be8ed48cf17b2959",
+  "adm4_registry_sha256": "634e6d1d7e910c5aa5bf6528650439c88951741ca903e3bf82f815511c207add",
+  "demnas": {
+    "native_tiles": {
+      "data/DEMNAS_1208-52_v1.0.tif": "6ac481a079548ec49bcdebd0965823effb2d771b0e4c2dc83d4e34342084b17d",
+      "data/DEMNAS_1208-53_v1.0.tif": "25ad69f234a851c97ebb4856511096717079d3c28a08144a23ab9d0db59d2f3d",
+      "data/DEMNAS_1208-54_v1.0.tif": "67c8f707f61c716596cd26f6386062d036d8dc5848f14cea69199a9a18ad99e6",
+      "data/DEMNAS_1208-61_v1.0.tif": "86e83d3827927e237b73bc6d63003fbc595cf39a9574f03ef719895e82e951ca",
+      "data/DEMNAS_1208-62_v1.0.tif": "f27d8e55ba94f1944f5dd00a6854ce256d7e9e4ad5e8eb63d2fa283b69a65763",
+      "data/DEMNAS_1208-63_v1.0.tif": "211458abbed35604c0b2e8b6823f42c0210579839f6d206e0ea2e82f5913415d",
+      "data/DEMNAS_1208-64_v1.0.tif": "bba8ae14bbf76eab4f431bc6c14505371b2499e8de1edae67f4e536dbac6f544",
+      "data/DEMNAS_1209-21_v1.0.tif": "aebfc88326ad8897495fa80faf9045a76181499e6ebf1c11542b3542f9e69e8c",
+      "data/DEMNAS_1209-22_v1.0.tif": "991fe28e90d84c33e48d9e7f2de2311cbbe7b6c282501e2f1107299587918fde",
+      "data/DEMNAS_1209-23_v1.0.tif": "18867fff224c437578a498e965aa11fd8f7aa1fc4eacad910bba2eb9d64d23ba",
+      "data/DEMNAS_1209-24_v1.0.tif": "50214b423295c1614815b1f9f2cad3b8ca74cc09df993aaec49f30a589e712d5",
+      "data/DEMNAS_1209-31_v1.0.tif": "5459f76318ac273f7336e1cc261e68a82999b6e053aaa1ddc693fd0f467e64ee",
+      "data/DEMNAS_1209-32_v1.0.tif": "98704f8bc5229ab98eb83a9bf40ea1e08595ad6acf09bac2352cda6cfd5aaa19",
+      "data/DEMNAS_1209-33_v1.0.tif": "c8fb30f138ffaff58182ec44d5d0bd3de25c9ccd881486197db8ccb7dd2116f8",
+      "data/DEMNAS_1209-34_v1.0.tif": "dfb2455cdae6818eecf72391c6a95cdc92831765f7b7f92bd97c8dbb1222489d"
+    },
+    "product": "DEMNAS v1.0",
+    "source": "https://geoservices.big.go.id/raster/rest/services/DEMNAS/DEM_Indonesia/ImageServer",
+    "vertical_datum": "EGM2008",
+    "working_resolution_degrees": 0.0002777777777777778
+  },
+  "minimum_mapped_fraction": 0.95,
+  "version": 1,
+  "villages": {
+    "32.04.05.2001": {
+      "built_up_share": 0.36287783123671297,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.1883544921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.05.2002": {
+      "built_up_share": 0.2811847612992105,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 664.802001953125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.05.2003": {
+      "built_up_share": 0.5299192586317191,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.0380249023438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.05.2004": {
+      "built_up_share": 0.5944592293832752,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 664.6279296875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.05.2005": {
+      "built_up_share": 0.403300770922045,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.5086059570312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.05.2006": {
+      "built_up_share": 0.28043808321533975,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 677.5858154296875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.06.1001": {
+      "built_up_share": 0.5881771862327129,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 722.853759765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.06.1002": {
+      "built_up_share": 0.3550886766712142,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 737.2212524414062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.06.2003": {
+      "built_up_share": 0.11970129584889085,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 843.5902099609375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.06.2004": {
+      "built_up_share": 0.22323627993377215,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 820.2833862304688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.06.2005": {
+      "built_up_share": 0.3303489496788274,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 779.2269287109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.06.2006": {
+      "built_up_share": 0.11488976601173212,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 892.1459350585938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.06.2007": {
+      "built_up_share": 0.3081698758322836,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 787.441650390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.06.2008": {
+      "built_up_share": 0.18511930967685128,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 845.97265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.06.2009": {
+      "built_up_share": 0.043158817326522506,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1038.6573486328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.07.2001": {
+      "built_up_share": 0.8059684556904573,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 711.9957275390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.07.2002": {
+      "built_up_share": 0.087001887001887,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 926.761962890625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.07.2003": {
+      "built_up_share": 0.02425496160473081,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1052.8065185546875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.07.2004": {
+      "built_up_share": 0.17648946411380897,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 841.3294677734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.07.2005": {
+      "built_up_share": 0.06100200612395734,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 917.2319946289062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.07.2006": {
+      "built_up_share": 0.16679094824306434,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 787.5142822265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.08.2001": {
+      "built_up_share": 0.3191981495759445,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.528564453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.08.2002": {
+      "built_up_share": 0.32949726147092046,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 658.6921997070312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.08.2003": {
+      "built_up_share": 0.32419184231572973,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.9556274414062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.08.2004": {
+      "built_up_share": 0.5437585074865882,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.8118286132812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.08.2005": {
+      "built_up_share": 0.19845739471106758,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 658.1563110351562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.08.2006": {
+      "built_up_share": 0.26301519515344124,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.7160034179688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.09.1004": {
+      "built_up_share": 0.24553365000630545,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 654.9398803710938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.09.2001": {
+      "built_up_share": 0.9003298622340081,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.0347900390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.09.2002": {
+      "built_up_share": 0.900983577764117,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.3524169921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.09.2003": {
+      "built_up_share": 0.8988759052739148,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.4480590820312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.09.2005": {
+      "built_up_share": 0.9288093462590107,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.68994140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.10.2001": {
+      "built_up_share": 0.5047368569893386,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 673.6849975585938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.10.2002": {
+      "built_up_share": 0.38185981526042073,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 680.0018920898438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.10.2003": {
+      "built_up_share": 0.31189262003271434,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 658.9514770507812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.10.2004": {
+      "built_up_share": 0.7170065511411665,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.4911499023438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.10.2005": {
+      "built_up_share": 0.8115074863883848,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 667.80419921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.10.2006": {
+      "built_up_share": 0.5341734173417342,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 667.29736328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.11.2001": {
+      "built_up_share": 0.5131636626182925,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.1932373046875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.11.2002": {
+      "built_up_share": 0.3556266356498982,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.8782958984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.11.2004": {
+      "built_up_share": 0.625971767594108,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.6209716796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.11.2006": {
+      "built_up_share": 0.32198700044375994,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.245361328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.11.2007": {
+      "built_up_share": 0.6766906263752384,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 655.1031494140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.11.2008": {
+      "built_up_share": 0.7175561171398841,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.1287841796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.11.2009": {
+      "built_up_share": 0.21054808686659773,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 664.195556640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.12.1001": {
+      "built_up_share": 0.9198635634028892,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.6210327148438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.12.2002": {
+      "built_up_share": 0.7733785409602975,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 650.8262329101562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.12.2003": {
+      "built_up_share": 0.5803308068550946,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.072265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.12.2004": {
+      "built_up_share": 0.8576962632841961,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.6041259765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.12.2005": {
+      "built_up_share": 0.501053617419808,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.8413696289062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.12.2006": {
+      "built_up_share": 0.6924986553022466,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.1509399414062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2001": {
+      "built_up_share": 0.41103120670317345,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.568603515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2002": {
+      "built_up_share": 0.10078819558775107,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 702.3875122070312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2003": {
+      "built_up_share": 0.5872717297593856,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.1099243164062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2005": {
+      "built_up_share": 0.2719037719037719,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 681.1693725585938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2006": {
+      "built_up_share": 0.3567241611642636,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 675.2985229492188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2007": {
+      "built_up_share": 0.335644284674969,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 672.0038452148438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2008": {
+      "built_up_share": 0.4518281662727652,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 665.0462646484375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2012": {
+      "built_up_share": 0.08125432269538584,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 855.13623046875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2013": {
+      "built_up_share": 0.35905597744531853,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 691.4290771484375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2016": {
+      "built_up_share": 0.3554610564010743,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 677.0225830078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.13.2018": {
+      "built_up_share": 0.07188493825745638,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 837.1958618164062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.14.2001": {
+      "built_up_share": 0.4699895862917732,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.7720336914062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.14.2002": {
+      "built_up_share": 0.3753692253160569,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.7328491210938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.14.2003": {
+      "built_up_share": 0.15532856252041452,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.0820922851562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.14.2004": {
+      "built_up_share": 0.27629407981207527,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.9231567382812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.14.2005": {
+      "built_up_share": 0.2801478352692714,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.7431030273438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.14.2006": {
+      "built_up_share": 0.4341295878613902,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.8714599609375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2001": {
+      "built_up_share": 0.1777452267905849,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1375.9754638671875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2002": {
+      "built_up_share": 0.025127966496044672,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1299.5572509765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2003": {
+      "built_up_share": 0.018869021958546315,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1436.601318359375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2004": {
+      "built_up_share": 0.17720016693619908,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1473.1873779296875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2005": {
+      "built_up_share": 0.039756059033262625,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 907.876220703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2006": {
+      "built_up_share": 0.05004640461293612,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1496.46826171875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2007": {
+      "built_up_share": 0.05022138684080494,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1333.3624267578125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2008": {
+      "built_up_share": 0.014027528819747077,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1396.98291015625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2009": {
+      "built_up_share": 0.01588383167604067,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1312.955078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2010": {
+      "built_up_share": 0.06746337702390132,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1050.2142333984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2011": {
+      "built_up_share": 0.033729157258100224,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1313.7427978515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2012": {
+      "built_up_share": 0.006321035837662509,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1487.2288818359375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.15.2013": {
+      "built_up_share": 0.11115211454719906,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1409.0980224609375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2001": {
+      "built_up_share": 0.09496773139449391,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 863.6851196289062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2002": {
+      "built_up_share": 0.2969328864134681,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 672.4566040039062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2003": {
+      "built_up_share": 0.4588165328575676,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 673.7333984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2004": {
+      "built_up_share": 0.07773229863130406,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 857.6416015625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2005": {
+      "built_up_share": 0.12646715105939738,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 788.2402954101562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2006": {
+      "built_up_share": 0.06603720815760328,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 735.8277587890625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2007": {
+      "built_up_share": 0.059278726821433786,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 853.2470703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2008": {
+      "built_up_share": 0.05817507249673054,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 917.1889038085938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2009": {
+      "built_up_share": 0.09730920900023196,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 808.53662109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2010": {
+      "built_up_share": 0.14429686836968514,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 798.0540161132812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.16.2011": {
+      "built_up_share": 0.07906438099595385,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 682.3595581054688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2001": {
+      "built_up_share": 0.21122805303899783,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 772.6813354492188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2002": {
+      "built_up_share": 0.2525091286389848,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 731.1583862304688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2003": {
+      "built_up_share": 0.21573019528662019,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 849.9381103515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2004": {
+      "built_up_share": 0.06587911927249335,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1038.4169921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2005": {
+      "built_up_share": 0.23831242873432154,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 812.4095458984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2006": {
+      "built_up_share": 0.028126572536482847,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 924.2349243164062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2007": {
+      "built_up_share": 0.043511056003306466,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 832.2003784179688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2008": {
+      "built_up_share": 0.24071396294622685,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 893.4269409179688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2009": {
+      "built_up_share": 0.06854478200655646,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 756.4179077148438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.17.2010": {
+      "built_up_share": 0.044881403756282516,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1036.72412109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2001": {
+      "built_up_share": 0.7825383993532741,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 694.8040161132812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2002": {
+      "built_up_share": 0.6740140015249185,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 712.842529296875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2003": {
+      "built_up_share": 0.15093956884946613,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 727.2852172851562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2004": {
+      "built_up_share": 0.20517198091890534,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.3387451171875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2005": {
+      "built_up_share": 0.06320479135727924,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 779.4661254882812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2006": {
+      "built_up_share": 0.166912394178636,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 736.235107421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2007": {
+      "built_up_share": 0.14925478561842198,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 780.6707763671875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2008": {
+      "built_up_share": 0.36481962284777264,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.7645874023438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2009": {
+      "built_up_share": 0.036665858004500625,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1042.812744140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2010": {
+      "built_up_share": 0.3659845689365985,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 693.0924682617188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2011": {
+      "built_up_share": 0.4394912030432715,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 697.5067749023438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.25.2012": {
+      "built_up_share": 0.19189265937810593,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 790.9830322265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.26.2001": {
+      "built_up_share": 0.2745349583066068,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 855.7410278320312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.26.2002": {
+      "built_up_share": 0.0657991394689894,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 880.3272094726562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.26.2003": {
+      "built_up_share": 0.1135762645111682,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 650.122802734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.26.2004": {
+      "built_up_share": 0.07811783877374344,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 750.6423950195312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.26.2005": {
+      "built_up_share": 0.15589707765746885,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 838.5752563476562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.26.2006": {
+      "built_up_share": 0.07719686184230455,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 838.8759765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.26.2007": {
+      "built_up_share": 0.0729658619285093,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 868.6571655273438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.26.2008": {
+      "built_up_share": 0.37622663292038544,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 835.1741943359375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.27.2001": {
+      "built_up_share": 0.11265745763370144,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.615966796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.27.2002": {
+      "built_up_share": 0.11719936191885606,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 689.6173706054688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.27.2003": {
+      "built_up_share": 0.4350137174211248,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 669.5697021484375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.27.2004": {
+      "built_up_share": 0.1068989000557195,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 672.0887451171875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.27.2005": {
+      "built_up_share": 0.21950680572741735,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.2147827148438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.27.2006": {
+      "built_up_share": 0.2664906311887473,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 685.8480224609375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.27.2007": {
+      "built_up_share": 0.08015241925880844,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 904.0973510742188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.27.2008": {
+      "built_up_share": 0.27980715742629336,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 665.5179443359375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.27.2009": {
+      "built_up_share": 0.16102124342233481,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.5626220703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.1014": {
+      "built_up_share": 0.9631948110717249,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.7045288085938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2001": {
+      "built_up_share": 0.4561460136741102,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.0985107421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2002": {
+      "built_up_share": 0.1688769554050899,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.1571655273438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2003": {
+      "built_up_share": 0.2406096897114861,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.9603271484375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2004": {
+      "built_up_share": 0.32010248032080796,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.0233764648438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2005": {
+      "built_up_share": 0.369083750307604,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.8060302734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2006": {
+      "built_up_share": 0.24905462414479004,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.8343505859375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2007": {
+      "built_up_share": 0.31366135239142384,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.1016235351562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2008": {
+      "built_up_share": 0.11993296323452393,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.1594848632812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2009": {
+      "built_up_share": 0.1164801965406195,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.8135986328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2010": {
+      "built_up_share": 0.14989788972089857,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.407470703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2011": {
+      "built_up_share": 0.07052282481467032,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.2631225585938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2012": {
+      "built_up_share": 0.15759500224346806,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.7015380859375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.28.2013": {
+      "built_up_share": 0.5059439167282862,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.6482543945312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2001": {
+      "built_up_share": 0.13092570001985873,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.0910034179688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2002": {
+      "built_up_share": 0.668483593153821,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 673.9120483398438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2003": {
+      "built_up_share": 0.24425351841759368,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 664.1425170898438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2004": {
+      "built_up_share": 0.1942559074912016,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 759.873291015625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2005": {
+      "built_up_share": 0.16421924978191335,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.76708984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2006": {
+      "built_up_share": 0.36049681063309635,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 680.9889526367188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2007": {
+      "built_up_share": 0.12922891730009417,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.4365844726562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2008": {
+      "built_up_share": 0.41078292534897837,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.8236083984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2009": {
+      "built_up_share": 0.2418797731089774,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 727.385986328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2010": {
+      "built_up_share": 0.13317890791733902,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.7005004882812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2011": {
+      "built_up_share": 0.19602070226547247,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.7122802734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2012": {
+      "built_up_share": 0.05200860832137733,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 812.7767333984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2013": {
+      "built_up_share": 0.20675333740511298,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 669.9981689453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.29.2014": {
+      "built_up_share": 0.08813316342784326,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 760.88818359375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2001": {
+      "built_up_share": 0.19220220887999406,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 808.7560424804688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2002": {
+      "built_up_share": 0.18172830465031123,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 978.1700439453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2003": {
+      "built_up_share": 0.026622108741363774,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1103.0396728515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2004": {
+      "built_up_share": 0.4999269112702821,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 853.235107421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2005": {
+      "built_up_share": 0.015015222525272643,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1086.28515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2006": {
+      "built_up_share": 0.08589215108942543,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 794.6531982421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2007": {
+      "built_up_share": 0.0859301786471743,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 779.0546875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2008": {
+      "built_up_share": 0.05281192364225328,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 909.4373779296875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2009": {
+      "built_up_share": 0.07331346222210068,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1009.69970703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2010": {
+      "built_up_share": 0.10491592713685194,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 847.6331787109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2011": {
+      "built_up_share": 0.029482282312518485,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1289.2613525390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2012": {
+      "built_up_share": 0.2044281052501136,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 771.8564453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.30.2013": {
+      "built_up_share": 0.09584701789843947,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 825.2902221679688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.31.2001": {
+      "built_up_share": 0.19417549359152617,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1272.078369140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.31.2002": {
+      "built_up_share": 0.07288712422007941,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1427.7271728515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.31.2003": {
+      "built_up_share": 0.012165635326461713,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1594.203369140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.31.2004": {
+      "built_up_share": 0.021738389878431255,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1608.0770263671875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.31.2005": {
+      "built_up_share": 0.006865480006281233,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1678.1446533203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.31.2006": {
+      "built_up_share": 0.02239549839228296,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1339.169189453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.31.2007": {
+      "built_up_share": 0.033475146479885656,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1504.5711669921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.31.2008": {
+      "built_up_share": 0.20923386495751975,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1079.6915283203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.32.1001": {
+      "built_up_share": 0.5069373632291105,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.37646484375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.32.1002": {
+      "built_up_share": 0.4490325527321043,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 658.0077514648438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.32.1003": {
+      "built_up_share": 0.3385893017070589,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.7048950195312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.32.1004": {
+      "built_up_share": 0.1545262082832431,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.27587890625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.32.1008": {
+      "built_up_share": 0.16704238581660208,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.1970825195312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.32.2005": {
+      "built_up_share": 0.4459480974367139,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 658.6866455078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.32.2006": {
+      "built_up_share": 0.6157032988827431,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 657.5653686523438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.32.2007": {
+      "built_up_share": 0.4293314097651143,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.305908203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2001": {
+      "built_up_share": 0.6196027633851469,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.810302734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2002": {
+      "built_up_share": 0.38333333333333336,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 708.9439086914062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2003": {
+      "built_up_share": 0.3414409330323552,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.353759765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2004": {
+      "built_up_share": 0.7685255578909709,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.6974487304688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2005": {
+      "built_up_share": 0.41202023815607913,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.8396606445312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2006": {
+      "built_up_share": 0.441100053924212,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 665.9114379882812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2007": {
+      "built_up_share": 0.4558303886925795,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 667.6996459960938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2008": {
+      "built_up_share": 0.4287015392088406,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.7011108398438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2009": {
+      "built_up_share": 0.3314671591827312,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.9937744140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2010": {
+      "built_up_share": 0.31637722389707446,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 746.026611328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.33.2011": {
+      "built_up_share": 0.6111111111111112,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 677.7952270507812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.34.2001": {
+      "built_up_share": 0.250901688314562,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.685791015625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.34.2002": {
+      "built_up_share": 0.4585057426814649,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.1354370117188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.34.2003": {
+      "built_up_share": 0.16645925630942307,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.3193359375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.34.2004": {
+      "built_up_share": 0.22267656874830874,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.8810424804688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.34.2005": {
+      "built_up_share": 0.20521255060728744,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.4852294921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.34.2006": {
+      "built_up_share": 0.14460184213594496,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.5516357421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.34.2007": {
+      "built_up_share": 0.19879340788699235,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.6710205078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2001": {
+      "built_up_share": 0.17966893865628042,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 664.9517211914062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2002": {
+      "built_up_share": 0.21821423338055,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.239990234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2003": {
+      "built_up_share": 0.05883715024126444,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 838.1484375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2004": {
+      "built_up_share": 0.2069652503735489,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.0825805664062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2005": {
+      "built_up_share": 0.3403901917175755,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 683.6612548828125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2006": {
+      "built_up_share": 0.2594180613874268,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 707.4163208007812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2007": {
+      "built_up_share": 0.05769910641358544,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 812.4119873046875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2008": {
+      "built_up_share": 0.9249427300902844,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 672.7277221679688,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2009": {
+      "built_up_share": 0.624865831842576,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 675.1668701171875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2010": {
+      "built_up_share": 0.10003672998215972,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 739.7000732421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2011": {
+      "built_up_share": 0.2701714375589808,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 671.532470703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.35.2012": {
+      "built_up_share": 0.20932441813730862,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 664.9241333007812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2001": {
+      "built_up_share": 0.06753736781590582,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 970.5504760742188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2002": {
+      "built_up_share": 0.09482741168134426,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1012.9514770507812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2003": {
+      "built_up_share": 0.0719597351954294,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 905.75390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2004": {
+      "built_up_share": 0.4211735976441859,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 686.8604125976562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2005": {
+      "built_up_share": 0.16968527623908217,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 757.1823120117188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2006": {
+      "built_up_share": 0.32377340602038396,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 682.8700561523438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2007": {
+      "built_up_share": 0.03682328794332502,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 929.9937744140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2008": {
+      "built_up_share": 0.04850727269641372,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 900.4255981445312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2009": {
+      "built_up_share": 0.2304331660159881,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 751.3640747070312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2010": {
+      "built_up_share": 0.713713140566848,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 673.568115234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2011": {
+      "built_up_share": 0.27559680381160356,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 753.714599609375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.36.2012": {
+      "built_up_share": 0.2693468315000487,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 699.300537109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2001": {
+      "built_up_share": 0.5448080122663361,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 681.984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2002": {
+      "built_up_share": 0.24056195716114745,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 749.4921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2004": {
+      "built_up_share": 0.24864786555920418,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 695.1970825195312,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2010": {
+      "built_up_share": 0.07475989243180944,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 884.4166870117188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2011": {
+      "built_up_share": 0.5726495726495726,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 704.5833129882812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2017": {
+      "built_up_share": 0.1922963617616733,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 734.55517578125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2018": {
+      "built_up_share": 0.0739362170733856,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 796.7149658203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2019": {
+      "built_up_share": 0.6513208123377615,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 671.1065063476562,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2020": {
+      "built_up_share": 0.33123316440670225,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.302734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.37.2021": {
+      "built_up_share": 0.38169642857142855,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 667.8118286132812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2001": {
+      "built_up_share": 0.3077587775150082,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1010.6201171875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2002": {
+      "built_up_share": 0.04348615739351538,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1070.878173828125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2003": {
+      "built_up_share": 0.06266959555498126,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 909.6439819335938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2004": {
+      "built_up_share": 0.07211415951754013,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 979.400634765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2005": {
+      "built_up_share": 0.04036223209636077,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1089.6153564453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2006": {
+      "built_up_share": 0.09726875455207575,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1153.2393798828125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2007": {
+      "built_up_share": 0.011526267675490635,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1245.609619140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2008": {
+      "built_up_share": 0.32766845557543234,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1046.13232421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2009": {
+      "built_up_share": 0.00893769391561917,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1395.22119140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.38.2010": {
+      "built_up_share": 0.017830349796372737,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1172.805419921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.39.2001": {
+      "built_up_share": 0.04917576075968511,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1223.5677490234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.39.2002": {
+      "built_up_share": 0.4149920585594917,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1086.2333984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.39.2003": {
+      "built_up_share": 0.1056554340952209,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1106.6885986328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.39.2004": {
+      "built_up_share": 0.3301158774100296,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1228.2947998046875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.39.2005": {
+      "built_up_share": 0.1734472748088482,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1082.3228759765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.39.2006": {
+      "built_up_share": 0.03913112414777232,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1155.147705078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.39.2007": {
+      "built_up_share": 0.09020568545648588,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1061.0841064453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.40.2001": {
+      "built_up_share": 0.008887453499360055,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1580.4024658203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.40.2002": {
+      "built_up_share": 0.010921983626669548,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1311.7615966796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.40.2003": {
+      "built_up_share": 0.00529941026417496,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1434.517578125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.40.2004": {
+      "built_up_share": 0.011929873312197649,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1037.8056640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.40.2005": {
+      "built_up_share": 0.12574828133262825,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1378.321044921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.44.2001": {
+      "built_up_share": 0.22276768855779464,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.157958984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.44.2002": {
+      "built_up_share": 0.40929735506278386,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 677.2985229492188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.44.2003": {
+      "built_up_share": 0.3922253258845438,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 696.75439453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.44.2004": {
+      "built_up_share": 0.10350372240356322,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 710.5942993164062,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.44.2005": {
+      "built_up_share": 0.19165254421413982,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 680.6244506835938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.44.2006": {
+      "built_up_share": 0.07998434682002246,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 722.9774780273438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.44.2007": {
+      "built_up_share": 0.1795213699206962,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 667.0845947265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2001": {
+      "built_up_share": 0.29744401719068086,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.984130859375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2002": {
+      "built_up_share": 0.16166883963494133,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 667.7318115234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2003": {
+      "built_up_share": 0.2620107622623979,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 657.831787109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2004": {
+      "built_up_share": 0.259191224709371,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.1771850585938,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2005": {
+      "built_up_share": 0.07676806187195338,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 680.0966186523438,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2006": {
+      "built_up_share": 0.0676400396857319,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 685.3063354492188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2007": {
+      "built_up_share": 0.03907486305538649,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 787.658447265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2008": {
+      "built_up_share": 0.231700954084675,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 696.1531982421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2009": {
+      "built_up_share": 0.06328323248096818,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 756.0725708007812,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2010": {
+      "built_up_share": 0.3256491315312755,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 658.7125854492188,
+      "land_cover_coverage": 1.0
+    },
+    "32.04.46.2011": {
+      "built_up_share": 0.041760247052217855,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 836.3259887695312,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2001": {
+      "built_up_share": 0.16811513706014963,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1006.6580810546875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2002": {
+      "built_up_share": 0.5168963799402192,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1164.539306640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2003": {
+      "built_up_share": 0.5173528223585148,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1223.545166015625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2004": {
+      "built_up_share": 0.06445060886736564,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1170.1328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2005": {
+      "built_up_share": 0.13080955409821682,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1218.110595703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2006": {
+      "built_up_share": 0.1484209158254993,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1214.6229248046875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2007": {
+      "built_up_share": 0.2806447091800981,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1076.9644775390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2008": {
+      "built_up_share": 0.1210734087380794,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1257.146240234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2009": {
+      "built_up_share": 0.1916041849554593,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1141.0482177734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2010": {
+      "built_up_share": 0.274761761027985,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1131.15478515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2011": {
+      "built_up_share": 0.0822918739035286,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 918.3546752929688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2012": {
+      "built_up_share": 0.3003627569528416,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1159.1207275390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2013": {
+      "built_up_share": 0.2075256399681047,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1230.103759765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2014": {
+      "built_up_share": 0.029625508093391494,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1264.4857177734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2015": {
+      "built_up_share": 0.08278199692494059,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1143.63427734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.01.2016": {
+      "built_up_share": 0.22107904006487417,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 963.9319458007812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.02.2001": {
+      "built_up_share": 0.07021582873289679,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1268.8563232421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.02.2002": {
+      "built_up_share": 0.5124778478254554,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 852.668701171875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.02.2003": {
+      "built_up_share": 0.2955677993192802,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1057.5711669921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.02.2004": {
+      "built_up_share": 0.3538849415539766,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1041.5242919921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.02.2005": {
+      "built_up_share": 0.5944614679687277,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 814.8530883789062,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.02.2006": {
+      "built_up_share": 0.4273063758656372,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 995.7049560546875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.02.2007": {
+      "built_up_share": 0.6521507878465528,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 808.1493530273438,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.03.2001": {
+      "built_up_share": 0.314196681195993,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1028.11083984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.03.2002": {
+      "built_up_share": 0.22889965894812422,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 889.3062744140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.03.2003": {
+      "built_up_share": 0.1828189948356216,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 914.7676391601562,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.03.2004": {
+      "built_up_share": 0.17770870142152298,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1042.4310302734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.03.2005": {
+      "built_up_share": 0.11534761841581531,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1010.227783203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.03.2006": {
+      "built_up_share": 0.07763875698478256,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1249.8309326171875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.03.2007": {
+      "built_up_share": 0.1318854450415961,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1026.320556640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.03.2008": {
+      "built_up_share": 0.0374046611418265,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 810.6959838867188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2001": {
+      "built_up_share": 0.21481299212598426,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 612.1367797851562,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2002": {
+      "built_up_share": 0.13511171545885992,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 527.033447265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2003": {
+      "built_up_share": 0.02778777974739641,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 802.3833618164062,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2004": {
+      "built_up_share": 0.09515324305060585,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 614.91748046875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2005": {
+      "built_up_share": 0.022135066487374868,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 746.5022583007812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2006": {
+      "built_up_share": 0.027205667790905205,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 420.079345703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2007": {
+      "built_up_share": 0.07459571404302137,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 538.716552734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2008": {
+      "built_up_share": 0.09520534136593811,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 624.8189697265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2009": {
+      "built_up_share": 0.023484505964595,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 630.0899047851562,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2010": {
+      "built_up_share": 0.03871945416477547,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 219.06626892089844,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2011": {
+      "built_up_share": 0.08855027363451014,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 429.0,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2012": {
+      "built_up_share": 0.05288388647833024,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 475.28564453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.04.2013": {
+      "built_up_share": 0.07189085673548694,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 650.34765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2001": {
+      "built_up_share": 0.21918683600926592,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 262.9197082519531,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2002": {
+      "built_up_share": 0.09483669244095154,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 341.5160827636719,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2003": {
+      "built_up_share": 0.07747093023255813,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 197.55551147460938,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2004": {
+      "built_up_share": 0.08235607321131448,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 187.38392639160156,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2005": {
+      "built_up_share": 0.06366457050888516,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 320.86383056640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2006": {
+      "built_up_share": 0.0363786630806298,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 187.27072143554688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2007": {
+      "built_up_share": 0.005593534637845617,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 187.70834350585938,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2008": {
+      "built_up_share": 0.022378607219376474,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 239.68386840820312,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2009": {
+      "built_up_share": 0.09084889081323383,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 196.69589233398438,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2010": {
+      "built_up_share": 0.029700517901373565,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 331.3444519042969,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2011": {
+      "built_up_share": 0.09269969333360775,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 217.78135681152344,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.05.2012": {
+      "built_up_share": 0.07621222952591844,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 296.5196533203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2001": {
+      "built_up_share": 0.1970027752081406,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 754.1476440429688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2002": {
+      "built_up_share": 0.6226195923826956,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.7399291992188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2003": {
+      "built_up_share": 0.33614754831210963,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 708.6660766601562,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2004": {
+      "built_up_share": 0.8461882239022755,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 718.671142578125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2005": {
+      "built_up_share": 0.08608143881446796,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 754.9472045898438,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2006": {
+      "built_up_share": 0.13713196635120925,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.30322265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2007": {
+      "built_up_share": 0.6550035486160397,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 668.7053833007812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2008": {
+      "built_up_share": 0.36249857343934266,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 707.4261474609375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2009": {
+      "built_up_share": 0.6571243032631636,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 695.26708984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2010": {
+      "built_up_share": 0.35947492426792327,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 708.774169921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.06.2011": {
+      "built_up_share": 0.2307965755250763,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 788.7255859375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2001": {
+      "built_up_share": 0.07156201513568285,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 338.2919616699219,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2002": {
+      "built_up_share": 0.07653787782554337,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 354.4569396972656,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2003": {
+      "built_up_share": 0.08977944679539276,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 431.4557800292969,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2004": {
+      "built_up_share": 0.07511509449995751,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 256.9239501953125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2005": {
+      "built_up_share": 0.20464098719303853,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 244.87026977539062,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2006": {
+      "built_up_share": 0.044245643630098884,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 332.67669677734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2007": {
+      "built_up_share": 0.12803985455919156,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 493.6500244140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2008": {
+      "built_up_share": 0.1645946909869058,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 519.9772338867188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2009": {
+      "built_up_share": 0.034331580769040596,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 455.0235290527344,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2010": {
+      "built_up_share": 0.14286583881178475,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 246.76268005371094,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2011": {
+      "built_up_share": 0.03542714518019892,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 433.8974609375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.07.2012": {
+      "built_up_share": 0.04143127681846149,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 263.0063781738281,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2001": {
+      "built_up_share": 0.5283586314262463,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.1952514648438,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2002": {
+      "built_up_share": 0.42336753360375406,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 678.4285888671875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2003": {
+      "built_up_share": 0.22759799209655024,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 627.7119140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2004": {
+      "built_up_share": 0.1422863738410218,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 548.5667114257812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2005": {
+      "built_up_share": 0.08221689782787207,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 609.0045166015625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2006": {
+      "built_up_share": 0.2408572614903063,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 654.2086181640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2007": {
+      "built_up_share": 0.3829092290163312,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 649.704833984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2008": {
+      "built_up_share": 0.41545154043186466,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 638.28515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2009": {
+      "built_up_share": 0.23879727867967673,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 664.4786987304688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.08.2010": {
+      "built_up_share": 0.43985399631412264,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 650.818115234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.09.2001": {
+      "built_up_share": 0.31655202063628546,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.9252319335938,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.09.2002": {
+      "built_up_share": 0.3872248943302726,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 627.5107421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.09.2004": {
+      "built_up_share": 0.327999683149494,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 643.65966796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.09.2005": {
+      "built_up_share": 0.09972470429041365,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 625.8074951171875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.09.2007": {
+      "built_up_share": 0.21921981152750383,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 656.7036743164062,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.09.2008": {
+      "built_up_share": 0.15560079114152484,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 623.009765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.09.2010": {
+      "built_up_share": 0.5771330014845865,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 657.507080078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2001": {
+      "built_up_share": 0.36679007267242564,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 638.164306640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2002": {
+      "built_up_share": 0.3083482638967637,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 650.0400390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2003": {
+      "built_up_share": 0.21033533305373717,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 623.000244140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2004": {
+      "built_up_share": 0.13401710919693338,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 622.5631103515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2005": {
+      "built_up_share": 0.18793836846582854,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 623.1221923828125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2006": {
+      "built_up_share": 0.3997214864975562,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 669.2872924804688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2007": {
+      "built_up_share": 0.09474029493140135,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 676.8136596679688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2008": {
+      "built_up_share": 0.11688554567367633,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 658.4782104492188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2009": {
+      "built_up_share": 0.12746789342534023,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.6292724609375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.10.2010": {
+      "built_up_share": 0.06239753534686692,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 622.0713500976562,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2001": {
+      "built_up_share": 0.19549595934722752,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 623.0680541992188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2002": {
+      "built_up_share": 0.07655789401521904,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 622.0382080078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2003": {
+      "built_up_share": 0.06293831737381157,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 622.7896118164062,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2004": {
+      "built_up_share": 0.10125751152599952,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 621.8101806640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2005": {
+      "built_up_share": 0.028852700635207985,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 623.7406616210938,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2006": {
+      "built_up_share": 0.07235323765816909,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 651.3695068359375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2007": {
+      "built_up_share": 0.01321632037533512,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 956.4405517578125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2008": {
+      "built_up_share": 0.02675109146622556,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 864.78125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2009": {
+      "built_up_share": 0.04556307202546757,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 665.4266357421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2010": {
+      "built_up_share": 0.012202599950944321,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 830.0764770507812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.11.2011": {
+      "built_up_share": 0.12786175700082986,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 634.1119384765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2001": {
+      "built_up_share": 0.07185329709892459,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 625.0709838867188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2002": {
+      "built_up_share": 0.039373912196784364,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 622.68408203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2003": {
+      "built_up_share": 0.10719436474321022,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 640.9607543945312,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2004": {
+      "built_up_share": 0.06509514156803767,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 682.8507690429688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2005": {
+      "built_up_share": 0.0722143700185053,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.0081787109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2006": {
+      "built_up_share": 0.05787193237915971,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 705.6722412109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2007": {
+      "built_up_share": 0.02262728371843095,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 794.9130249023438,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2008": {
+      "built_up_share": 0.0707564079584155,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 636.0846557617188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2009": {
+      "built_up_share": 0.035984393757503,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 744.3530883789062,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2010": {
+      "built_up_share": 0.021750192879068927,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 701.735107421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2011": {
+      "built_up_share": 0.08268647961677583,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 624.0428466796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2012": {
+      "built_up_share": 0.06754966887417219,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 682.8460083007812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2013": {
+      "built_up_share": 0.07515910865916682,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 683.2189331054688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.12.2014": {
+      "built_up_share": 0.08968623991935484,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 644.6284790039062,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.13.2001": {
+      "built_up_share": 0.07884800836861117,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 945.8032836914062,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.13.2002": {
+      "built_up_share": 0.061595873120403904,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 895.6468505859375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.13.2003": {
+      "built_up_share": 0.007497653518982477,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 559.1441650390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.13.2004": {
+      "built_up_share": 0.028734546650987368,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 710.9061889648438,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.13.2005": {
+      "built_up_share": 0.008735092170919714,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 610.0958862304688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.13.2006": {
+      "built_up_share": 0.026617308473658074,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 848.4781494140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.13.2007": {
+      "built_up_share": 0.023597371522445627,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 972.7581176757812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.13.2008": {
+      "built_up_share": 0.013452947136516223,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 703.932861328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2001": {
+      "built_up_share": 0.08217700559701492,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 664.9625854492188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2002": {
+      "built_up_share": 0.10580867472515451,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 656.9114990234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2003": {
+      "built_up_share": 0.006585621125513244,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 791.7495727539062,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2004": {
+      "built_up_share": 0.062327168252828156,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 659.7824096679688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2005": {
+      "built_up_share": 0.07855817917481325,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 807.6793823242188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2006": {
+      "built_up_share": 0.013766974380062833,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1274.0765380859375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2007": {
+      "built_up_share": 0.054772994055056985,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.8812255859375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2008": {
+      "built_up_share": 0.11631105347950804,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 703.2973022460938,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2009": {
+      "built_up_share": 0.02224063727979898,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 694.8604125976562,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2010": {
+      "built_up_share": 0.00612490189729264,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 833.0911254882812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.14.2011": {
+      "built_up_share": 0.0113248689902578,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 777.1506958007812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.15.2001": {
+      "built_up_share": 0.02054738795963443,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1020.658203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.15.2002": {
+      "built_up_share": 0.010778142517557545,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 1101.42333984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.15.2003": {
+      "built_up_share": 0.03223146385413379,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 961.0939331054688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.15.2004": {
+      "built_up_share": 0.026234746252421903,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 876.9278564453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.15.2005": {
+      "built_up_share": 0.022453064303930067,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 853.5731811523438,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.15.2006": {
+      "built_up_share": 0.007797490662991634,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 833.569091796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.15.2007": {
+      "built_up_share": 0.02341150584952238,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 772.1531982421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.15.2008": {
+      "built_up_share": 0.01905331288503028,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 920.86669921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.15.2009": {
+      "built_up_share": 0.02684933613574614,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 914.20556640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.16.2001": {
+      "built_up_share": 0.06075244269929687,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 641.7542114257812,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.16.2002": {
+      "built_up_share": 0.02656127461097123,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 625.2267456054688,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.16.2003": {
+      "built_up_share": 0.05932888737825389,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 623.9376220703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.16.2004": {
+      "built_up_share": 0.16240937732908733,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 637.1520385742188,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.16.2005": {
+      "built_up_share": 0.031273762193399814,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.2789306640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.17.16.2006": {
+      "built_up_share": 0.026517441860465115,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 623.8571166992188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.01.1001": {
+      "built_up_share": 0.8411307327358988,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 810.2752075195312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.01.1002": {
+      "built_up_share": 0.8763142188145632,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 825.5272216796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.01.1003": {
+      "built_up_share": 0.56561528966075,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 903.2396240234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.01.1004": {
+      "built_up_share": 0.8766285037504935,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 793.6297607421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.02.1001": {
+      "built_up_share": 0.8255619320899091,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 742.0733032226562,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.02.1002": {
+      "built_up_share": 0.7784472370459632,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 742.7379760742188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.02.1003": {
+      "built_up_share": 0.9631789223625958,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 727.0031127929688,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.02.1004": {
+      "built_up_share": 0.6943996967686914,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 787.4586791992188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.02.1005": {
+      "built_up_share": 0.9034520377152653,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 742.5911254882812,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.02.1006": {
+      "built_up_share": 0.5340935005701254,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 745.6466064453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.03.1001": {
+      "built_up_share": 0.9400900644131562,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 684.503662109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.03.1002": {
+      "built_up_share": 0.971367493684006,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 686.5061645507812,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.03.1003": {
+      "built_up_share": 0.9562944940073894,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 697.405029296875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.03.1004": {
+      "built_up_share": 0.9557511667749748,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 679.7537841796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.03.1005": {
+      "built_up_share": 0.7882731598096837,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.7337036132812,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.03.1006": {
+      "built_up_share": 0.8942723004694836,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 672.317626953125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.04.1001": {
+      "built_up_share": 0.9894827421359594,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 686.386962890625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.04.1002": {
+      "built_up_share": 0.994675540765391,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 698.65185546875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.04.1003": {
+      "built_up_share": 0.99758854559156,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 703.4744873046875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.04.1004": {
+      "built_up_share": 1.0,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 693.6589965820312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.04.1005": {
+      "built_up_share": 0.9735594456601021,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 692.5868530273438,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.05.1001": {
+      "built_up_share": 0.9790083242851972,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 719.4832153320312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.05.1002": {
+      "built_up_share": 0.9889055098479183,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 716.8160400390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.05.1003": {
+      "built_up_share": 0.9800101858925389,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 713.532958984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.05.1004": {
+      "built_up_share": 0.9895064935064936,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 706.910888671875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.05.1005": {
+      "built_up_share": 0.9204114780725501,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 717.533203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.05.1006": {
+      "built_up_share": 0.8434208326366829,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 729.950927734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.06.1001": {
+      "built_up_share": 0.743270234014011,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 728.322021484375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.06.1002": {
+      "built_up_share": 0.9302929565759401,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 715.5427856445312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.06.1003": {
+      "built_up_share": 0.9224489795918367,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 728.8065185546875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.06.1004": {
+      "built_up_share": 0.8896170548756416,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 712.0924072265625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.06.1005": {
+      "built_up_share": 0.8333980080196611,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 724.9196166992188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.06.1006": {
+      "built_up_share": 0.9185040650406504,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 741.4241943359375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.07.1001": {
+      "built_up_share": 0.8404403475031501,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 748.2510986328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.07.1002": {
+      "built_up_share": 0.9005557930739633,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 761.1232299804688,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.07.1003": {
+      "built_up_share": 0.8837252706233669,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 759.1865234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.07.1004": {
+      "built_up_share": 0.8581820170640998,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 758.740234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.07.1005": {
+      "built_up_share": 0.9723449750534569,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 741.4523315429688,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.08.1001": {
+      "built_up_share": 0.7021366617304845,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 784.615478515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.08.1002": {
+      "built_up_share": 0.3340302348021872,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 827.3969116210938,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.08.1003": {
+      "built_up_share": 0.502581664910432,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 888.1276245117188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.09.1001": {
+      "built_up_share": 0.811693700490381,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 693.8963012695312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.09.1002": {
+      "built_up_share": 0.9071712823844716,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 720.17626953125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.09.1003": {
+      "built_up_share": 0.7346032563228007,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 718.038330078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.10.1001": {
+      "built_up_share": 0.988697705802969,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.7872314453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.10.1002": {
+      "built_up_share": 0.9882154882154882,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 691.2413940429688,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.10.1003": {
+      "built_up_share": 0.9944524347647421,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 698.49658203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.10.1004": {
+      "built_up_share": 0.8313285948605795,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 692.33056640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.10.1005": {
+      "built_up_share": 0.9984557309540151,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 699.2521362304688,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.10.1006": {
+      "built_up_share": 0.9672480863345464,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 684.0706176757812,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.11.1001": {
+      "built_up_share": 0.9443127962085308,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 682.6319580078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.11.1002": {
+      "built_up_share": 0.9799687010954616,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 681.114501953125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.11.1003": {
+      "built_up_share": 0.9785434289251083,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 693.2969360351562,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.11.1004": {
+      "built_up_share": 0.9478701221328567,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 694.6651611328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.11.1005": {
+      "built_up_share": 0.892463695543315,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 675.921142578125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.11.1006": {
+      "built_up_share": 0.7989172467130704,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 688.8327026367188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.11.1007": {
+      "built_up_share": 0.9270259638080252,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 676.7250366210938,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.12.1001": {
+      "built_up_share": 0.9602595296025953,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.0040283203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.12.1002": {
+      "built_up_share": 0.9360641139804096,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 679.6344604492188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.12.1003": {
+      "built_up_share": 0.976233404359941,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 681.7913818359375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.12.1004": {
+      "built_up_share": 0.7097320169252468,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 683.9984741210938,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.12.1005": {
+      "built_up_share": 0.8396671289875174,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 682.1798095703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.12.1006": {
+      "built_up_share": 0.9868123587038432,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 680.57666015625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.12.1007": {
+      "built_up_share": 0.9504770558836892,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 686.0621948242188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.12.1008": {
+      "built_up_share": 0.930557496157608,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 673.013427734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.13.1001": {
+      "built_up_share": 0.9508196721311475,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 677.8028564453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.13.1002": {
+      "built_up_share": 0.8689046639686857,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 682.2627563476562,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.13.1003": {
+      "built_up_share": 0.9897746967071057,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 689.53564453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.13.1004": {
+      "built_up_share": 0.9929864253393665,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 692.3726196289062,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.13.1005": {
+      "built_up_share": 0.9768662311234872,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 677.2807006835938,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.13.1006": {
+      "built_up_share": 0.9540559942569993,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 689.0386962890625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.13.1007": {
+      "built_up_share": 0.9946642952423299,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 693.2972412109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.14.1001": {
+      "built_up_share": 0.9632848793646036,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 689.9925537109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.14.1002": {
+      "built_up_share": 0.9671570304481697,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 691.8662719726562,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.14.1003": {
+      "built_up_share": 0.9434939569926228,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 691.59033203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.14.1004": {
+      "built_up_share": 0.8486348395337697,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 690.7474365234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.14.1005": {
+      "built_up_share": 0.9172139303482587,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 695.6484985351562,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.14.1006": {
+      "built_up_share": 0.9353258206761391,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 698.510498046875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.15.1001": {
+      "built_up_share": 0.9282234209152601,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 699.3961181640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.15.1002": {
+      "built_up_share": 0.9738822487826472,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 702.5910034179688,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.15.1003": {
+      "built_up_share": 0.9325315005727377,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 698.7521362304688,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.15.1004": {
+      "built_up_share": 0.9152068126520682,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 689.6529541015625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.15.1005": {
+      "built_up_share": 0.8508159922344234,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 684.3018798828125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.15.1006": {
+      "built_up_share": 0.8729232150875618,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 685.2660522460938,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.15.1007": {
+      "built_up_share": 0.9599281470222468,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 677.8739624023438,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.15.1008": {
+      "built_up_share": 0.8972427706792199,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 682.3118286132812,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.16.1001": {
+      "built_up_share": 0.6680623011220901,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 673.9227294921875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.16.1002": {
+      "built_up_share": 0.9935160624815798,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 678.1422119140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.16.1003": {
+      "built_up_share": 0.8473290064902647,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 681.5333251953125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.16.1004": {
+      "built_up_share": 0.9279753265602322,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 686.4473266601562,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.16.1005": {
+      "built_up_share": 0.9742823837971732,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 676.9266967773438,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.16.1006": {
+      "built_up_share": 0.9627927021979601,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.6774291992188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.17.1001": {
+      "built_up_share": 0.9715544871794872,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 685.2740478515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.17.1002": {
+      "built_up_share": 0.9469886884744726,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 679.530029296875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.17.1003": {
+      "built_up_share": 0.9264933457134015,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 675.8367309570312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.17.1004": {
+      "built_up_share": 0.8863795654544039,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 672.9010009765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.17.1005": {
+      "built_up_share": 0.7528137608834148,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.3134765625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.17.1006": {
+      "built_up_share": 0.9259259259259259,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 671.3590698242188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.18.1001": {
+      "built_up_share": 0.9100209863588667,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 703.8936157226562,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.18.1002": {
+      "built_up_share": 0.9753856624319419,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 710.8240966796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.18.1003": {
+      "built_up_share": 0.8115067390867029,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 700.5452270507812,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.18.1004": {
+      "built_up_share": 0.6321938107381625,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 726.1578369140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.19.1001": {
+      "built_up_share": 0.9739220242705913,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 700.8748168945312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.19.1002": {
+      "built_up_share": 0.8340214698596201,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 695.918212890625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.19.1003": {
+      "built_up_share": 0.9675448126018468,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 693.0298461914062,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.19.1004": {
+      "built_up_share": 0.8483701366982124,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 706.8927001953125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.20.1001": {
+      "built_up_share": 0.9506787330316742,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 681.6956176757812,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.20.1004": {
+      "built_up_share": 0.9491942861163887,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 673.688232421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.20.1005": {
+      "built_up_share": 0.936151704940849,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 674.5853271484375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.20.1006": {
+      "built_up_share": 0.9034991369841519,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 678.5145263671875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.21.1001": {
+      "built_up_share": 0.9050488450652789,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.0147705078125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.21.1002": {
+      "built_up_share": 0.4333791208791209,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 669.9320678710938,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.21.1003": {
+      "built_up_share": 0.7729402354016683,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 667.3868408203125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.21.1004": {
+      "built_up_share": 0.8975682171638626,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.3218383789062,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.22.1001": {
+      "built_up_share": 0.8405699916177704,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.808837890625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.22.1002": {
+      "built_up_share": 0.8670212765957447,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 667.001220703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.22.1003": {
+      "built_up_share": 0.8814885294428586,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.8901977539062,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.22.1004": {
+      "built_up_share": 0.8971882378192745,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 671.7938842773438,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.23.1001": {
+      "built_up_share": 0.8269078843419182,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.1755981445312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.23.1002": {
+      "built_up_share": 0.5484227205070341,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 662.79833984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.23.1003": {
+      "built_up_share": 0.9716506630086877,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 669.020263671875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.23.1004": {
+      "built_up_share": 0.8174372523117569,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.983642578125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.24.1001": {
+      "built_up_share": 0.7584379450829718,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 675.6558837890625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.24.1002": {
+      "built_up_share": 0.6936981291320861,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 676.6902465820312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.24.1003": {
+      "built_up_share": 0.8621715610510047,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.0628051757812,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.24.1004": {
+      "built_up_share": 0.8470954251032794,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 669.5009155273438,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.25.1001": {
+      "built_up_share": 0.5071195297191379,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 696.7570190429688,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.25.1002": {
+      "built_up_share": 0.8441320293398533,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 679.392333984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.25.1003": {
+      "built_up_share": 0.6894051390355509,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 691.042724609375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.25.1004": {
+      "built_up_share": 0.3527036452406299,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 717.2637939453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.26.1003": {
+      "built_up_share": 0.8853918716388962,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 683.5897216796875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.26.1004": {
+      "built_up_share": 0.904915469559269,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 683.3310546875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.26.1005": {
+      "built_up_share": 0.6513799258547301,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 718.4760131835938,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.26.1006": {
+      "built_up_share": 0.5350750159300237,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 696.7513427734375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.26.1007": {
+      "built_up_share": 0.5844691701437181,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 695.4673461914062,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.27.1001": {
+      "built_up_share": 0.3729845776375745,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.029296875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.27.1002": {
+      "built_up_share": 0.4119705340699816,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 663.0349731445312,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.27.1003": {
+      "built_up_share": 0.5839777396706248,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 661.5674438476562,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.27.1004": {
+      "built_up_share": 0.4628693485226059,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 660.6489868164062,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.28.1001": {
+      "built_up_share": 0.7827644010972264,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 680.8139038085938,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.28.1002": {
+      "built_up_share": 0.7739925635614511,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 664.3521728515625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.28.1003": {
+      "built_up_share": 0.4004502476361999,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.0780029296875,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.28.1004": {
+      "built_up_share": 0.8155975112636773,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 669.0361328125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.29.1001": {
+      "built_up_share": 0.8578775930053146,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 670.7271118164062,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.29.1002": {
+      "built_up_share": 0.5839436003934856,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 672.17431640625,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.29.1003": {
+      "built_up_share": 0.9130810810810811,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 675.1227416992188,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.29.1004": {
+      "built_up_share": 0.6749448868493274,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 666.0703125,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.30.1001": {
+      "built_up_share": 0.6261956053425247,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 698.0823364257812,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.30.1002": {
+      "built_up_share": 0.7346072186836518,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 687.7581787109375,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.30.1003": {
+      "built_up_share": 0.712113532691333,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 709.6486206054688,
+      "land_cover_coverage": 1.0
+    },
+    "32.73.30.1004": {
+      "built_up_share": 0.9277955271565496,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 690.7711791992188,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.01.1001": {
+      "built_up_share": 0.8819594987574684,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 691.0390625,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.01.1002": {
+      "built_up_share": 0.9074212043665576,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 704.4969482421875,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.01.1003": {
+      "built_up_share": 0.8171723719704732,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 699.27685546875,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.01.1004": {
+      "built_up_share": 0.5176337215294239,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 711.386962890625,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.01.1005": {
+      "built_up_share": 0.5373339441136051,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 710.3259887695312,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.02.1001": {
+      "built_up_share": 0.7717365692742696,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 723.2161865234375,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.02.1002": {
+      "built_up_share": 0.8689352745132433,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 721.0122680664062,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.02.1003": {
+      "built_up_share": 0.9102048394083793,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 744.3922729492188,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.02.1004": {
+      "built_up_share": 0.8893468389800908,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 733.5014038085938,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.02.1005": {
+      "built_up_share": 0.7140365896192016,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 732.7205810546875,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.02.1006": {
+      "built_up_share": 0.9463504164901878,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 760.0794067382812,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.03.1001": {
+      "built_up_share": 0.8278546712802768,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 758.579833984375,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.03.1002": {
+      "built_up_share": 0.8286156140399327,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 759.059814453125,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.03.1003": {
+      "built_up_share": 0.6750489236790607,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 780.4703369140625,
+      "land_cover_coverage": 1.0
+    },
+    "32.77.03.1004": {
+      "built_up_share": 0.47036756141823993,
+      "elevation_coverage": 1.0,
+      "elevation_p10_m": 759.4324951171875,
+      "land_cover_coverage": 1.0
+    }
+  },
+  "worldcover": {
+    "downloaded_at_utc": "2026-12-07T08:31:46.226258+00:00",
+    "edition": "ESA WorldCover 2021 v200",
+    "etag": "\"b0a8fa2f19729f15789154fe8143b0f5-5\"",
+    "last_modified": "Wed, 26 Oct 2022 12:36:29 GMT",
+    "sha256": "2578bd221a6817c939222c5e1cc1727f994f675483d3579c057d1e4ccb642f39",
+    "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S09E105_Map.tif"
+  }
+}

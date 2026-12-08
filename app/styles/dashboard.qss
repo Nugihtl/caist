@@ -3,43 +3,28 @@ QScrollArea#dashboardScroll, QWidget#dashboardContent {
     background-color: #f1f5f9;
 }
 
-QFrame#dashboardCard {
-    background-color: #ffffff;
-    border: 1px solid #dce5ee;
-    border-radius: 8px;
-}
-
-QLabel#dashboardKpiLabel {
+QLabel#dashboardKpiDetail {
     color: #475569;
     font-size: 12px;
+}
+
+QLabel#dashboardForecastDate {
+    color: #334155;
+    font-size: 14px;
     font-weight: 600;
 }
 
-QLabel#dashboardKpiValue, QLabel#dashboardKpiDate, QLabel#dashboardMapTitle,
-QLabel#dashboardSummaryTitle {
+QWidget#dashboardContent QLineEdit {
+    min-height: 24px;
+    border: 1px solid #aabacb;
+    border-radius: 4px;
+    padding: 3px 10px;
     color: #1e3a5f;
-    font-weight: 700;
+    background-color: #ffffff;
 }
 
-QLabel#dashboardKpiValue {
-    font-size: 25px;
-}
-
-QLabel#dashboardKpiDate {
-    font-size: 16px;
-}
-
-QLabel#dashboardMapTitle {
-    font-size: 20px;
-}
-
-QLabel#dashboardSummaryTitle {
-    font-size: 15px;
-}
-
-QLabel#dashboardSummaryText {
-    color: #334155;
-    font-size: 13px;
+QWidget#dashboardContent QLineEdit:focus {
+    border-color: #527ea1;
 }
 
 QLabel#leafletStatus {

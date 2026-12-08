@@ -1,0 +1,1002 @@
+[
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-08T05:46:12.426183Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_001.json",
+        "raw_sha256": "a513686b4f5417631fdf690c732f1f9d6c6fcce3e50b20bbd0a992324d7afc74",
+        "requested_at_utc": "2026-12-08T05:46:10.329310Z",
+        "responded_at_utc": "2026-12-08T05:46:12.426183Z",
+        "retry_after_seconds": null
+      }
+    ],
+    "batch": 1,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "node_ids": [
+      "O1280:1176:1409",
+      "O1280:1176:1410",
+      "O1280:1176:1411",
+      "O1280:1176:1412",
+      "O1280:1176:1413",
+      "O1280:1176:1414",
+      "O1280:1177:1409",
+      "O1280:1177:1410",
+      "O1280:1177:1411",
+      "O1280:1177:1412"
+    ],
+    "nodes": [
+      {
+        "center_error_m": 0.6456918466677086,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1176:1409",
+        "returned_elevation_m": 1127.0,
+        "returned_latitude": -7.2759223,
+        "returned_longitude": 107.3751,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.27144262817261516,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1176:1410",
+        "returned_elevation_m": 1215.0,
+        "returned_latitude": -7.2759223,
+        "returned_longitude": 107.45131,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.10781928473311399,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1176:1411",
+        "returned_elevation_m": 1347.0,
+        "returned_latitude": -7.2759223,
+        "returned_longitude": 107.52752,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.6251375782078771,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1176:1412",
+        "returned_elevation_m": 1582.0,
+        "returned_latitude": -7.2759223,
+        "returned_longitude": 107.60372,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.25097112537743255,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1176:1413",
+        "returned_elevation_m": 1748.0,
+        "returned_latitude": -7.2759223,
+        "returned_longitude": 107.67993,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.5378896310384689,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1176:1414",
+        "returned_elevation_m": 1658.0,
+        "returned_latitude": -7.2759223,
+        "returned_longitude": 107.756134,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.4376730085937281,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1177:1409",
+        "returned_elevation_m": 1226.0,
+        "returned_latitude": -7.2056236,
+        "returned_longitude": 107.28426,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.12188585565110972,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1177:1410",
+        "returned_elevation_m": 1477.0,
+        "returned_latitude": -7.2056236,
+        "returned_longitude": 107.360405,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.19705516184614727,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1177:1411",
+        "returned_elevation_m": 1536.0,
+        "returned_latitude": -7.2056236,
+        "returned_longitude": 107.43655,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.043208639618219795,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1177:1412",
+        "returned_elevation_m": 1552.0,
+        "returned_latitude": -7.2056236,
+        "returned_longitude": 107.51269,
+        "status": "valid"
+      }
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "forecast_hours": 74,
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-7.27592253,-7.27592253,-7.27592253,-7.27592253,-7.27592253,-7.27592253,-7.20562376,-7.20562376,-7.20562376,-7.20562376",
+      "longitude": "107.37510584,107.45131245,107.52751905,107.60372566,107.67993226,107.75613887,107.28426396,107.36040609,107.43654822,107.51269036",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "Asia/Jakarta"
+    },
+    "status": "http_ok"
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-08T05:46:13.038618Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_002.json",
+        "raw_sha256": "7af7271582d0aef971fd80281589ed59e80ac9b1ac31f841bf582d18cfad7c86",
+        "requested_at_utc": "2026-12-08T05:46:12.804542Z",
+        "responded_at_utc": "2026-12-08T05:46:13.038618Z",
+        "retry_after_seconds": null
+      }
+    ],
+    "batch": 2,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "node_ids": [
+      "O1280:1177:1413",
+      "O1280:1177:1414",
+      "O1280:1177:1415",
+      "O1280:1178:1410",
+      "O1280:1178:1411",
+      "O1280:1178:1412",
+      "O1280:1178:1413",
+      "O1280:1178:1414",
+      "O1280:1178:1415",
+      "O1280:1178:1416"
+    ],
+    "nodes": [
+      {
+        "center_error_m": 0.8299446466187862,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1177:1413",
+        "returned_elevation_m": 1666.0,
+        "returned_latitude": -7.2056236,
+        "returned_longitude": 107.58884,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.5945536922865091,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1177:1414",
+        "returned_elevation_m": 1766.0,
+        "returned_latitude": -7.2056236,
+        "returned_longitude": 107.66498,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.3592649745497012,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1177:1415",
+        "returned_elevation_m": 1643.0,
+        "returned_latitude": -7.2056236,
+        "returned_longitude": 107.74112,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.3781707256124971,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1178:1410",
+        "returned_elevation_m": 1377.0,
+        "returned_latitude": -7.135325,
+        "returned_longitude": 107.26965,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.5735119076912607,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1178:1411",
+        "returned_elevation_m": 1611.0,
+        "returned_latitude": -7.135325,
+        "returned_longitude": 107.345726,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.114853028958425,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1178:1412",
+        "returned_elevation_m": 1596.0,
+        "returned_latitude": -7.135325,
+        "returned_longitude": 107.42181,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.3613631737386903,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1178:1413",
+        "returned_elevation_m": 1454.0,
+        "returned_latitude": -7.135325,
+        "returned_longitude": 107.49789,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.49675737669712117,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1178:1414",
+        "returned_elevation_m": 1405.0,
+        "returned_latitude": -7.135325,
+        "returned_longitude": 107.57396,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.2502466414841103,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1178:1415",
+        "returned_elevation_m": 1443.0,
+        "returned_latitude": -7.135325,
+        "returned_longitude": 107.65004,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.0037747571318761997,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1178:1416",
+        "returned_elevation_m": 1376.0,
+        "returned_latitude": -7.135325,
+        "returned_longitude": 107.72612,
+        "status": "valid"
+      }
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "forecast_hours": 74,
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-7.20562376,-7.20562376,-7.20562376,-7.13532500,-7.13532500,-7.13532500,-7.13532500,-7.13532500,-7.13532500,-7.13532500",
+      "longitude": "107.58883249,107.66497462,107.74111675,107.26965342,107.34573119,107.42180896,107.49788673,107.57396450,107.65004227,107.72612003",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "Asia/Jakarta"
+    },
+    "status": "http_ok"
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-08T05:46:13.642956Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_003.json",
+        "raw_sha256": "63698b4614ff0993d7133be857b34d1249c44fee0b5e9b37402f2002a766c208",
+        "requested_at_utc": "2026-12-08T05:46:13.447077Z",
+        "responded_at_utc": "2026-12-08T05:46:13.642956Z",
+        "retry_after_seconds": null
+      }
+    ],
+    "batch": 3,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "node_ids": [
+      "O1280:1178:1417",
+      "O1280:1179:1410",
+      "O1280:1179:1411",
+      "O1280:1179:1412",
+      "O1280:1179:1413",
+      "O1280:1179:1414",
+      "O1280:1179:1415",
+      "O1280:1179:1416",
+      "O1280:1179:1417",
+      "O1280:1179:1418"
+    ],
+    "nodes": [
+      {
+        "center_error_m": 0.8618550258473343,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1178:1417",
+        "returned_elevation_m": 1141.0,
+        "returned_latitude": -7.135325,
+        "returned_longitude": 107.80219,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.010073037443111593,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1410",
+        "returned_elevation_m": 1057.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.179054,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.17337451728974113,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1411",
+        "returned_elevation_m": 1294.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.255066,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.11971283665582301,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1412",
+        "returned_elevation_m": 1470.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.33108,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.5972435157514733,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1413",
+        "returned_elevation_m": 1387.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.4071,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.20917329927274486,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1414",
+        "returned_elevation_m": 1125.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.48311,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.17934008070691793,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1415",
+        "returned_elevation_m": 939.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.55912,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.5673869931142923,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1416",
+        "returned_elevation_m": 932.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.63513,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.14951731946812355,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1417",
+        "returned_elevation_m": 968.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.71115,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.23901306437996672,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1418",
+        "returned_elevation_m": 922.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.78716,
+        "status": "valid"
+      }
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "forecast_hours": 74,
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-7.13532500,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623,-7.06502623",
+      "longitude": "107.80219780,107.17905405,107.25506757,107.33108108,107.40709459,107.48310811,107.55912162,107.63513514,107.71114865,107.78716216",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "Asia/Jakarta"
+    },
+    "status": "http_ok"
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-08T05:46:14.162695Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_004.json",
+        "raw_sha256": "e5548e0fa5921d66830bf0598d14503b435628568cfd59605fb0eeff11d9a180",
+        "requested_at_utc": "2026-12-08T05:46:13.949891Z",
+        "responded_at_utc": "2026-12-08T05:46:14.162695Z",
+        "retry_after_seconds": null
+      }
+    ],
+    "batch": 4,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "node_ids": [
+      "O1280:1179:1419",
+      "O1280:1179:1420",
+      "O1280:1180:1411",
+      "O1280:1180:1412",
+      "O1280:1180:1413",
+      "O1280:1180:1414",
+      "O1280:1180:1415",
+      "O1280:1180:1416",
+      "O1280:1180:1417",
+      "O1280:1180:1418"
+    ],
+    "nodes": [
+      {
+        "center_error_m": 0.18530604828773325,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1419",
+        "returned_elevation_m": 846.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.863174,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.3524345372849538,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1179:1420",
+        "returned_elevation_m": 840.0,
+        "returned_latitude": -7.0650263,
+        "returned_longitude": 107.939186,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.7709465765438409,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1411",
+        "returned_elevation_m": 848.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.16455,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.7011784287196718,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1412",
+        "returned_elevation_m": 968.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.2405,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.6314470786609143,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1413",
+        "returned_elevation_m": 1103.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.31645,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.5617662297204358,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1414",
+        "returned_elevation_m": 1044.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.3924,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.932904609289813,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1415",
+        "returned_elevation_m": 804.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.468346,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.42265594524196615,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1416",
+        "returned_elevation_m": 607.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.5443,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.35332550647716415,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1417",
+        "returned_elevation_m": 597.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.62025,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.2842911207608529,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1418",
+        "returned_elevation_m": 704.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.6962,
+        "status": "valid"
+      }
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "forecast_hours": 74,
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-7.06502623,-7.06502623,-6.99472746,-6.99472746,-6.99472746,-6.99472746,-6.99472746,-6.99472746,-6.99472746,-6.99472746",
+      "longitude": "107.86317568,107.93918919,107.16455696,107.24050633,107.31645570,107.39240506,107.46835443,107.54430380,107.62025316,107.69620253",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "Asia/Jakarta"
+    },
+    "status": "http_ok"
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-08T05:46:14.669972Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_005.json",
+        "raw_sha256": "d0328a3ee679eb5f17bebf0296f3c378a5b15f28a433e3641e32c799c9d4e72c",
+        "requested_at_utc": "2026-12-08T05:46:14.472958Z",
+        "responded_at_utc": "2026-12-08T05:46:14.669972Z",
+        "retry_after_seconds": null
+      }
+    ],
+    "batch": 5,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "node_ids": [
+      "O1280:1180:1419",
+      "O1280:1180:1420",
+      "O1280:1180:1421",
+      "O1280:1181:1413",
+      "O1280:1181:1414",
+      "O1280:1181:1415",
+      "O1280:1181:1416",
+      "O1280:1181:1417",
+      "O1280:1181:1418",
+      "O1280:1181:1419"
+    ],
+    "nodes": [
+      {
+        "center_error_m": 0.21583704424367,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1419",
+        "returned_elevation_m": 797.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.77215,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.14876652139219035,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1420",
+        "returned_elevation_m": 849.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.8481,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 1.175991540242505,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1180:1421",
+        "returned_elevation_m": 868.0,
+        "returned_latitude": -6.994727,
+        "returned_longitude": 107.92404,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.044411101135186815,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1181:1413",
+        "returned_elevation_m": 553.0,
+        "returned_latitude": -6.9244285,
+        "returned_longitude": 107.22597,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.5501697651030938,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1181:1414",
+        "returned_elevation_m": 661.0,
+        "returned_latitude": -6.9244285,
+        "returned_longitude": 107.30185,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.03957263875209268,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1181:1415",
+        "returned_elevation_m": 720.0,
+        "returned_latitude": -6.9244285,
+        "returned_longitude": 107.37774,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.6228043460116371,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1181:1416",
+        "returned_elevation_m": 668.0,
+        "returned_latitude": -6.9244285,
+        "returned_longitude": 107.45362,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 1.2115375308767125,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1181:1417",
+        "returned_elevation_m": 626.0,
+        "returned_latitude": -6.9244285,
+        "returned_longitude": 107.5295,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.6954486985600318,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1181:1418",
+        "returned_elevation_m": 687.0,
+        "returned_latitude": -6.9244285,
+        "returned_longitude": 107.60539,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.842247016057199,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1181:1419",
+        "returned_elevation_m": 797.0,
+        "returned_latitude": -6.9244285,
+        "returned_longitude": 107.681274,
+        "status": "valid"
+      }
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "forecast_hours": 74,
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-6.99472746,-6.99472746,-6.99472746,-6.92442869,-6.92442869,-6.92442869,-6.92442869,-6.92442869,-6.92442869,-6.92442869",
+      "longitude": "107.77215190,107.84810127,107.92405063,107.22596965,107.30185497,107.37774030,107.45362563,107.52951096,107.60539629,107.68128162",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "Asia/Jakarta"
+    },
+    "status": "http_ok"
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-08T05:46:15.183417Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_006.json",
+        "raw_sha256": "e429e5a818889dae6e18122d9a674cf1a4ed735aceb081a62a7f603111e1bf0f",
+        "requested_at_utc": "2026-12-08T05:46:14.981637Z",
+        "responded_at_utc": "2026-12-08T05:46:15.183417Z",
+        "retry_after_seconds": null
+      }
+    ],
+    "batch": 6,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "node_ids": [
+      "O1280:1181:1420",
+      "O1280:1181:1422",
+      "O1280:1182:1415",
+      "O1280:1182:1416",
+      "O1280:1182:1417",
+      "O1280:1182:1418",
+      "O1280:1182:1419",
+      "O1280:1182:1420",
+      "O1280:1182:1421",
+      "O1280:1183:1416"
+    ],
+    "nodes": [
+      {
+        "center_error_m": 0.32643721495310063,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1181:1420",
+        "returned_elevation_m": 877.0,
+        "returned_latitude": -6.9244285,
+        "returned_longitude": 107.757164,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.17865471341181505,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1181:1422",
+        "returned_elevation_m": 913.0,
+        "returned_latitude": -6.9244285,
+        "returned_longitude": 107.908936,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.12693616933817922,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1182:1415",
+        "returned_elevation_m": 329.0,
+        "returned_latitude": -6.85413,
+        "returned_longitude": 107.28728,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.02925554041947656,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1182:1416",
+        "returned_elevation_m": 491.0,
+        "returned_latitude": -6.85413,
+        "returned_longitude": 107.3631,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.9228245764747162,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1182:1417",
+        "returned_elevation_m": 666.0,
+        "returned_latitude": -6.85413,
+        "returned_longitude": 107.43893,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.7682595640845069,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1182:1418",
+        "returned_elevation_m": 854.0,
+        "returned_latitude": -6.85413,
+        "returned_longitude": 107.51475,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.6136986988277602,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1182:1419",
+        "returned_elevation_m": 1037.0,
+        "returned_latitude": -6.85413,
+        "returned_longitude": 107.59057,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.4591461718606405,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1182:1420",
+        "returned_elevation_m": 1121.0,
+        "returned_latitude": -6.85413,
+        "returned_longitude": 107.66639,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.3046146673701011,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1182:1421",
+        "returned_elevation_m": 1073.0,
+        "returned_latitude": -6.85413,
+        "returned_longitude": 107.74221,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.3019616179036423,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1183:1416",
+        "returned_elevation_m": 208.0,
+        "returned_latitude": -6.783831,
+        "returned_longitude": 107.27273,
+        "status": "valid"
+      }
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "forecast_hours": 74,
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-6.92442869,-6.92442869,-6.85412992,-6.85412992,-6.85412992,-6.85412992,-6.85412992,-6.85412992,-6.85412992,-6.78383115",
+      "longitude": "107.75716695,107.90893761,107.28727885,107.36310025,107.43892165,107.51474305,107.59056445,107.66638585,107.74220725,107.27272727",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "Asia/Jakarta"
+    },
+    "status": "http_ok"
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-08T05:46:15.692660Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_007.json",
+        "raw_sha256": "56fa7f5d6798d11f43f539252641ce8a51e56139bae16174dd3a4c816794aebc",
+        "requested_at_utc": "2026-12-08T05:46:15.491408Z",
+        "responded_at_utc": "2026-12-08T05:46:15.692660Z",
+        "retry_after_seconds": null
+      }
+    ],
+    "batch": 7,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "node_ids": [
+      "O1280:1183:1417",
+      "O1280:1183:1418",
+      "O1280:1183:1419",
+      "O1280:1183:1420",
+      "O1280:1183:1421",
+      "O1280:1183:1422",
+      "O1280:1184:1417",
+      "O1280:1184:1418",
+      "O1280:1184:1419",
+      "O1280:1184:1420"
+    ],
+    "nodes": [
+      {
+        "center_error_m": 0.569727076201223,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1183:1417",
+        "returned_elevation_m": 361.0,
+        "returned_latitude": -6.783831,
+        "returned_longitude": 107.34849,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.8376352616356558,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1183:1418",
+        "returned_elevation_m": 628.0,
+        "returned_latitude": -6.783831,
+        "returned_longitude": 107.42425,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.016920675242947405,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1183:1419",
+        "returned_elevation_m": 949.0,
+        "returned_latitude": -6.783831,
+        "returned_longitude": 107.5,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.26852223972565714,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1183:1420",
+        "returned_elevation_m": 1221.0,
+        "returned_latitude": -6.783831,
+        "returned_longitude": 107.57576,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.5362442020389491,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1183:1421",
+        "returned_elevation_m": 1294.0,
+        "returned_latitude": -6.783831,
+        "returned_longitude": 107.65152,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.8041438063172782,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1183:1422",
+        "returned_elevation_m": 1132.0,
+        "returned_latitude": -6.783831,
+        "returned_longitude": 107.72728,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.01867525144314555,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1184:1417",
+        "returned_elevation_m": 245.0,
+        "returned_latitude": -6.7135324,
+        "returned_longitude": 107.2582,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.44540976129298127,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1184:1418",
+        "returned_elevation_m": 304.0,
+        "returned_latitude": -6.7135324,
+        "returned_longitude": 107.33389,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.2334029457031797,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1184:1419",
+        "returned_elevation_m": 490.0,
+        "returned_latitude": -6.7135324,
+        "returned_longitude": 107.40959,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.19341993308973018,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1184:1420",
+        "returned_elevation_m": 751.0,
+        "returned_latitude": -6.7135324,
+        "returned_longitude": 107.48528,
+        "status": "valid"
+      }
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan,nan",
+      "forecast_hours": 74,
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-6.78383115,-6.78383115,-6.78383115,-6.78383115,-6.78383115,-6.78383115,-6.71353238,-6.71353238,-6.71353238,-6.71353238",
+      "longitude": "107.34848485,107.42424242,107.50000000,107.57575758,107.65151515,107.72727273,107.25820017,107.33389403,107.40958789,107.48528175",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "Asia/Jakarta"
+    },
+    "status": "http_ok"
+  },
+  {
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": null,
+        "finished_at_utc": "2026-12-08T05:46:16.305629Z",
+        "http_status": 200,
+        "raw_file": "raw/batch_008.json",
+        "raw_sha256": "64ce70d90d1ccdd93bbe8278734facd7861773b32f612bd414f8c2b404e475f2",
+        "requested_at_utc": "2026-12-08T05:46:16.071361Z",
+        "responded_at_utc": "2026-12-08T05:46:16.305629Z",
+        "retry_after_seconds": null
+      }
+    ],
+    "batch": 8,
+    "endpoint": "https://api.open-meteo.com/v1/ecmwf",
+    "node_ids": [
+      "O1280:1184:1421",
+      "O1280:1184:1422"
+    ],
+    "nodes": [
+      {
+        "center_error_m": 0.17798478454141548,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1184:1421",
+        "returned_elevation_m": 998.0,
+        "returned_latitude": -6.7135324,
+        "returned_longitude": 107.560974,
+        "status": "valid"
+      },
+      {
+        "center_error_m": 0.05860642584922619,
+        "explicit_initialization_utc": null,
+        "node_id": "O1280:1184:1422",
+        "returned_elevation_m": 1068.0,
+        "returned_latitude": -6.7135324,
+        "returned_longitude": 107.63667,
+        "status": "valid"
+      }
+    ],
+    "parameters": {
+      "cell_selection": "nearest",
+      "elevation": "nan,nan",
+      "forecast_hours": 74,
+      "hourly": "precipitation,temperature_2m",
+      "latitude": "-6.71353238,-6.71353238",
+      "longitude": "107.56097561,107.63666947",
+      "models": "ecmwf_ifs",
+      "precipitation_unit": "mm",
+      "temperature_unit": "celsius",
+      "timeformat": "iso8601",
+      "timezone": "Asia/Jakarta"
+    },
+    "status": "http_ok"
+  }
+]

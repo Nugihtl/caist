@@ -1,0 +1,368 @@
+{
+  "candidate_villages": 611,
+  "excluded_reported_days": {
+    "fit": 0,
+    "test": 0
+  },
+  "fit_dates": 27,
+  "fitted_combined_coefficients": {
+    "built_up_share": 0.0844939017825536,
+    "elevation_p10_m": 0.17519319008592013,
+    "preceding_17h_mm": 0.0,
+    "target_24h_mm": 0.0
+  },
+  "fitted_standardized_terrain_coefficients": {
+    "built_up_share": 0.0844912900666681,
+    "elevation_p10_m": 0.17520998729478054
+  },
+  "gauged_village_experiment": {
+    "additional_log_score_vs_same_model_without_gauges": 1.829438172062936e-07,
+    "cutoff": "D-1 07:00 WIB, same recorded timestamp at each station",
+    "date_inventory": {
+      "2024-05-04": {
+        "levels": 8,
+        "paired": 0
+      },
+      "2024-11-21": {
+        "levels": 18,
+        "paired": 0
+      },
+      "2025-01-24": {
+        "levels": 18,
+        "paired": 18
+      },
+      "2025-03-02": {
+        "levels": 18,
+        "paired": 17
+      },
+      "2025-03-07": {
+        "levels": 18,
+        "paired": 17
+      },
+      "2025-11-01": {
+        "levels": 18,
+        "paired": 18
+      },
+      "2025-12-04": {
+        "levels": 18,
+        "paired": 18
+      },
+      "2026-02-12": {
+        "levels": 18,
+        "paired": 18
+      },
+      "2026-03-11": {
+        "levels": 18,
+        "paired": 18
+      },
+      "2026-04-10": {
+        "levels": 18,
+        "paired": 18
+      },
+      "2026-04-14": {
+        "levels": 18,
+        "paired": 18
+      },
+      "2026-05-23": {
+        "levels": 18,
+        "paired": 18
+      }
+    },
+    "ffws_fields": [
+      "water_level_m",
+      "discharge_m3_s"
+    ],
+    "fitted_combined_coefficients": {
+      "built_up_share": 0.37689846765304,
+      "discharge_m3_s": 0.0,
+      "elevation_p10_m": -0.054090856548369294,
+      "preceding_17h_mm": 0.0,
+      "target_24h_mm": 0.276807862039495,
+      "water_level_m": 0.0
+    },
+    "for_each_split": {
+      "fit": {
+        "candidates_per_date": {
+          "2025-01-24": 16,
+          "2025-03-02": 16,
+          "2025-03-07": 16,
+          "2025-11-01": 16,
+          "2025-12-04": 16
+        },
+        "comparable_dates": 5,
+        "reported_village_days": 6
+      },
+      "test": {
+        "candidates_per_date": {
+          "2026-02-12": 16,
+          "2026-03-11": 16,
+          "2026-04-10": 16,
+          "2026-04-14": 16,
+          "2026-05-23": 16
+        },
+        "comparable_dates": 5,
+        "reported_village_days": 6
+      }
+    },
+    "publication_time_verified": false,
+    "report_date_coverage": {
+      "fit": {
+        "planned": 7,
+        "retrieved": 7
+      },
+      "test": {
+        "planned": 5,
+        "retrieved": 5
+      }
+    },
+    "selected_gauges": {
+      "32.04.08.2005": {
+        "adm4_code": "32.04.08.2005",
+        "district": "Bojongsoang",
+        "latitude": -7.000478,
+        "longitude": 107.64742,
+        "name": "Cicadas",
+        "station_code": "206026201",
+        "village": "Bojongsari"
+      },
+      "32.04.08.2006": {
+        "adm4_code": "32.04.08.2006",
+        "district": "Bojongsoang",
+        "latitude": -6.98993055555556,
+        "longitude": 107.687138888889,
+        "name": "Sapan",
+        "station_code": "206026029",
+        "village": "Tegalluar"
+      },
+      "32.04.10.2003": {
+        "adm4_code": "32.04.10.2003",
+        "district": "Margaasih",
+        "latitude": -6.9417,
+        "longitude": 107.5361,
+        "name": "Nanjung",
+        "station_code": "206036002",
+        "village": "Nanjung"
+      },
+      "32.04.12.2005": {
+        "adm4_code": "32.04.12.2005",
+        "district": "Dayeuhkolot",
+        "latitude": -6.972671,
+        "longitude": 107.634582,
+        "name": "Cikapundung kolot",
+        "station_code": "206026203",
+        "village": "Sukapura"
+      },
+      "32.04.12.2006": {
+        "adm4_code": "32.04.12.2006",
+        "district": "Dayeuhkolot",
+        "latitude": -6.97662222222222,
+        "longitude": 107.625861111111,
+        "name": "Kompl. Radio",
+        "station_code": "206026019",
+        "village": "Citeureup"
+      },
+      "32.04.13.2001": {
+        "adm4_code": "32.04.13.2001",
+        "district": "Banjaran",
+        "latitude": -7.04710833333333,
+        "longitude": 107.577897222222,
+        "name": "Kamasan",
+        "station_code": "206036010",
+        "village": "Kamasan"
+      },
+      "32.04.13.2003": {
+        "adm4_code": "32.04.13.2003",
+        "district": "Banjaran",
+        "latitude": -7.048911,
+        "longitude": 107.590283,
+        "name": "Ciapus banjaran",
+        "station_code": "206036201",
+        "village": "Banjaran"
+      },
+      "32.04.14.2004": {
+        "adm4_code": "32.04.14.2004",
+        "district": "Pameungpeuk",
+        "latitude": -7.013241,
+        "longitude": 107.570273,
+        "name": "Ciranjeng",
+        "station_code": "206036202",
+        "village": "Bojongkunci"
+      },
+      "32.04.28.2009": {
+        "adm4_code": "32.04.28.2009",
+        "district": "Rancaekek",
+        "latitude": -6.99335248,
+        "longitude": 107.7237074,
+        "name": "Solokan Jeruk",
+        "station_code": "206016030",
+        "village": "Sukamanah"
+      },
+      "32.04.29.2001": {
+        "adm4_code": "32.04.29.2001",
+        "district": "Ciparay",
+        "latitude": -7.031392,
+        "longitude": 107.726831,
+        "name": "Cirasea",
+        "station_code": "206016201",
+        "village": "Ciparay"
+      },
+      "32.04.32.1001": {
+        "adm4_code": "32.04.32.1001",
+        "district": "Baleendah",
+        "latitude": -6.993528,
+        "longitude": 107.630918,
+        "name": "JB. Baleendah",
+        "station_code": "206026202",
+        "village": "Baleendah"
+      },
+      "32.04.32.1002": {
+        "adm4_code": "32.04.32.1002",
+        "district": "Baleendah",
+        "latitude": -6.98469444444444,
+        "longitude": 107.616397222222,
+        "name": "Dayeuhkolot",
+        "station_code": "206036003",
+        "village": "Andir"
+      },
+      "32.04.33.2001": {
+        "adm4_code": "32.04.33.2001",
+        "district": "Majalaya",
+        "latitude": -7.050625,
+        "longitude": 107.756677777778,
+        "name": "Majalaya",
+        "station_code": "206016005",
+        "village": "Majalaya"
+      },
+      "32.04.46.2003": {
+        "adm4_code": "32.04.46.2003",
+        "district": "Kutawaringin",
+        "latitude": -6.988554,
+        "longitude": 107.547681,
+        "name": "JB. Ciseah",
+        "station_code": "206036203",
+        "village": "Pameuntasan"
+      },
+      "32.73.17.1002": {
+        "adm4_code": "32.73.17.1002",
+        "district": "Bojongloa Kidul",
+        "latitude": -6.941465,
+        "longitude": 107.600379,
+        "name": "M.B Muttaqien",
+        "station_code": "206036204",
+        "village": "Kebon Lega"
+      },
+      "32.73.23.1001": {
+        "adm4_code": "32.73.23.1001",
+        "district": "Rancasari",
+        "latitude": -6.94833611111111,
+        "longitude": 107.671208333333,
+        "name": "BBWS Citarum",
+        "station_code": "206026028",
+        "village": "Cipamokolan"
+      }
+    },
+    "station_count": 18,
+    "status": "exploratory_on_measured_villages",
+    "test_metrics": {
+      "dates": 5,
+      "episodes": 5,
+      "paired_log_score_gain": {
+        "history_terrain_and_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 5,
+          "episodes_improved": 5,
+          "episodes_tied": 0,
+          "mean": 0.23923524883340233
+        },
+        "history_terrain_forecast_level_and_discharge": {
+          "episode_bootstrap_95": null,
+          "episodes": 5,
+          "episodes_improved": 5,
+          "episodes_tied": 0,
+          "mean": 0.2392354317772197
+        }
+      },
+      "scores": {
+        "history": {
+          "mean_log_score": -2.090286682026964,
+          "mean_percentile": 0.8066666666666666,
+          "top_10_fraction": 1.0
+        },
+        "history_terrain_and_forecast": {
+          "mean_log_score": -1.8510514331935617,
+          "mean_percentile": 0.8666666666666668,
+          "top_10_fraction": 1.0
+        },
+        "history_terrain_forecast_level_and_discharge": {
+          "mean_log_score": -1.8510512502497445,
+          "mean_percentile": 0.8666666666666668,
+          "top_10_fraction": 1.0
+        }
+      },
+      "unique_villages": 3,
+      "village_days": 6
+    },
+    "villages_with_mapped_gauges": 16
+  },
+  "metrics": {
+    "dates": 10,
+    "episodes": 9,
+    "paired_log_score_gain": {
+      "history_and_forecast": {
+        "episode_bootstrap_95": null,
+        "episodes": 9,
+        "episodes_improved": 0,
+        "episodes_tied": 9,
+        "mean": 0.0
+      },
+      "history_and_terrain": {
+        "episode_bootstrap_95": null,
+        "episodes": 9,
+        "episodes_improved": 3,
+        "episodes_tied": 0,
+        "mean": 0.026606900088785305
+      },
+      "history_terrain_and_forecast": {
+        "episode_bootstrap_95": null,
+        "episodes": 9,
+        "episodes_improved": 3,
+        "episodes_tied": 0,
+        "mean": 0.026609445860348496
+      }
+    },
+    "scores": {
+      "history": {
+        "mean_log_score": -5.31952932734551,
+        "mean_percentile": 0.8585553278688525,
+        "top_10_fraction": 0.4652777777777778
+      },
+      "history_and_forecast": {
+        "mean_log_score": -5.31952932734551,
+        "mean_percentile": 0.8585553278688525,
+        "top_10_fraction": 0.4652777777777778
+      },
+      "history_and_terrain": {
+        "mean_log_score": -5.292922427256725,
+        "mean_percentile": 0.901514116575592,
+        "top_10_fraction": 0.4652777777777778
+      },
+      "history_terrain_and_forecast": {
+        "mean_log_score": -5.292919881485163,
+        "mean_percentile": 0.901514116575592,
+        "top_10_fraction": 0.4652777777777778
+      }
+    },
+    "unique_villages": 16,
+    "village_days": 22
+  },
+  "outcome": "exploratory_reported_location_ranking",
+  "reused_2026_evaluation_dates": true,
+  "terrain_input": "terrain_20261207T083340470607Z_b0beba6ab618.json",
+  "terrain_sha256": "314e2fd1fc468bd2ab7d1af6e9e9af98857ea944f847ee5dcbd5ec664c221e42",
+  "territory_features_available": {
+    "built_up_share": 611,
+    "elevation_p10_m": 611
+  },
+  "version": 1,
+  "weather_study": "study_20261207T075732908037Z_bf9787d9dfc3"
+}

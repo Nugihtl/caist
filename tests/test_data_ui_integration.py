@@ -25,18 +25,20 @@ def test_actual_database_and_dataset_inventory_are_connected():
     assert all(row["status"] == "Terintegrasi" for row in snapshot["datasets"])
 
 
-def test_prediction_selector_uses_all_database_regions():
-    if not DATABASE_PATH.is_file():
-        pytest.skip("Requires prepared local Stage 5 database data/caist.sqlite")
-    from PySide6.QtWidgets import QApplication
-    from app.pages.prediction_page import PredictionPage
+def test_prediction_model_and_map_use_the_same_village_codes():
+    from src.ml.h1_unified import load_model, load_score_bands
 
-    app = QApplication.instance() or QApplication([])
-    page = PredictionPage(data_snapshot=load_ui_snapshot())
-    assert page.wilayah_combo.count() == 80
-    assert len({page.wilayah_combo.itemData(i) for i in range(80)}) == 80
-    page.close()
-    app.processEvents()
+    villages = load_map_payload()["villages"]["geojson"]["features"]
+    codes = {feature["properties"]["adm4_code"] for feature in villages}
+    model = load_model()
+    assert model["villages"].keys() == codes
+    assert len(codes) == 611
+    assert len(model["gauges"]) == 16
+    bands = load_score_bands(model)
+    assert bands is not None
+    assert bands["fit"]["reported_case_count"] == model["evaluation"]["fit_reported_pairs"]
+    assert sum(bands["test"]["reported_counts"]) == model["evaluation"]["test"]["village_days"]
+    assert all(sum(day["classified_counts"]) == len(codes) for day in bands["test"]["dates"].values())
 
 
 def test_map_payload_contains_local_boundary_and_river_layers():

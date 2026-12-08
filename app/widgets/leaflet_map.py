@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 import json
 
 from PySide6.QtCore import QObject, QSize, Qt, QUrl, QTimer, Signal, Slot
@@ -38,12 +39,12 @@ class _MapView(QWebEngineView):
 
 class _MapBridge(QObject):
     statusChanged = Signal(str)
-    h1IndexChanged = Signal(str)
+    villageDataChanged = Signal(str)
 
     def __init__(self, payload: dict, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self._payload = json.dumps(payload, ensure_ascii=False)
-        self._h1_index = "{}"
+        self._village_data = "{}"
 
     @Slot(result=str)
     def getMapData(self) -> str:
@@ -51,12 +52,12 @@ class _MapBridge(QObject):
         return self._payload
 
     @Slot(result=str)
-    def getH1Index(self) -> str:
-        return self._h1_index
+    def getVillageData(self) -> str:
+        return self._village_data
 
-    def set_h1_index(self, districts: dict) -> None:
-        self._h1_index = json.dumps(districts, allow_nan=False)
-        self.h1IndexChanged.emit(self._h1_index)
+    def set_village_data(self, payload: dict) -> None:
+        self._village_data = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        self.villageDataChanged.emit(self._village_data)
 
     @Slot(str)
     def reportStatus(self, status: str) -> None:
@@ -100,7 +101,20 @@ class LeafletMapWidget(QWidget):
             QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True
         )
         self.channel = QWebChannel(self.map_page)
-        self.bridge = _MapBridge(load_map_payload(), self.channel)
+        payload = load_map_payload()
+        features = ((payload.get("villages") or {}).get("geojson") or {}).get("features", [])
+        self.village_labels = {
+            row["adm4_code"]: (row["village_name"], row["district_name"])
+            for row in (feature["properties"] for feature in features)
+        }
+        self.village_search_labels = {
+            row["adm4_code"]: " · ".join(
+                row[key] for key in ("village_name", "district_name", "parent_name") if row.get(key)
+            )
+            for row in (feature["properties"] for feature in features)
+        }
+        self.village_codes = set(self.village_labels)
+        self.bridge = _MapBridge(payload, self.channel)
         self.bridge.statusChanged.connect(self._on_map_status)
         self.view.loadFinished.connect(self._on_load_finished)
         self.channel.registerObject("caistBridge", self.bridge)
@@ -113,6 +127,9 @@ class LeafletMapWidget(QWidget):
             QTimer.singleShot(15000, self._report_if_still_loading)
         else:
             self.status_label.setText(f"Halaman peta tidak ditemukan: {MAP_FILE}")
+
+    def open_village(self, code: str, result: Callable[[bool], None]) -> None:
+        self.map_page.runJavaScript(f"Boolean(window.caistMap?.openVillage({json.dumps(code)}))", result)
 
     def set_compact(self, compact: bool) -> None:
         """Let the Dashboard use the 420 px floor on shorter displays."""

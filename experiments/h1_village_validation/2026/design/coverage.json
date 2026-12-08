@@ -1,0 +1,10 @@
+{
+  "fit": {
+    "district_days_named": 81,
+    "district_days_total": 93
+  },
+  "test": {
+    "district_days_named": 22,
+    "district_days_total": 22
+  }
+}

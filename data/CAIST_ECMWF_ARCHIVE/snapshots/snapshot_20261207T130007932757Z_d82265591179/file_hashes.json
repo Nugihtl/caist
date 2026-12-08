@@ -1,0 +1,20 @@
+{
+  "crosswalk_mir.csv": "db1786af693ec7f6ed9d3981530b456fc7154de0d2194669c1cd75f93c68077c",
+  "crosswalk_voronoi.csv": "ca0000998d2e82135a5eacf18897defac9aec00c7974f1b40ecf3d42399f2ee6",
+  "district_hourly.csv": "a03f485805f5d28ab402afa70accb83ee345e823663d7258870f90f71a456c9b",
+  "grid_hourly.csv": "3e2bbfcc64534c970263adae43abb7ae426d7a30eb4b2b410e823b84e199fff8",
+  "grid_nodes.csv": "ec8283b9f352271ab92c1049e11d0c8ff326ce18e5391aabe0926e364c2b444d",
+  "metadata.json": "7623dae85224a71f15c8216a159b8b4082f816bc0055f56f444288a5c69dc352",
+  "metadata/input_hashes.json": "cd618581f2b3655a0216efbd033ae3a2ef9753b54cb4a0abbb065f4ddd491567",
+  "quality.json": "33456b111765559ee666a7bfa5b9b373b9a78a08da6bcf1a3c5867f5d3ce6e2f",
+  "raw/batch_001.json": "d1aff443b0440ac3c2d737a64ec05e9ee1c6616b448a04c8aed12a6f653f168b",
+  "raw/batch_002.json": "3a2a4957c05ec6888bcd38c4b7bdaca084fedaaabdd534d691d832b47eec934c",
+  "raw/batch_003.json": "1117ff35b69e5baea20d119204f110f06a5b99172b18576da3027cc27375a7c9",
+  "raw/batch_004.json": "01352f24109844a54bd592bd355ef13235213e527a4dadb1a9f938103687a6c0",
+  "raw/batch_005.json": "6373a932f1d02dcb2fe3113ab4e1936643971908755ff36bd9903f6721c359aa",
+  "raw/batch_006.json": "da7adfbfec3444a974a3c43a02ed5d33c68062b117b4fba7ea244425560c5e53",
+  "raw/batch_007.json": "9d34b863c40f3d32289f886281860ec967a7aad64a9b70cbcbb9f8717f718cb9",
+  "raw/batch_008.json": "87399c61bafe5b7d324abb692aef229152e120646cd2805fcbaa8e4622f753dd",
+  "request_manifest.json": "d46bf1e512c15b22bb9a5faac74604bdc213360a7cb572c3256b586a552ac3a0",
+  "v3_source_hashes.json": "347466a8bb0f797348d0b69600a97b4af63b89b13560f07d69a40feb93696c0b"
+}

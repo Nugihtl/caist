@@ -1,140 +1,236 @@
-"""Show a historical H+1 score and the recorded outcome for the chosen district."""
+"""Display a table of the same H+1 rankings shown on the Dashboard map."""
 
 from __future__ import annotations
 
-from datetime import date, timedelta
-
-from PySide6.QtCore import QDate, Qt
+from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt, Signal, Slot
 from PySide6.QtWidgets import (
-    QComboBox, QDateEdit, QFrame, QGridLayout, QLabel, QPushButton, QVBoxLayout, QWidget,
+    QAbstractItemView, QDialog, QFrame, QGridLayout, QHeaderView, QHBoxLayout, QLabel,
+    QPushButton, QTableView, QVBoxLayout, QWidget,
 )
 
-from app.widgets.empty_state import EmptyStateWidget
-from app.widgets.section_header import SectionHeader
-from app.widgets.status_badge import StatusBadge
-from app.widgets.summary_card import SummaryCard
-from src.database.ui_readers import load_daily_label, load_ui_snapshot
-from src.ml.h1_demo import load_h1_demo
+from app.widgets.data_table import configure_data_table, table_panel
+from src.gis.map_data import group_h1_scores
 
 
-DAY = timedelta(days=1)
-LABEL_DESCRIPTIONS = {
-    "reported_event": "Banjir terlapor dalam data BNPB.",
-    "pseudo_absence_hydro": "Hari kering yang dipakai sebagai pembanding proksi.",
-    "unknown_no_report": "Belum diketahui karena tidak ada laporan yang dapat dipakai.",
-}
+_HEADERS = ("Peringkat", "Kelurahan/desa", "Kecamatan", "Kategori indeks banjir", "Hujan besok (mm)")
+_CATEGORY_COLUMN = 3
+_NUMERIC_COLUMNS = (0, 4)
+_NUMERIC_ALIGNMENT = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+
+
+class _PredictionTableModel(QAbstractTableModel):
+    """Publish the complete ranking in one model reset to the visible table."""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self._rows: list[tuple[str, tuple[str, ...]]] = []
+
+    def replace_rows(self, rows: list[tuple[str, tuple[str, ...]]]) -> None:
+        if rows == self._rows:
+            return
+        self.beginResetModel()
+        self._rows = rows
+        self.endResetModel()
+
+    def rowCount(self, parent=QModelIndex()) -> int:
+        return 0 if parent.isValid() else len(self._rows)
+
+    def columnCount(self, parent=QModelIndex()) -> int:
+        return 0 if parent.isValid() else len(_HEADERS)
+
+    def data(self, index, role=Qt.ItemDataRole.DisplayRole):
+        if not index.isValid() or index.row() >= len(self._rows):
+            return None
+        code, values = self._rows[index.row()]
+        if role == Qt.ItemDataRole.DisplayRole:
+            return values[index.column()]
+        if role == Qt.ItemDataRole.UserRole:
+            return code
+        if role == Qt.ItemDataRole.TextAlignmentRole and index.column() in _NUMERIC_COLUMNS:
+            return _NUMERIC_ALIGNMENT
+        return None
+
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
+        if orientation == Qt.Orientation.Horizontal:
+            if role == Qt.ItemDataRole.DisplayRole:
+                return _HEADERS[section]
+            if role == Qt.ItemDataRole.TextAlignmentRole and section in _NUMERIC_COLUMNS:
+                return _NUMERIC_ALIGNMENT
+        return super().headerData(section, orientation, role)
+
+
+def _measurement(value: float | None, digits: int, suffix: str) -> str:
+    if value is None:
+        return "—"
+    return f"{value:.{digits}f}{suffix}"
+
+
+class _RegionDetails(QDialog):
+    def __init__(
+        self, village: str, district: str, category: str, forecast: dict, result: dict, parent: QWidget,
+    ) -> None:
+        super().__init__(parent)
+        self.setObjectName("predictionDetails")
+        self.setWindowTitle("Rincian wilayah")
+        self.setWindowFlag(Qt.WindowType.WindowContextHelpButtonHint, False)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.setMinimumWidth(470)
+
+        root = QVBoxLayout(self)
+        root.setContentsMargins(20, 18, 20, 18)
+        root.setSpacing(10)
+        title = QLabel(village)
+        title.setObjectName("sectionTitle")
+        title.setTextFormat(Qt.TextFormat.PlainText)
+        title.setWordWrap(True)
+        root.addWidget(title)
+
+        target = forecast.get("target")
+        location = f"Kecamatan {district}"
+        if target:
+            location += f" · Prakiraan {target} WIB"
+        self._add_detail(root, location)
+
+        score = result.get("score")
+        summary = f"Peringkat {result['rank']:g} · Kategori {category.lower()}"
+        if score is not None:
+            summary += f" · Skor indeks {score:.3f}"
+        self._add_detail(root, summary)
+
+        river = result.get("river") or {}
+        built_up = result.get("built_up_share")
+        fields = (
+            ("Hujan 24 jam (ECMWF)", _measurement(result.get("rain_mm"), 1, " mm")),
+            ("Hari banjir terlapor BNPB (s.d. 2023)", _measurement(result.get("report_days"), 0, " hari")),
+            ("Elevasi DEMNAS (persentil ke-10)", _measurement(result.get("elevation_p10_m"), 1, " m")),
+            ("Lahan terbangun (ESA WorldCover)", _measurement(None if built_up is None else built_up * 100, 1, "%")),
+            ("Tinggi muka air", _measurement(river.get("water_level_m"), 2, " m")),
+            ("Debit sungai", _measurement(river.get("discharge_m3_s"), 2, " m³/s")),
+        )
+        panel = QFrame()
+        panel.setObjectName("dataPanel")
+        grid = QGridLayout(panel)
+        grid.setContentsMargins(14, 12, 14, 12)
+        grid.setHorizontalSpacing(18)
+        grid.setVerticalSpacing(10)
+        grid.setColumnStretch(0, 1)
+        for row, (name, value) in enumerate(fields):
+            field = QLabel(name)
+            field.setObjectName("pageDetail")
+            field.setWordWrap(True)
+            grid.addWidget(field, row, 0)
+            reading = QLabel(value)
+            reading.setObjectName("predictionDetailValue")
+            reading.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            grid.addWidget(reading, row, 1)
+        root.addWidget(panel)
+
+        station = result.get("station")
+        if river:
+            source = f"Pos BBWS {station}" if station else "Pembacaan BBWS"
+            if forecast.get("river_time"):
+                source += f" · {forecast['river_time']}"
+        elif station:
+            source = f"Pos BBWS {station} · Pembacaan tinggi muka air dan debit belum tersedia."
+        else:
+            source = "Wilayah ini belum memiliki pos BBWS yang dipasangkan ke model."
+        self._add_detail(root, source)
+
+        close = QPushButton("Tutup")
+        close.setObjectName("secondaryButton")
+        close.clicked.connect(self.accept)
+        root.addWidget(close, alignment=Qt.AlignmentFlag.AlignRight)
+
+    @staticmethod
+    def _add_detail(layout: QVBoxLayout, text: str) -> None:
+        label = QLabel(text)
+        label.setObjectName("pageDetail")
+        label.setTextFormat(Qt.TextFormat.PlainText)
+        label.setWordWrap(True)
+        layout.addWidget(label)
 
 
 class PredictionPage(QWidget):
-    """Demonstrate the calendar-only baseline within its validation dates."""
+    refresh_requested = Signal()
 
-    def __init__(self, parent=None, data_snapshot=None) -> None:
+    def __init__(self, village_labels: dict, parent=None) -> None:
         super().__init__(parent)
-        self.data_snapshot = data_snapshot if data_snapshot is not None else load_ui_snapshot()
-        self.baseline = load_h1_demo()
-        self._build_ui()
-
-    def _build_ui(self) -> None:
+        self.village_labels = village_labels
+        self._forecast: dict = {}
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(16)
-        layout.addWidget(SectionHeader(
-            title="Prediksi H+1",
-            description="Demo historis banjir terlapor dari regresi logistik kalender.",
-        ))
+        layout.setContentsMargins(20, 12, 20, 16)
+        layout.setSpacing(10)
 
-        self.status_badge = StatusBadge(
-            "Validasi historis tersedia" if self.baseline else "Laporan validasi belum tersedia",
-            "available" if self.baseline else "unavailable",
-        )
-        layout.addWidget(self.status_badge, alignment=Qt.AlignmentFlag.AlignLeft)
+        header = QHBoxLayout()
+        self.status = QLabel("Menyiapkan peringkat H+1.")
+        self.status.setObjectName("pageDetail")
+        self.status.setWordWrap(True)
+        header.addWidget(self.status, stretch=1)
+        self.reload_button = QPushButton("Muat ulang data")
+        self.reload_button.setObjectName("dataReload")
+        self.reload_button.clicked.connect(self.refresh_requested.emit)
+        header.addWidget(self.reload_button)
+        layout.addLayout(header)
 
-        self.wilayah_combo = QComboBox()
-        for region in self.data_snapshot.get("regions", []):
-            self.wilayah_combo.addItem(
-                f"{region['district_name']} - {region['parent_name']}", region["district_code"],
-            )
-        if not self.wilayah_combo.count():
-            self.wilayah_combo.addItem("Data wilayah belum tersedia", None)
+        self.table = QTableView()
+        self._table_model = _PredictionTableModel(self.table)
+        self.table.setModel(self._table_model)
+        configure_data_table(self.table)
+        self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        columns = self.table.horizontalHeader()
+        columns.setResizeContentsPrecision(0)
+        for column in (*_NUMERIC_COLUMNS, _CATEGORY_COLUMN):
+            columns.setSectionResizeMode(column, QHeaderView.ResizeMode.ResizeToContents)
+        layout.addWidget(table_panel(self.table), stretch=1)
 
-        self.tanggal_edit = QDateEdit()
-        self.tanggal_edit.setDisplayFormat("dd/MM/yyyy")
-        self.tanggal_edit.setCalendarPopup(True)
-        self.tanggal_edit.setEnabled(self.baseline is not None)
-        if self.baseline:
-            first = self.baseline.first_target - DAY
-            last = self.baseline.last_target - DAY
-            self.tanggal_edit.setDateRange(
-                QDate(first.year, first.month, first.day), QDate(last.year, last.month, last.day)
-            )
-            self.tanggal_edit.setDate(self.tanggal_edit.maximumDate())
-
-        self.target_value = QLabel()
-        self.btn_predict = QPushButton("Hitung skor H+1")
-        self.btn_predict.setObjectName("primaryButton")
-        self.btn_predict.setEnabled(self.baseline is not None)
-        self.btn_predict.clicked.connect(self._show_result)
-        form = QFrame()
-        form.setObjectName("groupFrame")
-        grid = QGridLayout(form)
-        grid.setSpacing(12)
-        grid.addWidget(QLabel("Kecamatan untuk riwayat"), 0, 0)
-        grid.addWidget(self.wilayah_combo, 0, 1)
-        grid.addWidget(QLabel("Tanggal acuan"), 1, 0)
-        grid.addWidget(self.tanggal_edit, 1, 1)
-        grid.addWidget(QLabel("Tanggal target H+1"), 2, 0)
-        grid.addWidget(self.target_value, 2, 1)
-        grid.addWidget(self.btn_predict, 3, 1)
-        layout.addWidget(form)
-
-        self.result_empty = EmptyStateWidget(
-            title="Pilih tanggal untuk menghitung skor H+1",
-            subtitle="Demo memakai tanggal target pada periode validasi 2023–2024.",
-        )
-        if self.baseline is None:
-            self.result_empty.set_title("Laporan validasi tidak tersedia")
-            self.result_empty.set_subtitle("Laporan baseline Stage 6B diperlukan untuk membuka demo.")
-        layout.addWidget(self.result_empty)
-
-        self.result = QFrame()
-        self.result.setObjectName("groupFrame")
-        result_layout = QVBoxLayout(self.result)
-        self.score_card = SummaryCard(value="—", label="Skor kalender eksperimental · skala 0–1")
-        result_layout.addWidget(self.score_card)
-        self.history_value = QLabel()
-        self.history_value.setWordWrap(True)
-        result_layout.addWidget(self.history_value)
-        note = QLabel(
-            "Model memakai musim kalender. Skor pada tanggal yang sama berlaku seragam "
-            "untuk semua kecamatan dan dinilai terhadap label proksi."
-        )
+        footer = QHBoxLayout()
+        note = QLabel("Pilih kelurahan/desa untuk melihat data yang dipakai model.")
+        note.setObjectName("pageDetail")
         note.setWordWrap(True)
-        result_layout.addWidget(note)
-        layout.addWidget(self.result)
-        layout.addStretch()
+        footer.addWidget(note, stretch=1)
+        self.details_button = QPushButton("Lihat rincian")
+        self.details_button.setObjectName("predictionDetailsButton")
+        self.details_button.setEnabled(False)
+        self.details_button.clicked.connect(lambda: self._show_details(self.table.currentIndex()))
+        footer.addWidget(self.details_button)
+        layout.addLayout(footer)
 
-        self.tanggal_edit.dateChanged.connect(self._reset_result)
-        self.wilayah_combo.currentIndexChanged.connect(self._reset_result)
-        self._reset_result()
+        self.table.activated.connect(self._show_details)
+        self.table.selectionModel().currentRowChanged.connect(self._update_details_button)
+        self._table_model.modelReset.connect(self._update_details_button)
 
-    def _target_date(self) -> date:
-        return self.tanggal_edit.date().toPython() + DAY
+    @Slot(object, str)
+    def show_prediction(self, h1: dict, status: str) -> None:
+        self.status.setText(status)
+        self._forecast = h1
+        rankings = h1.get("rankings", {})
+        groups = group_h1_scores(rankings, h1.get("score_thresholds", []))
+        ranked = sorted(rankings.items(), key=lambda item: (item[1]["rank"], item[0]))
+        rows = []
+        for code, result in ranked:
+            village, district = self.village_labels[code]
+            level = groups["by_village"].get(code)
+            category = groups["levels"][level]["label"] if level is not None else "Belum tersedia"
+            rows.append((code, (
+                f"{result['rank']:g}", village, district, category, f"{result['rain_mm']:.1f}",
+            )))
+        self._table_model.replace_rows(rows)
 
-    def _reset_result(self) -> None:
-        self.target_value.setText(self._target_date().strftime("%d/%m/%Y") if self.baseline else "—")
-        self.result.hide()
-        self.result_empty.show()
+    @Slot()
+    def _update_details_button(self) -> None:
+        self.details_button.setEnabled(self.table.currentIndex().isValid())
 
-    def _show_result(self) -> None:
-        if self.baseline is None:
+    @Slot(QModelIndex)
+    def _show_details(self, index: QModelIndex) -> None:
+        code = index.data(Qt.ItemDataRole.UserRole)
+        result = self._forecast.get("rankings", {}).get(code)
+        if result is None:
             return
-        target = self._target_date()
-        score = self.baseline.score(target)
-        district = self.wilayah_combo.currentData()
-        version = self.data_snapshot.get("data_version")
-        label = load_daily_label(district, target, version) if district and version else None
-        self.score_card.set_value(f"{score:.6f}")
-        history = LABEL_DESCRIPTIONS.get(label, "Riwayat kecamatan untuk tanggal ini belum tersedia.")
-        self.history_value.setText(f"Riwayat tanggal target · {history}")
-        self.result_empty.hide()
-        self.result.show()
+        village, district = self.village_labels[code]
+        category = index.siblingAtColumn(_CATEGORY_COLUMN).data()
+        dialog = _RegionDetails(village, district, category, self._forecast, result, self)
+        dialog.open()
+
+    @Slot(bool)
+    def set_loading(self, loading: bool) -> None:
+        self.reload_button.setDisabled(loading)

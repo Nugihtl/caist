@@ -17,14 +17,12 @@ from .ecmwf_grid_crosswalk import BOUNDARY
 
 HOURS_PER_PERIOD = 24
 FORECAST_HOURS = 72
+HOUR = timedelta(hours=1)
 
 
-def _read_hourly(
-    files: dict[str, bytes], *, day_start: datetime | None = None,
-) -> tuple[dict, datetime, dict] | None:
+def _read_hourly(files: dict[str, bytes]) -> tuple[dict, datetime, dict] | None:
     quality = json.loads(files["quality.json"])
-    required_hours = HOURS_PER_PERIOD if day_start is not None else FORECAST_HOURS
-    if quality["issues"] or quality["fully_future_precipitation_periods"] < required_hours:
+    if quality["issues"] or quality["fully_future_precipitation_periods"] < FORECAST_HOURS:
         return None
     meta = json.loads(files["metadata.json"])
     retrieved_at = stamp(meta["retrieval_completed_at_utc"])
@@ -40,8 +38,6 @@ def _read_hourly(
         code = row["district_code"]
         start = stamp(row["interval_start_utc"])
         end = stamp(row["valid_time_utc"])
-        if day_start is not None and not (day_start <= start and end <= day_start + timedelta(days=1)):
-            continue
         value = float(row["value"])
         if (index in intervals[code] or row["unit"] != "mm"
                 or start < retrieved_at or end - start != timedelta(hours=1)
@@ -90,27 +86,15 @@ def load_latest_rainfall(root: Path = ROOT_DIR) -> dict | None:
     return None
 
 
-def calendar_day_total(hours: list, start: datetime) -> float | None:
-    """Sum only 24 consecutive hourly intervals in one complete WIB day."""
-    end = start + timedelta(days=1)
-    selected = [(a, b, mm) for a, b, mm in hours if a >= start and b <= end]
-    if (
-        len(selected) != HOURS_PER_PERIOD or selected[0][0] != start or selected[-1][1] != end
-        or any(a[1] != b[0] for a, b in zip(selected, selected[1:]))
-    ):
-        return None
-    return math.fsum(mm for _, _, mm in selected)
-
-
-def load_h1_rainfall(
-    as_of: datetime, boundary_digest: str, district_codes: set[str], *, root: Path = ROOT_DIR,
-) -> dict | None:
-    """Read rainfall at 00:00–24:00 WIB tomorrow from a recent complete live run."""
+def h1_start(as_of: datetime) -> datetime:
     if as_of.utcoffset() is None:
         raise ValueError("Perhitungan H+1 memerlukan zona waktu")
-    as_of = as_of.astimezone(JAKARTA)
-    target = as_of.date() + timedelta(days=1)
-    start = datetime.combine(target, time.min, tzinfo=JAKARTA)
+    target = as_of.astimezone(JAKARTA).date() + timedelta(days=1)
+    return datetime.combine(target, time.min, tzinfo=JAKARTA)
+
+
+def recent_live_archives(as_of: datetime, boundary_digest: str, root: Path):
+    """Yield verified archives collected in the preceding 24 hours."""
     for path in reversed(list(entries(root, kinds=("live",)))):
         header = (path / "metadata.json").read_bytes()
         meta = json.loads(header)
@@ -123,16 +107,47 @@ def load_h1_rainfall(
         if meta["kind"] != "live" or meta["snapshot_id"] != path.name:
             raise ValueError(f"Identitas arsip ECMWF tidak cocok: {path.name}")
         source = json.loads(files["metadata/input_hashes.json"])
-        if source[BOUNDARY.as_posix()]["digest"] != boundary_digest or set(meta["districts"]) != district_codes:
+        if source[BOUNDARY.as_posix()]["digest"] != boundary_digest:
             raise ValueError("Arsip ECMWF memakai cakupan batas kecamatan yang berbeda")
-        hourly = _read_hourly(files, day_start=start)
-        if hourly is None:
+        yield files, meta, retrieved_at
+
+
+def village_day_totals(files: dict, obtained: datetime, start: datetime, support: dict) -> dict:
+    quality = json.loads(files["quality.json"])
+    if quality["issues"] or quality["fully_future_precipitation_periods"] < HOURS_PER_PERIOD:
+        return {}
+    nodes = {node for item in support.values() for node in item}
+    endpoints = {start + HOUR * hour for hour in range(1, HOURS_PER_PERIOD + 1)}
+    values = defaultdict(dict)
+    for row in read_csv(files["grid_hourly.csv"]):
+        node = row["node_id"]
+        if node not in nodes or row["variable"] != "precipitation" or not row["fully_future_hour_index"]:
             continue
-        _, _, intervals = hourly
-        totals = {
-            code: calendar_day_total(sorted(intervals[code].values()), start)
-            for code in sorted(district_codes)
-        }
-        if all(total is not None for total in totals.values()):
-            return {"target_date": target, "retrieved_at": retrieved_at.astimezone(JAKARTA), "rainfall_mm": totals}
-    return None
+        instant = stamp(row["valid_time_utc"])
+        if instant not in endpoints or not row["value"]:
+            continue
+        amount = float(row["value"])
+        if (
+            instant in values[node] or row["unit"] != "mm" or not math.isfinite(amount) or amount < 0
+            or stamp(row["interval_start_utc"]) != instant - HOUR or instant - HOUR < obtained
+        ):
+            raise ValueError("Interval hujan ECMWF untuk desa tidak valid.")
+        values[node][instant] = amount
+    totals = {node: math.fsum(samples.values()) for node, samples in values.items() if samples.keys() == endpoints}
+    return {
+        code: math.fsum(totals[node] * weight for node, weight in item.items())
+        for code, item in support.items() if item.keys() <= totals.keys()
+    }
+
+
+def load_village_h1_rainfall(as_of: datetime, boundary_digest: str, support: dict, *, root: Path = ROOT_DIR) -> dict | None:
+    target = h1_start(as_of)
+    partial = None
+    for files, _, retrieved_at in recent_live_archives(as_of, boundary_digest, root):
+        rainfall = village_day_totals(files, retrieved_at, target, support)
+        candidate = {"target_date": target.date(), "retrieved_at": retrieved_at, "rainfall_mm": rainfall}
+        if rainfall.keys() == support.keys():
+            return candidate
+        if rainfall and partial is None:
+            partial = candidate
+    return partial

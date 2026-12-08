@@ -1,0 +1,828 @@
+{
+  "evidence": {
+    "historical_publication_time_verified": false,
+    "measures_operational_flood_probabilities": false,
+    "positive_holdout_log_lift_with_interval": false,
+    "test_has_known_positive_reports_in_all_four_jurisdictions": false,
+    "unreported_village_dates_are_unknown": true
+  },
+  "for_each_split": {
+    "fit": {
+      "forecasts": [
+        {
+          "archives": [
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-03-24/attempt_20261207T075746817199Z_f00824cb74dd"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-03-24",
+          "forecast_nodes": 72,
+          "known_reports": 2,
+          "regional_complete": true,
+          "reused_nodes": 0,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-03-26",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-03-27/attempt_20261207T075744559720Z_e73a3cc7674e"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-03-27",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 6,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-04-22",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-04-23/attempt_20261207T075744160565Z_36695cec9ec1"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-04-23",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 7,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-05-03",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-05-04/attempt_20261207T075745543988Z_b34d1e077313"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-05-04",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 5,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-09-08",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-09-09/attempt_20261207T075744745889Z_9749aa09e9e9"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-09-09",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 5,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-09-10",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-09-11/attempt_20261207T075842462034Z_88c100bf753a"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-09-11",
+          "forecast_nodes": 72,
+          "known_reports": 5,
+          "regional_complete": true,
+          "reused_nodes": 11,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-11-04",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-11-05/attempt_20261207T075843834741Z_bff595870618"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-11-05",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 5,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-11-10",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-11-11/attempt_20261207T075842845065Z_e169ac61753f"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-11-11",
+          "forecast_nodes": 72,
+          "known_reports": 4,
+          "regional_complete": true,
+          "reused_nodes": 7,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-11-15",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-11-16/attempt_20261207T075844038993Z_e9360e110919"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-11-16",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 9,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-11-20",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-11-21/attempt_20261207T075844556563Z_bd490f0fe253"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-11-21",
+          "forecast_nodes": 72,
+          "known_reports": 11,
+          "regional_complete": true,
+          "reused_nodes": 17,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2024-11-26",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2024-11-27/attempt_20261207T075942346481Z_a27c726cdec2"
+          ],
+          "available_villages": 611,
+          "date_wib": "2024-11-27",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 1,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-01-23",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-01-24/attempt_20261207T075847929373Z_e2e2133728f4"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-01-24",
+          "forecast_nodes": 72,
+          "known_reports": 2,
+          "regional_complete": true,
+          "reused_nodes": 4,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-02-24",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-02-25/attempt_20261207T075944330231Z_fd09952de243"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-02-25",
+          "forecast_nodes": 72,
+          "known_reports": 2,
+          "regional_complete": true,
+          "reused_nodes": 4,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-02-26",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-02-27/attempt_20261207T075941525432Z_0488cf7501e5"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-02-27",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 3,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-03-01",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-03-02/attempt_20261207T075944328228Z_c38d4947b0ad"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-03-02",
+          "forecast_nodes": 72,
+          "known_reports": 2,
+          "regional_complete": true,
+          "reused_nodes": 7,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-03-06",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-03-07/attempt_20261207T075946172778Z_7abb2bfbc09f"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-03-07",
+          "forecast_nodes": 72,
+          "known_reports": 11,
+          "regional_complete": true,
+          "reused_nodes": 18,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-03-14",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-03-15/attempt_20261207T075948418455Z_5c18ae565a0f"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-03-15",
+          "forecast_nodes": 72,
+          "known_reports": 6,
+          "regional_complete": true,
+          "reused_nodes": 17,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-03-23",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-03-24/attempt_20261207T075948825128Z_056f1c2798ee"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-03-24",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 4,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-05-13",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-05-14/attempt_20261207T080040222943Z_e940a60428ef"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-05-14",
+          "forecast_nodes": 72,
+          "known_reports": 6,
+          "regional_complete": true,
+          "reused_nodes": 8,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-05-15",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-05-16/attempt_20261207T080040218943Z_0c23c573f2c5"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-05-16",
+          "forecast_nodes": 72,
+          "known_reports": 3,
+          "regional_complete": true,
+          "reused_nodes": 8,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-05-22",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-05-23/attempt_20261207T080041945791Z_63c0c91de7fc"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-05-23",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 6,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-07-27",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-07-28/attempt_20261207T080046914298Z_2709b1cd7364"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-07-28",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 3,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-08-11",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-08-12/attempt_20261207T080048637833Z_12512ac1def2"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-08-12",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 2,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-10-23",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-10-24/attempt_20261207T080048509469Z_332fec0834c0"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-10-24",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 6,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-10-24",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-10-25/attempt_20261207T080049237884Z_444759faca2a"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-10-25",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 6,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-10-31",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-11-01/attempt_20261207T080050305231Z_b15c3f98185b"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-11-01",
+          "forecast_nodes": 72,
+          "known_reports": 3,
+          "regional_complete": true,
+          "reused_nodes": 7,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2025-12-03",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2025-12-04/attempt_20261207T080140452912Z_c4fa0b793b5a"
+          ],
+          "available_villages": 611,
+          "date_wib": "2025-12-04",
+          "forecast_nodes": 72,
+          "known_reports": 10,
+          "regional_complete": true,
+          "reused_nodes": 24,
+          "unusable_batches": {}
+        }
+      ],
+      "planned": {
+        "dates": 27,
+        "episodes": 21,
+        "known_positive_days_by_parent": {
+          "32.04": 65,
+          "32.17": 9,
+          "32.73": 5,
+          "32.77": 2
+        },
+        "unique_villages": 48,
+        "village_days": 81
+      },
+      "reported_district_days": {
+        "district_days_named": 81,
+        "district_days_total": 93
+      }
+    },
+    "test": {
+      "forecasts": [
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2026-01-17",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-01-18/attempt_20261207T080146982667Z_25c6628850f1"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-01-18",
+          "forecast_nodes": 72,
+          "known_reports": 2,
+          "regional_complete": true,
+          "reused_nodes": 4,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_ECMWF_ARCHIVE/historical_runs/run_20261203T013238085236Z_3c677704398d",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-02-12/attempt_20261207T080146192908Z_2315c38f89fc"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-02-12",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 3,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2026-03-10",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-03-11/attempt_20261207T080150199029Z_8f174f493c58"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-03-11",
+          "forecast_nodes": 72,
+          "known_reports": 2,
+          "regional_complete": true,
+          "reused_nodes": 4,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2026-04-06",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-04-07/attempt_20261207T080146873868Z_133890d31ed4"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-04-07",
+          "forecast_nodes": 72,
+          "known_reports": 2,
+          "regional_complete": true,
+          "reused_nodes": 6,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2026-04-09",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-04-10/attempt_20261207T080148543909Z_a7dc73e94ece"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-04-10",
+          "forecast_nodes": 72,
+          "known_reports": 8,
+          "regional_complete": true,
+          "reused_nodes": 15,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2026-04-13",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-04-14/attempt_20261207T080243156063Z_76988874bc72"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-04-14",
+          "forecast_nodes": 72,
+          "known_reports": 2,
+          "regional_complete": true,
+          "reused_nodes": 6,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2026-04-19",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-04-20/attempt_20261207T080243157193Z_f6e60aaf4772"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-04-20",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 7,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2026-05-03",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-05-04/attempt_20261207T080242976806Z_d203696b2c14"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-05-04",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 3,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2026-05-22",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-05-23/attempt_20261207T080245637039Z_32b61b35facf"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-05-23",
+          "forecast_nodes": 72,
+          "known_reports": 2,
+          "regional_complete": true,
+          "reused_nodes": 4,
+          "unusable_batches": {}
+        },
+        {
+          "archives": [
+            "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/historical_runs/run_2026-10-29",
+            "data/CAIST_H1_VILLAGE_VALIDATION/study_20261207T075732908037Z_bf9787d9dfc3/2026-10-30/attempt_20261207T080247235016Z_93c321cca524"
+          ],
+          "available_villages": 611,
+          "date_wib": "2026-10-30",
+          "forecast_nodes": 72,
+          "known_reports": 1,
+          "regional_complete": true,
+          "reused_nodes": 3,
+          "unusable_batches": {}
+        }
+      ],
+      "planned": {
+        "dates": 10,
+        "episodes": 9,
+        "known_positive_days_by_parent": {
+          "32.04": 19,
+          "32.73": 1,
+          "32.77": 2
+        },
+        "unique_villages": 16,
+        "village_days": 22
+      },
+      "reported_district_days": {
+        "district_days_named": 22,
+        "district_days_total": 22
+      }
+    }
+  },
+  "history_villages_with_reports": 90,
+  "native_ifs_nodes": 72,
+  "protocol": {
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261207,
+    "candidate": "log(count + 1) offset, nonnegative log1p of 17h and 24h forecast totals",
+    "episode_gap_days": 3,
+    "fit_period_wib": [
+      "2024-03-15",
+      "2025-12-28"
+    ],
+    "history_period_wib": [
+      "2015-01-01",
+      "2023-12-31"
+    ],
+    "history_smoothing_count": 1,
+    "initialization": "D-1 00 UTC / 07 WIB, historical release time unverified",
+    "minimum_test_episodes": 10,
+    "primary": "episode-weighted mean test log score gain over history",
+    "reference_heuristic": "(count + 1) times target rainfall in mm, floored at 0.01 mm",
+    "ridge_strength": 0.1,
+    "test_period_wib": [
+      "2026-01-04",
+      "2026-10-31"
+    ],
+    "version": 1
+  },
+  "regional": {
+    "fit_comparisons": 27,
+    "fit_episodes": 21,
+    "fitted_coefficients": {
+      "preceding_17h_mm": 0.0,
+      "target_24h_mm": 0.0
+    },
+    "test": {
+      "dates": 10,
+      "episodes": 9,
+      "paired_log_score_gain": {
+        "history_and_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 9,
+          "episodes_improved": 0,
+          "episodes_tied": 9,
+          "mean": 0.0
+        },
+        "history_times_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 9,
+          "episodes_improved": 4,
+          "episodes_tied": 0,
+          "mean": -0.018280270279401337
+        }
+      },
+      "scores": {
+        "history": {
+          "mean_log_score": -5.31952932734551,
+          "mean_percentile": 0.8585553278688525,
+          "top_10_fraction": 0.4652777777777778
+        },
+        "history_and_forecast": {
+          "mean_log_score": -5.31952932734551,
+          "mean_percentile": 0.8585553278688525,
+          "top_10_fraction": 0.4652777777777778
+        },
+        "history_times_forecast": {
+          "mean_log_score": -5.337809597624911,
+          "mean_percentile": 0.857075364298725,
+          "top_10_fraction": 0.4097222222222222
+        }
+      },
+      "unique_villages": 16,
+      "village_days": 22
+    },
+    "test_comparisons": 10
+  },
+  "regional_test_outside_pilot": {
+    "dates": 9,
+    "episodes": 8,
+    "paired_log_score_gain": {
+      "history_and_forecast": {
+        "episode_bootstrap_95": null,
+        "episodes": 8,
+        "episodes_improved": 0,
+        "episodes_tied": 8,
+        "mean": 0.0
+      },
+      "history_times_forecast": {
+        "episode_bootstrap_95": null,
+        "episodes": 8,
+        "episodes_improved": 5,
+        "episodes_tied": 0,
+        "mean": 0.07539804364968278
+      }
+    },
+    "scores": {
+      "history": {
+        "mean_log_score": -5.588466371613883,
+        "mean_percentile": 0.8349692622950821,
+        "top_10_fraction": 0.3875
+      },
+      "history_and_forecast": {
+        "mean_log_score": -5.588466371613883,
+        "mean_percentile": 0.8349692622950821,
+        "top_10_fraction": 0.3875
+      },
+      "history_times_forecast": {
+        "mean_log_score": -5.5130683279642,
+        "mean_percentile": 0.8306557377049181,
+        "top_10_fraction": 0.3875
+      }
+    },
+    "unique_villages": 12,
+    "village_days": 16
+  },
+  "source_hashes": {
+    "data/CAIST_BACKTEST_V5/study_20261203T015258947154Z_711c9b04fb84/design/file_hashes.json": "8054a88976f553a9e3ffc7bf80478378d331ca087fe440c6d0edaadc88772c46",
+    "data/processed/bmkg/admin/admin_20261205T075514315852Z_c0d3bf69dd/adm4_registry.csv": "634e6d1d7e910c5aa5bf6528650439c88951741ca903e3bf82f815511c207add",
+    "data/processed/kejadian_banjir_kecamatan_harian.csv": "0d311c21ea6c049988fca5145719eaf326235c69519817690da94c41c2965137",
+    "data/processed/spatial/batas_desa_kelurahan_bandung_raya_2026.geojson": "ec22d9dcd3b53284a4ab2b24f2b8e91a74b5bfc1aedfd662be8ed48cf17b2959"
+  },
+  "study_id": "study_20261207T075732908037Z_bf9787d9dfc3",
+  "test_by_parent": {
+    "32.04": {
+      "dates": 8,
+      "episodes": 7,
+      "paired_log_score_gain": {
+        "history_and_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 7,
+          "episodes_improved": 0,
+          "episodes_tied": 7,
+          "mean": 0.0
+        },
+        "history_times_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 7,
+          "episodes_improved": 3,
+          "episodes_tied": 0,
+          "mean": -0.025625876873330178
+        }
+      },
+      "scores": {
+        "history": {
+          "mean_log_score": -5.187535689551143,
+          "mean_percentile": 0.875753805620609,
+          "top_10_fraction": 0.5267857142857143
+        },
+        "history_and_forecast": {
+          "mean_log_score": -5.187535689551143,
+          "mean_percentile": 0.875753805620609,
+          "top_10_fraction": 0.5267857142857143
+        },
+        "history_times_forecast": {
+          "mean_log_score": -5.213161566424473,
+          "mean_percentile": 0.8763685597189695,
+          "top_10_fraction": 0.45535714285714285
+        }
+      },
+      "unique_villages": 13,
+      "village_days": 19
+    },
+    "32.17": {
+      "dates": 0,
+      "episodes": 0,
+      "paired_log_score_gain": {},
+      "scores": {},
+      "unique_villages": 0,
+      "village_days": 0
+    },
+    "32.73": {
+      "dates": 1,
+      "episodes": 1,
+      "paired_log_score_gain": {
+        "history_and_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 1,
+          "episodes_improved": 0,
+          "episodes_tied": 1,
+          "mean": 0.0
+        },
+        "history_times_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 1,
+          "episodes_improved": 1,
+          "episodes_tied": 0,
+          "mean": 0.2874459947212147
+        }
+      },
+      "scores": {
+        "history": {
+          "mean_log_score": -6.094697801749634,
+          "mean_percentile": 0.8868852459016393,
+          "top_10_fraction": 0.0
+        },
+        "history_and_forecast": {
+          "mean_log_score": -6.094697801749634,
+          "mean_percentile": 0.8868852459016393,
+          "top_10_fraction": 0.0
+        },
+        "history_times_forecast": {
+          "mean_log_score": -5.807251807028419,
+          "mean_percentile": 0.9016393442622951,
+          "top_10_fraction": 0.0
+        }
+      },
+      "unique_villages": 1,
+      "village_days": 1
+    },
+    "32.77": {
+      "dates": 1,
+      "episodes": 1,
+      "paired_log_score_gain": {
+        "history_and_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 1,
+          "episodes_improved": 0,
+          "episodes_tied": 1,
+          "mean": 0.0
+        },
+        "history_times_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 1,
+          "episodes_improved": 0,
+          "episodes_tied": 0,
+          "mean": -0.2725872891225154
+        }
+      },
+      "scores": {
+        "history": {
+          "mean_log_score": -5.46831631750195,
+          "mean_percentile": 0.7098360655737705,
+          "top_10_fraction": 0.5
+        },
+        "history_and_forecast": {
+          "mean_log_score": -5.46831631750195,
+          "mean_percentile": 0.7098360655737705,
+          "top_10_fraction": 0.5
+        },
+        "history_times_forecast": {
+          "mean_log_score": -5.740903606624466,
+          "mean_percentile": 0.6774590163934426,
+          "top_10_fraction": 0.5
+        }
+      },
+      "unique_villages": 2,
+      "village_days": 2
+    }
+  },
+  "village_count": 611,
+  "villages_supported_by_one_grid_node": 244,
+  "within_district_diagnostic": {
+    "fit_comparisons": 81,
+    "fit_episodes": 21,
+    "fitted_coefficients": {
+      "preceding_17h_mm": 0.0,
+      "target_24h_mm": 0.0
+    },
+    "test": {
+      "dates": 10,
+      "episodes": 9,
+      "paired_log_score_gain": {
+        "history_and_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 9,
+          "episodes_improved": 0,
+          "episodes_tied": 9,
+          "mean": 0.0
+        },
+        "history_times_forecast": {
+          "episode_bootstrap_95": null,
+          "episodes": 9,
+          "episodes_improved": 2,
+          "episodes_tied": 0,
+          "mean": -0.027529448823274745
+        }
+      },
+      "scores": {
+        "history": {
+          "mean_log_score": -1.3117102368803604,
+          "mean_percentile": 0.8309943528693529,
+          "top_10_fraction": 0.9974747474747474
+        },
+        "history_and_forecast": {
+          "mean_log_score": -1.3117102368803604,
+          "mean_percentile": 0.8309943528693529,
+          "top_10_fraction": 0.9974747474747474
+        },
+        "history_times_forecast": {
+          "mean_log_score": -1.339239685703635,
+          "mean_percentile": 0.8598462879712879,
+          "top_10_fraction": 1.0
+        }
+      },
+      "unique_villages": 16,
+      "village_days": 22
+    },
+    "test_comparisons": 22
+  }
+}

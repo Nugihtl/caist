@@ -13,7 +13,7 @@ from shapely.geometry import LineString, Point, Polygon  # noqa: E402
 
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from src.gis.map_data import _load_layer  # noqa: E402
+from src.gis.map_data import _load_layer, _outside_area_mask, group_h1_scores  # noqa: E402
 
 _QT_APP = QApplication.instance() or QApplication([])
 
@@ -72,6 +72,49 @@ def test_river_layer_keeps_line_features_only(tmp_path):
     assert result["status"] == "available"
     assert result["count"] == 1
     assert result["geojson"]["features"][0]["properties"]["name"] == "Test river"
+
+
+def test_h1_score_groups_use_fixed_boundaries_even_if_ranks_change():
+    thresholds = [1.0, 2.0, 3.0]
+    scores = {
+        "a": {"score": 0.99, "rank": 5},
+        "b": {"score": 1.0, "rank": 4},
+        "c": {"score": 2.0, "rank": 3},
+        "d": {"score": 3.0, "rank": 2},
+        "e": {"score": 3.0, "rank": 1},
+    }
+    groups = group_h1_scores(scores, thresholds)
+    assert groups["by_village"] == {"a": 0, "b": 1, "c": 2, "d": 3, "e": 3}
+    assert [level["count"] for level in groups["levels"]] == [1, 1, 1, 2]
+    changed_ranks = {"a": {"score": 0.99, "rank": 1}, "b": {"score": 1.0, "rank": 2}}
+    assert group_h1_scores(changed_ranks, thresholds)["by_village"] == {"a": 0, "b": 1}
+    assert group_h1_scores({"d": scores["d"]}, thresholds)["by_village"] == {"d": 3}
+
+
+def test_h1_score_groups_exclude_missing_scores_and_missing_thresholds():
+    scores = {"a": {"score": 0.0}, "missing": {"rank": 1}, "invalid": {"score": float("nan")}}
+    assert group_h1_scores(scores, [1.0, 2.0, 3.0])["by_village"] == {"a": 0}
+    groups = group_h1_scores(scores, [])
+    assert groups["by_village"] == {}
+    assert all(level["count"] == 0 for level in groups["levels"])
+
+
+def test_outside_mask_uses_the_union_of_admin_polygons():
+    from shapely.geometry import box, mapping, shape
+
+    features = [
+        {"geometry": mapping(box(107 + offset, -7, 108 + offset, -6))}
+        for offset in (0, 1, 3)
+    ]
+    layer = {"status": "available", "geojson": {"features": features}}
+    mask = shape(_outside_area_mask(layer))
+
+    assert mask.is_valid
+    assert mask.contains(Point(106.5, -6.5))
+    assert mask.contains(Point(109.5, -6.5))
+    assert not mask.covers(Point(108, -6.5))
+    assert not mask.covers(Point(110.5, -6.5))
+    assert _outside_area_mask({"status": "unavailable"}) is None
 
 
 def test_map_bridge_returns_only_fixed_payload(monkeypatch):
@@ -170,6 +213,18 @@ def test_leaflet_canvas_follows_webview_after_resize_and_reshow(monkeypatch):
         "rivers": {"status": "unavailable", "count": 0},
         "coverage_note": "Test fixture only",
     }
+    geometry = payload["boundaries"]["geojson"]["features"][0]["geometry"]
+    payload["villages"] = {
+        "status": "available", "count": 2,
+        "geojson": {"type": "FeatureCollection", "source_edition": "Test fixture only", "features": [{
+            "type": "Feature", "geometry": geometry,
+            "properties": {"adm4_code": code, "village_name": name,
+                           "district_name": "Test district", "parent_name": "Test city"},
+        } for code, name in (("test", "Test village"), ("other", "Other village"))]},
+    }
+    payload["village_history"] = {"test": {"reported_days": 1, "last_report": "2024-01-09"}}
+    payload["outside_mask"] = _outside_area_mask(payload["villages"])
+
     monkeypatch.setattr(leaflet_map, "load_map_payload", lambda: payload)
     profile = QWebEngineProfile.defaultProfile()
     blocker = BlockRemoteTiles()
@@ -187,19 +242,63 @@ def test_leaflet_canvas_follows_webview_after_resize_and_reshow(monkeypatch):
         assert widget.view.sizeHint().height() == 480
         assert widget.view.sizePolicy().horizontalPolicy() == QSizePolicy.Policy.Expanding
         assert widget.view.sizePolicy().verticalPolicy() == QSizePolicy.Policy.Expanding
-        wait_for(lambda: "Test fixture only" in widget.status_label.text(), timeout=10)
+        wait_for(lambda: widget.status_label.text() == "2 kelurahan dan desa · 1 kecamatan", timeout=10)
+        wait_for(lambda: evaluate("window.caistMap.map.getZoom()") == 12)
         assert_canvas_matches_view()
         assert evaluate("getComputedStyle(document.getElementById('map-status')).display") == "none"
-        widget.bridge.set_h1_index({"test": {"rain_mm": 13, "score": 64}})
+        mask = evaluate("""JSON.stringify((() => {
+            const map = window.caistMap.map;
+            const pane = map.getPane("study-mask");
+            const mask = Object.values(map._layers).find(layer => layer.options?.pane === "study-mask" && layer.feature);
+            return [pane.style.pointerEvents, Number(pane.style.zIndex), mask.options.interactive, mask.options.fillColor];
+        })())""")
+        assert json.loads(mask) == ["none", 350, False, "#6b7280"]
+        reading = {
+            "rank": 1, "score": 3.5, "station": "Test gauge", "report_days": 1, "rain_mm": 13, "built_up_share": 0.35,
+            "elevation_p10_m": 650, "river": {"water_level_m": 6.1, "discharge_m3_s": 188.12},
+        }
+        rankings = {"test": reading, "other": reading | {"rank": 2, "score": 0.5, "station": None, "river": None}}
+        groups = group_h1_scores(rankings, [1.0, 2.0, 3.0])
+        widget.bridge.set_village_data({
+            "weather": {
+                "test": {"cycle": "05/12/2026", "slots": [{
+                    "valid": "05/12 19:00", "weather": "Hujan ringan", "temperature": 21,
+                    "humidity": 80, "wind": 9,
+                }]},
+            },
+            "h1": {"target": "06/12/2026", "retrieved": "05/12/2026", "river_time": "05/12/2026 07.00 WIB",
+                   "rankings": rankings},
+            "h1_groups": groups,
+        })
         wait_for(lambda: evaluate("document.querySelector('.h1-legend').hidden") is False)
-        values_script = """JSON.stringify(Object.values(window.caistMap.map._layers)
-            .filter(layer => layer.feature?.properties.score === 64)
-            .map(layer => [layer.feature.properties.rain_mm, layer.options.fillColor]))"""
-        values = json.loads(evaluate(values_script))
-        assert len(values) == 1 and values[0][0] == 13 and values[0][1].startswith("rgb(")
-        widget.bridge.set_h1_index({})
+        matches = json.loads(evaluate("""JSON.stringify(Object.values(window.caistMap.map._layers)
+            .filter(layer => Number.isFinite(layer.feature?.properties.indexScore))
+            .map(layer => [layer.feature.properties.indexScore, layer.options.fillColor]))"""))
+        assert dict(matches) == {3.5: groups["levels"][3]["color"], 0.5: groups["levels"][0]["color"]}
+        legend = evaluate('JSON.stringify(Array.from(document.querySelectorAll(".h1-groups div"), row => row.textContent))')
+        assert json.loads(legend) == ["Sangat tinggi", "Tinggi", "Sedang", "Rendah"]
+        assert evaluate('document.querySelector(".legend-district").parentElement.textContent') == "Batas kecamatan"
+        assert evaluate('document.querySelector(".legend-area").parentElement.textContent') == "Batas kelurahan/desa"
+        assert evaluate('document.querySelector(".h1-legend-label").textContent') == "Indeks banjir H+1 · eksperimen"
+        assert evaluate('document.querySelector(".leaflet-control-layers-overlays").textContent').count("Batas kelurahan/desa") == 1
+        assert evaluate('document.getElementById("h1-map-view") === null')
+        assert evaluate('document.querySelector(".village-search") === null')
+        village_popup = "window.caistMap.map._popup?.getContent()?.textContent"
+        opened = []
+        widget.open_village("test", opened.append)
+        wait_for(lambda: opened == [True])
+        contents = evaluate(village_popup)
+        assert "Hujan ringan" in contents and "Sangat tinggi · Skor indeks 3,5" in contents
+        assert "05/12/2026 07.00 WIB" in contents and "188,12 m³/s" in contents
+        assert "Tinggi muka air" in contents and "Elevasi (persentil ke-10)" in contents
+        assert "Lahan terbangun" in contents and "09/01/2024" in contents
+        opened.clear()
+        widget.open_village("other", opened.append)
+        wait_for(lambda: opened == [True])
+        assert "Wilayah belum memiliki pasangan pos sungai" in evaluate(village_popup)
+        widget.bridge.set_village_data({})
         wait_for(lambda: evaluate("document.querySelector('.h1-legend').hidden") is True)
-        wait_for(lambda: evaluate("window.caistMap.map.getZoom()") == 12)
+
         assert evaluate("window.caistMap.map.setView([-6.92, 107.61], 11, {animate: false}).getZoom()") == 11
 
         stack.setCurrentWidget(blank)

@@ -9,7 +9,6 @@ from __future__ import annotations
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import (
     QApplication,
-    QFrame,
     QHBoxLayout,
     QMainWindow,
     QStackedWidget,
@@ -55,9 +54,8 @@ class MainWindow(QMainWindow):
 
     Struktur:
     - Sidebar kiri (navigasi utama, selalu terlihat)
-    - Header atas (judul, deskripsi, status)
+    - Header atas (judul dan deskripsi)
     - Area konten (QStackedWidget dengan 5 halaman)
-    - Status bar bawah (status aplikasi)
     """
 
     def __init__(self, parent=None) -> None:
@@ -69,21 +67,9 @@ class MainWindow(QMainWindow):
         self.data_snapshot = load_ui_snapshot()
         self._build_ui()
         self._apply_stylesheet()
-        if self.data_snapshot.get("connected"):
-            self.header.set_status(f"SQLite terhubung | {len(self.data_snapshot['regions'])} kecamatan | versi {self.data_snapshot['data_version']}")
-            self.statusBar().showMessage(f"Data lokal terhubung: {len(self.data_snapshot['regions'])} kecamatan | SQLite {self.data_snapshot['data_version']}")
-        else:
-            self.header.set_status("Database lokal tidak terhubung")
-            self.statusBar().showMessage(f"Database lokal tidak terhubung: {self.data_snapshot.get('error') or 'data belum tersedia'}")
         self._connect_signals()
 
-        # Tampilkan halaman Dashboard secara default
-        self.stack.setCurrentWidget(self.page_dashboard)
-        self.header.set_page_info(
-            "Dashboard",
-            "Ringkasan pemantauan dan riwayat banjir Bandung Raya",
-        )
-        self.sidebar.set_active_page("dashboard")
+        self._on_page_changed("dashboard")
 
     def _build_ui(self) -> None:
         central = QWidget()
@@ -110,9 +96,9 @@ class MainWindow(QMainWindow):
         # Stacked widget halaman
         self.stack = QStackedWidget()
 
-        self.page_dashboard = DashboardPage(data_snapshot=self.data_snapshot)
+        self.page_dashboard = DashboardPage()
         self.page_monitoring = MonitoringPage(data_snapshot=self.data_snapshot)
-        self.page_prediction = PredictionPage(data_snapshot=self.data_snapshot)
+        self.page_prediction = PredictionPage(self.page_dashboard.map_widget.village_labels)
         self.page_region = RegionPage(data_snapshot=self.data_snapshot)
         self.page_evaluation = EvaluationPage()
 
@@ -125,9 +111,6 @@ class MainWindow(QMainWindow):
         right_column.addWidget(self.stack, stretch=1)
         root.addLayout(right_column, stretch=1)
 
-        # Status bar
-        self.statusBar().setObjectName("statusBar")
-
     def _apply_stylesheet(self) -> None:
         qss_path = APP_DIR / "styles" / "theme.qss"
         if qss_path.exists():
@@ -136,19 +119,31 @@ class MainWindow(QMainWindow):
 
     def _connect_signals(self) -> None:
         self.sidebar.pageChanged.connect(self._on_page_changed)
+        self.page_dashboard.prediction_updated.connect(self.page_prediction.show_prediction)
+        self.page_dashboard.loading_changed.connect(self.page_prediction.set_loading)
+        self.page_prediction.refresh_requested.connect(self.page_dashboard.refresh_h1)
 
     def _on_page_changed(self, page_key: str) -> None:
         """Handler navigasi sidebar: pindah halaman dan perbarui header."""
         page_map = {
-            "dashboard": (self.page_dashboard, "Dashboard", "Ringkasan pemantauan dan riwayat banjir Bandung Raya"),
+            "dashboard": (self.page_dashboard, "", ""),
             "monitoring": (self.page_monitoring, "Monitoring", "Informasi curah hujan, tinggi muka air, dan debit sungai dari stasiun pemantauan"),
-            "prediction": (self.page_prediction, "Prediksi H+1", "Demo historis banjir terlapor pada hari berikutnya"),
+            "prediction": (
+                self.page_prediction,
+                "Prediksi H+1",
+                "Model mempertimbangkan prakiraan hujan ECMWF untuk besok, riwayat laporan banjir BNPB, "
+                "elevasi DEMNAS, dan proporsi lahan terbangun dari ESA WorldCover. Tinggi muka air dan debit "
+                "sungai dari pos BBWS ikut dipakai jika keduanya tersedia.",
+            ),
             "region": (self.page_region, "Data Wilayah", "Ketersediaan dan status integrasi sumber data geografis Bandung Raya"),
-            "evaluation": (self.page_evaluation, "Evaluasi Model", "Perbandingan baseline H+1 pada validasi historis"),
+            "evaluation": (self.page_evaluation, "Evaluasi Model", "Evaluasi historis peringkat banjir H+1 desa dan kelurahan"),
         }
 
         if page_key in page_map:
             page, title, description = page_map[page_key]
             self.stack.setCurrentWidget(page)
             self.header.set_page_info(title, description)
+            self.header.setVisible(bool(title))
             self.sidebar.set_active_page(page_key)
+            if page_key == "prediction" and self.isVisible():
+                self.page_dashboard.request_h1()

@@ -1,0 +1,80 @@
+{
+  "candidate_villages": 611,
+  "excluded_reported_days": {
+    "fit": 0,
+    "test": 0
+  },
+  "fit_dates": 27,
+  "fitted_combined_coefficients": {
+    "built_up_share": 0.0844939017825536,
+    "elevation_p10_m": 0.17519319008592013,
+    "preceding_17h_mm": 0.0,
+    "target_24h_mm": 0.0
+  },
+  "fitted_standardized_terrain_coefficients": {
+    "built_up_share": 0.0844912900666681,
+    "elevation_p10_m": 0.17520998729478054
+  },
+  "metrics": {
+    "dates": 10,
+    "episodes": 9,
+    "paired_log_score_gain": {
+      "history_and_forecast": {
+        "episode_bootstrap_95": null,
+        "episodes": 9,
+        "episodes_improved": 0,
+        "episodes_tied": 9,
+        "mean": 0.0
+      },
+      "history_and_terrain": {
+        "episode_bootstrap_95": null,
+        "episodes": 9,
+        "episodes_improved": 3,
+        "episodes_tied": 0,
+        "mean": 0.026606900088785305
+      },
+      "history_terrain_and_forecast": {
+        "episode_bootstrap_95": null,
+        "episodes": 9,
+        "episodes_improved": 3,
+        "episodes_tied": 0,
+        "mean": 0.026609445860348496
+      }
+    },
+    "scores": {
+      "history": {
+        "mean_log_score": -5.31952932734551,
+        "mean_percentile": 0.8585553278688525,
+        "top_10_fraction": 0.4652777777777778
+      },
+      "history_and_forecast": {
+        "mean_log_score": -5.31952932734551,
+        "mean_percentile": 0.8585553278688525,
+        "top_10_fraction": 0.4652777777777778
+      },
+      "history_and_terrain": {
+        "mean_log_score": -5.292922427256725,
+        "mean_percentile": 0.901514116575592,
+        "top_10_fraction": 0.4652777777777778
+      },
+      "history_terrain_and_forecast": {
+        "mean_log_score": -5.292919881485163,
+        "mean_percentile": 0.901514116575592,
+        "top_10_fraction": 0.4652777777777778
+      }
+    },
+    "unique_villages": 16,
+    "village_days": 22
+  },
+  "outcome": "exploratory_reported_location_ranking",
+  "reused_2026_evaluation_dates": true,
+  "terrain_input": "terrain_20261207T083340470607Z_b0beba6ab618.json",
+  "terrain_sha256": "314e2fd1fc468bd2ab7d1af6e9e9af98857ea944f847ee5dcbd5ec664c221e42",
+  "territory_features_available": {
+    "built_up_share": 611,
+    "elevation_p10_m": 611
+  },
+  "version": 1,
+  "water_level_and_discharge_in_training": false,
+  "weather_study": "study_20261207T075732908037Z_bf9787d9dfc3"
+}

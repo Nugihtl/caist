@@ -20,7 +20,7 @@ Kedua perintah dapat dipanggil melalui Windows Task Scheduler dengan folder awal
 
 Data Online BMKG menyediakan hujan harian RR dengan waktu pengamatan 07.00 waktu setempat. Unduhan historis melalui portal memerlukan akses pengguna. Pembacaan pos SIH3 saat ini belum memberikan cakupan historis untuk membuktikan periode bebas banjir. [Data Online BMKG](https://dataonline.bmkg.go.id/faq)
 
-Jadwal ini memperbarui arsip cuaca untuk Monitoring. Demo dan evaluasi H+1 membaca laporan validasi historis Stage 6B yang disertakan dalam repositori.
+Jadwal ini memperbarui arsip cuaca untuk Monitoring dan masukan hujan ECMWF untuk model H+1. Peringkat di Dashboard dan Prediksi H+1 juga membaca pembacaan FFWS pada hari acuan. [Cara kerja H+1](h1_unified.md)
 
 ## Peringatan cuaca BMKG
 

@@ -8,6 +8,14 @@ data/processed/bmkg/** -text
 data/CAIST_ECMWF_ARCHIVE/** -text
 data/CAIST_BACKTEST_V5/** -text
 
+# H+1 metadata refers to exact bytes in the published inputs and reports.
+data/processed/spatial/batas_desa_kelurahan_bandung_raya_2026.geojson -text
+data/processed/spatial/batas_kecamatan_bandung_raya.geojson text eol=crlf
+data/processed/kejadian_banjir_kecamatan_harian.csv text eol=crlf
+experiments/h1_unified/** -text
+experiments/h1_village/** -text
+experiments/h1_village_validation/2026/** -text
+
 # These legacy members were normalized in Git after being hashed as CRLF.
 data/CAIST_BMKG_API/admin/audits/admin_20261203T062606570779Z_6babf0b427/stage4.geojson text eol=crlf
 data/CAIST_BMKG_API/admin/sources/sources_20261203T062127052082Z_7c67e44fd4/jdih_bpk_annex_preview/response.body text eol=crlf

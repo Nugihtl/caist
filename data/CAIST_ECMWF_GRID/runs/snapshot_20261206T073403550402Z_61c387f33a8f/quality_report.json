@@ -1,0 +1,551 @@
+{
+  "status": "GO",
+  "problems": [],
+  "planned_batches": 8,
+  "successful_http_batches": 8,
+  "http_status_counts_all_attempts": {
+    "200": 8
+  },
+  "fully_validated_batches": 8,
+  "expected_nodes": 72,
+  "requested_unique_nodes": 72,
+  "successful_unique_nodes": 72,
+  "node_status_counts": {
+    "valid": 72
+  },
+  "maximum_center_error_m": 1.2115375308767125,
+  "maximum_accepted_center_error_m": 1.2115375308767125,
+  "accepted_center_error_limit_m": 5,
+  "validated_hourly_units": {
+    "precipitation": "mm",
+    "temperature_2m": "°C"
+  },
+  "valid_time_axes_identical": true,
+  "first_valid_time_utc": "2026-12-06T07:00:00Z",
+  "last_valid_time_utc": "2026-12-09T08:00:00Z",
+  "conflicting_explicit_initializations": [],
+  "null_source_values_by_variable": {
+    "precipitation": 0,
+    "temperature_2m": 0
+  },
+  "null_elevation_count": 0,
+  "grid_hour_rows": 5328,
+  "expected_grid_hour_rows": 5328,
+  "district_hour_rows": 5920,
+  "expected_district_hour_rows": 5920,
+  "complete_districts": 80,
+  "incomplete_districts": 0,
+  "district_coverage_pct": {
+    "mir_coverage_pct": {
+      "min": 100.0,
+      "mean": 100.0,
+      "max": 100.0
+    },
+    "voronoi_coverage_pct": {
+      "min": 100.0,
+      "mean": 100.0,
+      "max": 100.0
+    },
+    "mir_temperature_coverage_pct": {
+      "min": 100.0,
+      "mean": 100.0,
+      "max": 100.0
+    }
+  },
+  "coverage_by_district": {
+    "32.04.05": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.06": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.07": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.08": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.09": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.10": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.11": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.12": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.13": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.14": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.15": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.16": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.17": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.25": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.26": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.27": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.28": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.29": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.30": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.31": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.32": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.33": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.34": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.35": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.36": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.37": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.38": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.39": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.40": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.44": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.04.46": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.01": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.02": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.03": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.04": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.05": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.06": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.07": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.08": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.09": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.10": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.11": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.12": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.13": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.14": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.15": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.17.16": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.01": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.02": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.03": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.04": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.05": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.06": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.07": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.08": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.09": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.10": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.11": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.12": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.13": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.14": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.15": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.16": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.17": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.18": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.19": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.20": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.21": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.22": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.23": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.24": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.25": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.26": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.27": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.28": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.29": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.73.30": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.77.01": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.77.02": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    },
+    "32.77.03": {
+      "complete_hours": 74,
+      "minimum_mir_coverage_pct": 100.0,
+      "minimum_voronoi_coverage_pct": 100.0,
+      "minimum_temperature_coverage_pct": 100.0
+    }
+  },
+  "duplicates": {
+    "duplicate_center_time_groups": 0,
+    "centers_returned_for_multiple_node_ids": 0,
+    "duplicate_identity_by_variable": {
+      "precipitation": 0,
+      "temperature_2m": 0
+    },
+    "contradictory_center_time_by_variable": {
+      "precipitation": 0,
+      "temperature_2m": 0
+    },
+    "quarantined_variable_records": {},
+    "center_conflict_examples": []
+  }
+}
