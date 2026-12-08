@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
     QPushButton, QTableView, QVBoxLayout, QWidget,
 )
 
-from app.widgets.data_table import DataTable, configure_data_table, table_panel
+from app.widgets.data_table import DataTable, configure_data_table, highlight_table, table_panel
 from app.widgets.header import HeaderWidget
 from app.widgets.summary_card import SummaryCard
 from src.gis.map_data import group_h1_scores
@@ -170,7 +170,7 @@ class PredictionPage(QWidget):
         self.table = QTableView()
         self._table_model = _PredictionTableModel(self.table)
         self.table.setModel(self._table_model)
-        configure_data_table(self.table)
+        configure_data_table(self.table, highlightable=True)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         columns = self.table.horizontalHeader()
         columns.setResizeContentsPrecision(0)
@@ -210,6 +210,9 @@ class PredictionPage(QWidget):
                 f"{result['rank']:g}", village, district, category, f"{result['rain_mm']:.1f}",
             )))
         self._table_model.replace_rows(rows)
+
+    def reveal_categories(self) -> None:
+        highlight_table(self.table, _CATEGORY_COLUMN)
 
     @Slot()
     def _update_details_button(self) -> None:

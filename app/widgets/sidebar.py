@@ -16,7 +16,7 @@ from config.settings import APP_NAME, APP_VERSION
 
 
 class SidebarWidget(QWidget):
-    """Sidebar kiri dengan branding dan lima menu navigasi utama.
+    """Sidebar kiri dengan branding dan menu navigasi utama.
 
     Memancarkan sinyal pageChanged(str) saat item menu diklik.
     """
@@ -35,6 +35,7 @@ class SidebarWidget(QWidget):
             ("prediction", "Prediksi H+1"),
             ("region", "Sumber Data"),
             ("evaluation", "Evaluasi Model"),
+            ("statistics", "Materi Statistik"),
         ]
 
         self._build_ui()

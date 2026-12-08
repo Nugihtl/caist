@@ -268,17 +268,18 @@ def report(quality, metrics, categorical, association):
         f"- Complete windows: `{quality['complete_windows_by_method']}`. "
         f"Incomplete: `{quality['incomplete_windows_by_method']}`.",
         "", "## MIR daily rainfall verification", "",
-        "| Lead | Pairs / planned | Groups | MAE (95% group interval) | RMSE | Bias | Pearson | Spearman | MAE skill vs climatology |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Lead | Pairs / planned | Groups | MAE (95% group interval) | RMSE | Bias | Pearson | Spearman | Kendall tau-b | MAE skill vs climatology |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in metrics:
         if r["method"] == "mir" and r["stratum_type"] == "overall":
             lines.append(f"| {r['lead_start_hours']}–{r['lead_end_hours']} h | {r['pairs']}/{r['planned']} "
                          f"| {r['groups']} | {f(r['mae_mm'])} [{f(r['mae_ci_low'])}, {f(r['mae_ci_high'])}] "
                          f"| {f(r['rmse_mm'])} | {f(r['mean_bias_error_mm'])} | {f(r['pearson'])} | {f(r['spearman'])} "
-                         f"| {f(r['mae_skill'])} |")
+                         f"| {f(r['kendall'])} | {f(r['mae_skill'])} |")
     lines += ["", "Errors are mm/24 h. See `verification_metrics.csv` for relative bias, "
                "uncertainty, and all 80 district rows per lead and method, including zero-pair districts.",
+               "Kendall tau-b was added after the V5 protocol and is an exploratory descriptive analysis.",
                "", "## Rainfall threshold counts and scores (MIR 0–24 h)", "",
                "| Threshold | Hits / false alarms / misses / correct negatives | POD | FAR | CSI | Frequency bias |",
                "|---|---|---:|---:|---:|---:|"]

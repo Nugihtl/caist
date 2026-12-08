@@ -125,6 +125,43 @@ def test_continuous_metric_maths_and_small_samples():
     assert m["mean_bias_error_mm"] == -1 and m["relative_bias_pct"] == pytest.approx(-300 / 13)
     assert m["groups"] == 1 and m["mae_ci_low"] is None
     assert m["mae_skill"] == pytest.approx(0) and m["spearman"] == pytest.approx(.5)
+    assert m["kendall"] == pytest.approx(1 / 3)
+
+
+def test_kendall_handles_ties_and_undefined_correlations():
+    assert met.correlation(np.array([1, 1, 2]), np.array([1, 2, 3]), kendall=True) == pytest.approx(2 / np.sqrt(6))
+    assert met.correlation(np.array([1, 1, 1]), np.array([1, 2, 3]), kendall=True) is None
+    assert met.correlation(np.array([1, 2]), np.array([1, 2]), kendall=True) is None
+
+
+def test_wilcoxon_uses_one_comparison_per_group_on_matched_cases():
+    rows = [dict(weighted_mm=1, chirps_mm=0, climatology_mm=5, event_group="long")] * 3
+    rows += [
+        dict(weighted_mm=3, chirps_mm=0, climatology_mm=1, event_group="short"),
+        dict(weighted_mm=1, chirps_mm=0, climatology_mm=1, event_group="zero"),
+        dict(weighted_mm=None, chirps_mm=0, climatology_mm=1, event_group="missing_forecast"),
+        dict(weighted_mm=9, chirps_mm=0, climatology_mm=None, event_group="missing_climatology"),
+        dict(weighted_mm=9, chirps_mm=0, climatology_mm=1, event_group=""),
+    ]
+    result = met.wilcoxon_against_climatology({0: rows})[0]
+    assert (result["pairs"], result["groups"]) == (5, 3)
+    assert result["median_difference_mm"] == 0
+    assert result["statistic"] == 1
+    assert result["p_holm"] == pytest.approx(1)
+
+
+def test_wilcoxon_holm_uses_the_planned_leads_when_one_has_only_zero_differences():
+    row = dict(weighted_mm=0, chirps_mm=0)
+    results = met.wilcoxon_against_climatology({
+        0: [dict(row, climatology_mm=n, event_group=str(n)) for n in range(1, 6)],
+        24: [dict(row, climatology_mm=n, event_group=str(n)) for n in range(1, 5)],
+        48: [dict(row, climatology_mm=0, event_group="zero")],
+    })
+    assert results[0]["median_difference_mm"] == -3
+    assert results[0]["p_holm"] == pytest.approx(0.1875)
+    assert results[24]["p_holm"] == pytest.approx(0.25)
+    assert results[48]["median_difference_mm"] == 0
+    assert results[48]["p_holm"] is None
 
 
 def test_bootstrap_reproduces_whole_group_uncertainty():

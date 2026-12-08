@@ -122,12 +122,17 @@ def numeric(rows, key):
     return np.asarray([float(r[key]) for r in rows], dtype=float)
 
 
-def correlation(a, b, spearman=False):
+def correlation(a, b, spearman=False, kendall=False):
     if len(a) < 3 or np.ptp(a) <= 1e-12 or np.ptp(b) <= 1e-12:
         return None
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", stats.NearConstantInputWarning)
-        value = (stats.spearmanr(a, b) if spearman else stats.pearsonr(a, b)).statistic
+        if kendall:
+            value = stats.kendalltau(a, b, variant="b").statistic
+        elif spearman:
+            value = stats.spearmanr(a, b).statistic
+        else:
+            value = stats.pearsonr(a, b).statistic
     return float(value) if np.isfinite(value) else None
 
 
@@ -182,10 +187,45 @@ def continuous(rows, *, uncertainty=False):
         mean_bias_error_mm=float(np.mean(err)) if len(a) else None,
         relative_bias_pct=safe_ratio(100 * err.sum(), b.sum()),
         pearson=correlation(a, b), spearman=correlation(a, b, spearman=True),
+        kendall=correlation(a, b, kendall=True),
         climatology_pairs=len(comparison), climatology_mae_mm=mae_b,
         same_pairs_forecast_mae_mm=mae_f, mae_skill=1 - mae_f / mae_b if mae_b else None,
         sample_status="insufficient_groups_for_interval" if len(group_counts) < MIN_BOOTSTRAP_GROUPS else "descriptive",
     ) | (group_intervals(selected) if uncertainty else {})
+
+
+def _climatology_wilcoxon(rows):
+    """Compare absolute errors on matched cases, giving each event group one difference."""
+    groups = defaultdict(list)
+    for row in paired(rows):
+        climatology = row.get("climatology_mm")
+        group = row.get("event_group")
+        if climatology is not None and group:
+            reference = row["chirps_mm"]
+            groups[group].append(abs(row["weighted_mm"] - reference) - abs(climatology - reference))
+
+    # Round the differences before ranking so floating-point noise does not split ties.
+    differences = np.round([math.fsum(values) / len(values) for values in groups.values()], 10)
+    nonzero = differences[differences != 0]
+    test = stats.wilcoxon(nonzero, alternative="two-sided") if nonzero.size else None
+    return dict(
+        pairs=sum(map(len, groups.values())), groups=len(groups),
+        median_difference_mm=float(np.median(differences)) if differences.size else None,
+        statistic=float(test.statistic) if test is not None else None,
+        p_value=float(test.pvalue) if test is not None else None,
+        p_holm=None,
+    )
+
+
+def wilcoxon_against_climatology(rows_by_lead):
+    """Adjust the exploratory two-sided tests over the planned lead family with Holm."""
+    results = {lead: _climatology_wilcoxon(rows) for lead, rows in rows_by_lead.items()}
+    available = sorted((row for row in results.values() if row["p_value"] is not None), key=lambda row: row["p_value"])
+    adjusted = 0.0
+    for offset, row in enumerate(available):
+        adjusted = max(adjusted, min(1.0, (len(results) - offset) * row["p_value"]))
+        row["p_holm"] = adjusted
+    return results
 
 
 def contingency(rows, threshold):

@@ -5,6 +5,7 @@ from .evaluation_page import EvaluationPage
 from .monitoring_page import MonitoringPage
 from .prediction_page import PredictionPage
 from .region_page import RegionPage
+from .statistics_page import StatisticsPage
 
 __all__ = [
     "DashboardPage",
@@ -12,4 +13,5 @@ __all__ = [
     "PredictionPage",
     "RegionPage",
     "EvaluationPage",
+    "StatisticsPage",
 ]
