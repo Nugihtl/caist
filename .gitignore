@@ -63,6 +63,11 @@ Thumbs.db
 # Local source datasets; selected derived map/data products are tracked explicitly.
 data/raw/
 
+# Stage 4 export of rows with labels 0 and 1 from the tracked daily panel.
+/data/processed/dataset_latih_kecamatan.csv
+# Local ZIP export of the tracked district GeoJSON.
+/data/processed/spatial/batas_kecamatan_bandung_raya.zip
+
 # SQLite databases
 *.db
 *.sqlite
