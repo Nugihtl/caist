@@ -3,10 +3,8 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QFrame,
-    QHBoxLayout,
     QLabel,
     QListWidget,
     QListWidgetItem,
@@ -31,12 +29,12 @@ class SidebarWidget(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setFixedWidth(240)
 
-        self._menu_items: list[tuple[str, str, str]] = [
-            ("dashboard", "Dashboard", "🏠"),
-            ("monitoring", "Monitoring", "🌧️"),
-            ("prediction", "Prediksi H+1", "🔮"),
-            ("region", "Data Wilayah", "🗺️"),
-            ("evaluation", "Evaluasi Model", "📊"),
+        self._menu_items = [
+            ("dashboard", "Dashboard"),
+            ("monitoring", "Monitoring"),
+            ("prediction", "Prediksi H+1"),
+            ("region", "Sumber Data"),
+            ("evaluation", "Evaluasi Model"),
         ]
 
         self._build_ui()
@@ -68,8 +66,8 @@ class SidebarWidget(QWidget):
         self.menu.setCurrentRow(0)
         self.menu.currentRowChanged.connect(self._on_row_changed)
 
-        for key, label, icon_text in self._menu_items:
-            item = QListWidgetItem(f"{icon_text}  {label}")
+        for key, label in self._menu_items:
+            item = QListWidgetItem(label)
             item.setData(Qt.ItemDataRole.UserRole, key)
             self.menu.addItem(item)
 

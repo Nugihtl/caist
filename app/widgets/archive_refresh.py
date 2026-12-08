@@ -52,11 +52,12 @@ class ArchiveRefresh(QObject):
         self.loaded.emit(*_read_archive(self._reader))
 
     @Slot()
-    def start(self) -> None:
+    def start(self, *, show_progress: bool = True) -> None:
         if not self._button.isEnabled():
             return
         self._button.setEnabled(False)
-        self._popup.begin(self._message)
+        if show_progress:
+            self._popup.begin(self._message)
         work = _ReadArchive(self._reader)
         work.result.ready.connect(self._deliver)
         QThreadPool.globalInstance().start(work)

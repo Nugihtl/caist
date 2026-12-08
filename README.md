@@ -45,7 +45,7 @@ Untuk menjalankan tes, instal dependensi pengembangan dari lingkungan proyek.
 
 - **Dashboard** membuka peta desa, ringkasan cuaca BMKG, riwayat laporan BNPB, dan kelas indeks H+1. Cari nama desa atau kode ADM4 untuk membuka popup wilayah.
 - **Monitoring** menampilkan pembacaan pos BBWS Citarum melalui SIH3, prakiraan cuaca BMKG, dan prakiraan hujan ECMWF dalam tiga periode 24 jam.
-- **Prediksi H+1** menampilkan daftar wilayah dari skor tertinggi. **Evaluasi Model** menampilkan hasil uji historis yang tersimpan. **Data Wilayah** merangkum cakupan dataset.
+- **Prediksi H+1** menampilkan daftar wilayah dari skor tertinggi. **Evaluasi Model** menampilkan hasil uji historis yang tersimpan. **Sumber Data** menampilkan ketersediaan, cakupan, dan pemakaian sumber data, termasuk arsip prakiraan ECMWF dan BMKG.
 
 | Sumber | Pemakaian di CAIST |
 | --- | --- |

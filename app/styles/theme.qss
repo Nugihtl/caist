@@ -79,12 +79,6 @@ QListWidget#sidebarMenu::item:selected:hover {
     background-color: #12675e;
 }
 
-#sidebarIcon {
-    min-width: 20px;
-    max-width: 20px;
-    margin-right: 10px;
-}
-
 /* ---------- Header ---------- */
 #header {
     background-color: #ffffff;
@@ -272,6 +266,7 @@ QPushButton#secondaryButton:hover {
 }
 
 QWidget#dashboardContent QPushButton,
+QDialog#predictionDetails QPushButton,
 QPushButton#dataReload,
 QPushButton#predictionDetailsButton {
     min-height: 24px;
@@ -283,12 +278,14 @@ QPushButton#predictionDetailsButton {
 }
 
 QWidget#dashboardContent QPushButton:focus,
+QDialog#predictionDetails QPushButton:focus,
 QPushButton#dataReload:focus,
 QPushButton#predictionDetailsButton:focus {
     border-color: #527ea1;
 }
 
 QWidget#dashboardContent QPushButton:hover,
+QDialog#predictionDetails QPushButton:hover,
 QPushButton#dataReload:hover,
 QPushButton#predictionDetailsButton:hover {
     background-color: #e1edf7;
@@ -303,12 +300,6 @@ QPushButton#predictionDetailsButton:disabled {
 
 QDialog#predictionDetails {
     background-color: #f1f5f9;
-}
-
-QLabel#predictionDetailValue {
-    color: #1e3a5f;
-    font-size: 13px;
-    font-weight: 600;
 }
 
 QDialog#reloadProgress {

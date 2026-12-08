@@ -135,8 +135,13 @@ class MainWindow(QMainWindow):
                 "elevasi DEMNAS, dan proporsi lahan terbangun dari ESA WorldCover. Tinggi muka air dan debit "
                 "sungai dari pos BBWS ikut dipakai jika keduanya tersedia.",
             ),
-            "region": (self.page_region, "Data Wilayah", "Ketersediaan dan status integrasi sumber data geografis Bandung Raya"),
-            "evaluation": (self.page_evaluation, "Evaluasi Model", "Evaluasi historis peringkat banjir H+1 desa dan kelurahan"),
+            "region": (
+                self.page_region, "Sumber Data",
+                "Ketersediaan, cakupan, dan integrasi sumber data CAIST untuk Bandung Raya",
+            ),
+            "evaluation": (
+                self.page_evaluation, "Evaluasi Model", "Hasil uji historis peringkat banjir H+1 terhadap laporan BNPB",
+            ),
         }
 
         if page_key in page_map:

@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt, Signal, Slot
 from PySide6.QtWidgets import (
-    QAbstractItemView, QDialog, QFrame, QGridLayout, QHeaderView, QHBoxLayout, QLabel,
+    QAbstractItemView, QDialog, QHeaderView, QHBoxLayout, QLabel,
     QPushButton, QTableView, QVBoxLayout, QWidget,
 )
 
-from app.widgets.data_table import configure_data_table, table_panel
+from app.widgets.data_table import DataTable, configure_data_table, table_panel
+from app.widgets.header import HeaderWidget
+from app.widgets.summary_card import SummaryCard
 from src.gis.map_data import group_h1_scores
 
 
@@ -74,28 +76,34 @@ class _RegionDetails(QDialog):
         self.setWindowTitle("Rincian wilayah")
         self.setWindowFlag(Qt.WindowType.WindowContextHelpButtonHint, False)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        self.setMinimumWidth(470)
+        self.setMinimumWidth(520)
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(20, 18, 20, 18)
-        root.setSpacing(10)
-        title = QLabel(village)
-        title.setObjectName("sectionTitle")
-        title.setTextFormat(Qt.TextFormat.PlainText)
-        title.setWordWrap(True)
-        root.addWidget(title)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
 
         target = forecast.get("target")
         location = f"Kecamatan {district}"
         if target:
             location += f" · Prakiraan {target} WIB"
-        self._add_detail(root, location)
+        header = HeaderWidget(self)
+        header.title_label.setTextFormat(Qt.TextFormat.PlainText)
+        header.title_label.setWordWrap(True)
+        header.subtitle_label.setTextFormat(Qt.TextFormat.PlainText)
+        header.set_page_info(village, location)
+        root.addWidget(header)
 
-        score = result.get("score")
-        summary = f"Peringkat {result['rank']:g} · Kategori {category.lower()}"
-        if score is not None:
-            summary += f" · Skor indeks {score:.3f}"
-        self._add_detail(root, summary)
+        body = QVBoxLayout()
+        body.setContentsMargins(20, 12, 20, 16)
+        body.setSpacing(10)
+        root.addLayout(body)
+
+        summary = QHBoxLayout()
+        summary.setSpacing(10)
+        summary.addWidget(SummaryCard(f"{result['rank']:g}", "Peringkat"), stretch=1)
+        summary.addWidget(SummaryCard(category, "Kategori indeks banjir"), stretch=1)
+        summary.addWidget(SummaryCard(_measurement(result.get("score"), 3, ""), "Skor indeks"), stretch=1)
+        body.addLayout(summary)
 
         river = result.get("river") or {}
         built_up = result.get("built_up_share")
@@ -107,23 +115,13 @@ class _RegionDetails(QDialog):
             ("Tinggi muka air", _measurement(river.get("water_level_m"), 2, " m")),
             ("Debit sungai", _measurement(river.get("discharge_m3_s"), 2, " m³/s")),
         )
-        panel = QFrame()
-        panel.setObjectName("dataPanel")
-        grid = QGridLayout(panel)
-        grid.setContentsMargins(14, 12, 14, 12)
-        grid.setHorizontalSpacing(18)
-        grid.setVerticalSpacing(10)
-        grid.setColumnStretch(0, 1)
-        for row, (name, value) in enumerate(fields):
-            field = QLabel(name)
-            field.setObjectName("pageDetail")
-            field.setWordWrap(True)
-            grid.addWidget(field, row, 0)
-            reading = QLabel(value)
-            reading.setObjectName("predictionDetailValue")
-            reading.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            grid.addWidget(reading, row, 1)
-        root.addWidget(panel)
+        table = DataTable(["Masukan model", "Nilai"], numeric_columns=(1,), visible_rows=len(fields))
+        table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        table.setRowCount(len(fields))
+        for row, values in enumerate(fields):
+            table.set_row(row, values)
+        body.addWidget(table_panel(table))
 
         station = result.get("station")
         if river:
@@ -134,20 +132,17 @@ class _RegionDetails(QDialog):
             source = f"Pos BBWS {station} · Pembacaan tinggi muka air dan debit belum tersedia."
         else:
             source = "Wilayah ini belum memiliki pos BBWS yang dipasangkan ke model."
-        self._add_detail(root, source)
-
+        footer = QHBoxLayout()
+        source_label = QLabel(source)
+        source_label.setObjectName("pageDetail")
+        source_label.setTextFormat(Qt.TextFormat.PlainText)
+        source_label.setWordWrap(True)
+        footer.addWidget(source_label, stretch=1)
         close = QPushButton("Tutup")
-        close.setObjectName("secondaryButton")
         close.clicked.connect(self.accept)
-        root.addWidget(close, alignment=Qt.AlignmentFlag.AlignRight)
-
-    @staticmethod
-    def _add_detail(layout: QVBoxLayout, text: str) -> None:
-        label = QLabel(text)
-        label.setObjectName("pageDetail")
-        label.setTextFormat(Qt.TextFormat.PlainText)
-        label.setWordWrap(True)
-        layout.addWidget(label)
+        footer.addWidget(close, alignment=Qt.AlignmentFlag.AlignVCenter)
+        body.addLayout(footer)
+        close.setFocus()
 
 
 class PredictionPage(QWidget):
