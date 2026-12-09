@@ -6,7 +6,7 @@ import os
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtWidgets import QApplication, QLabel, QStatusBar  # noqa: E402
+from PySide6.QtWidgets import QApplication, QLabel, QPushButton, QStatusBar  # noqa: E402
 
 app = QApplication.instance() or QApplication([])  # noqa: E402
 
@@ -38,11 +38,12 @@ def test_all_pages_created():
     assert window.page_prediction is not None
     assert window.page_region is not None
     assert window.page_evaluation is not None
+    assert window.page_statistics is not None
 
 
-def test_stacked_widget_has_5_pages():
+def test_stacked_widget_has_6_pages():
     window = MainWindow()
-    assert window.stack.count() == 5
+    assert window.stack.count() == 6
 
 
 def test_sidebar_navigation_changes_page():
@@ -78,7 +79,7 @@ def test_header_is_hidden_on_dashboard_and_updates_on_other_pages():
     assert not window.header.subtitle_label.text()
     menu = window.sidebar.menu
     assert [menu.item(row).text() for row in range(menu.count())] == [
-        "Dashboard", "Monitoring", "Prediksi H+1", "Sumber Data", "Evaluasi Model",
+        "Dashboard", "Monitoring", "Prediksi H+1", "Sumber Data", "Evaluasi Model", "Materi Statistik",
     ]
 
     map_title = window.page_dashboard.findChild(QLabel, "dashboardMapTitle")
@@ -89,6 +90,7 @@ def test_header_is_hidden_on_dashboard_and_updates_on_other_pages():
         ("prediction", "Prediksi H+1"),
         ("region", "Sumber Data"),
         ("evaluation", "Evaluasi Model"),
+        ("statistics", "Materi Statistik"),
     ):
         window.sidebar.pageChanged.emit(page_key)
         assert not window.header.isHidden()
@@ -108,6 +110,83 @@ def test_header_is_hidden_on_dashboard_and_updates_on_other_pages():
     assert window.header.isHidden()
     assert not window.header.title_label.text()
     assert not window.header.subtitle_label.text()
+
+
+def test_statistics_links_open_and_highlight_the_implementation(monkeypatch, tmp_path):
+    from app.pages import evaluation_page
+
+    monkeypatch.setattr(leaflet_map, "load_map_payload", dict)
+    monkeypatch.setattr(leaflet_map, "MAP_FILE", tmp_path / "missing-map.html")
+    monkeypatch.setattr(DashboardPage, "request_h1", lambda *args, **kwargs: None)
+    monkeypatch.setattr(evaluation_page, "_rainfall_evaluation", lambda: (
+        {
+            lead: [dict(weighted_mm=x, chirps_mm=y, climatology_mm=2, event_group=str(index))
+                   for index, (x, y) in enumerate(pairs)]
+            for lead, pairs in {0: [(0, 1), (1, 0), (2, 2)], 24: [(1, 9)], 48: []}.items()
+        },
+        ["2024-01-01", "2024-12-31"],
+    ))
+    window = MainWindow()
+    window.resize(1024, 700)
+    window.sidebar.set_active_page("statistics")
+    window.show()
+    try:
+        app.processEvents()
+        lessons = window.page_statistics
+        evaluation = window.page_evaluation
+        prediction = window.page_prediction
+        assert lessons.scroll_area.horizontalScrollBar().maximum() == 0
+        for topic, page, table, highlighted in (
+            ("ranking", evaluation, evaluation.metrics_table, (0, 1, 2)),
+            ("category", prediction, prediction.table, (3,)),
+            ("pearson", evaluation, evaluation.rainfall_table, (2,)),
+            ("spearman", evaluation, evaluation.rainfall_table, (3,)),
+            ("kendall", evaluation, evaluation.rainfall_table, (4,)),
+            ("wilcoxon", evaluation, evaluation.wilcoxon_table, (0, 1, 2, 3, 4, 5)),
+        ):
+            window.sidebar.set_active_page("statistics")
+            assert window.stack.currentWidget() is lessons
+            assert window.sidebar.menu.currentItem().text() == "Materi Statistik"
+            button = lessons.findChild(QPushButton, f"statisticsLink_{topic}")
+            lessons.scroll_area.ensureWidgetVisible(button)
+            button.click()
+            app.processEvents()
+            assert window.stack.currentWidget() is page
+            assert table.isVisible()
+            assert tuple(table.horizontalHeader().highlighted_sections) == highlighted
+            if page is evaluation:
+                viewport = evaluation.scroll_area.viewport()
+                assert viewport.rect().contains(table.mapTo(viewport, table.rect().bottomRight()))
+            else:
+                assert not table.currentIndex().isValid()
+
+        window.sidebar.set_active_page("statistics")
+        button = lessons.findChild(QPushButton, "statisticsLink_histogram")
+        lessons.scroll_area.ensureWidgetVisible(button)
+        button.click()
+        app.processEvents()
+        assert window.stack.currentWidget() is evaluation
+        histogram = evaluation.rainfall_histogram
+        viewport = evaluation.scroll_area.viewport()
+        assert viewport.rect().contains(histogram.mapTo(viewport, histogram.rect().topLeft()))
+        assert viewport.rect().contains(histogram.mapTo(viewport, histogram.rect().bottomRight()))
+        assert histogram.lead_picker.hasFocus()
+        x_limits = histogram.axes.get_xlim()
+        y_limits = histogram.axes.get_ylim()
+        assert sum(bar.get_height() for bar in histogram.axes.patches) == 3
+        assert sum(bar.get_height() for bar in histogram.axes.patches if bar.get_x() < 0) == 1
+        histogram.lead_picker.setCurrentIndex(1)
+        assert histogram.axes.get_xlim() == x_limits and histogram.axes.get_ylim() == y_limits
+        assert sum(bar.get_height() for bar in histogram.axes.patches if bar.get_x() < 0) == 1
+        assert sum(bar.get_height() for bar in histogram.axes.patches) == 1
+        histogram.lead_picker.setCurrentIndex(2)
+        assert "belum memiliki pasangan" in histogram.status.text()
+        wilcoxon = evaluation.wilcoxon_table
+        assert [wilcoxon.item(0, col).text() for col in range(wilcoxon.columnCount())] == [
+            "0–24 jam", "3", "3", "0.00", "0", "1",
+        ]
+    finally:
+        window.close()
 
 
 def test_dashboard_map_uses_full_width_and_has_controls_above_it(monkeypatch, tmp_path):
@@ -583,10 +662,47 @@ def test_evaluation_keeps_metrics_when_per_date_counts_are_unavailable(monkeypat
         evaluation.close()
 
 
+def test_rainfall_evaluation_retries_and_uses_verified_legacy_archive(monkeypatch, tmp_path):
+    from app.pages import evaluation_page
+    from src.data import ecmwf_forecast_archive as archive
+
+    path = tmp_path / "data/CAIST_BACKTEST_V5/study_fixture/evaluations"
+    records = [
+        {"method": "mir", "lead_start_hours": lead, "weighted_mm": x, "chirps_mm": y}
+        for lead in (0, 24, 48) for x, y in ((0, 1), (1, 0), (2, 2))
+    ]
+    records.extend((
+        {"method": "mir", "lead_start_hours": 0, "weighted_mm": None, "chirps_mm": 20},
+        {"method": "voronoi", "lead_start_hours": 0, "weighted_mm": 20, "chirps_mm": 1},
+    ))
+    load_evaluation = evaluation_page._rainfall_evaluation
+    monkeypatch.setattr(evaluation_page, "_rainfall_evaluation", lambda: load_evaluation(tmp_path))
+    page = EvaluationPage()
+    try:
+        assert page.rainfall_table is None
+        assert not page.rainfall_histogram.lead_picker.isEnabled()
+        page.reveal_statistic("kendall")
+        archive.publish(path, "evaluation_01", {
+            "forecast_verification.csv": archive.csv_bytes(list(records[0]), records),
+            "quality_report.json": archive.json_bytes({"study_period": ["2024-01-01", "2024-12-31"]}),
+        })
+        (path / "evaluation_02").mkdir()
+        page._rainfall_retry.click()
+        assert "2024-01-01–2024-12-31" in page._rainfall_status.text()
+        assert page._rainfall_retry.isHidden()
+        assert page.rainfall_table.rowCount() == 3
+        assert [page.rainfall_table.item(row, 4).text() for row in range(3)] == ["0.33"] * 3
+        assert page.rainfall_histogram.lead_picker.isEnabled()
+        assert sum(bar.get_height() for bar in page.rainfall_histogram.axes.patches) == 3
+        assert page.wilcoxon_table.rowCount() == 0
+    finally:
+        page.close()
+
+
 def test_widgets_instantiable():
     sidebar = SidebarWidget()
     assert sidebar is not None
-    assert sidebar.menu.count() == 5
+    assert sidebar.menu.count() == 6
 
     header = HeaderWidget()
     assert header is not None

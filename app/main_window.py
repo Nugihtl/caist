@@ -1,6 +1,6 @@
 """Jendela utama aplikasi CAIST dengan navigasi QStackedWidget.
 
-Menyatukan sidebar, header, dan lima halaman utama dalam satu
+Menyatukan sidebar, header, dan halaman utama dalam satu
 antarmuka desktop yang modular dan konsisten.
 """
 
@@ -25,6 +25,7 @@ from app.pages.evaluation_page import EvaluationPage
 from app.pages.monitoring_page import MonitoringPage
 from app.pages.prediction_page import PredictionPage
 from app.pages.region_page import RegionPage
+from app.pages.statistics_page import StatisticsPage
 from src.database.ui_readers import load_ui_snapshot
 
 
@@ -55,7 +56,7 @@ class MainWindow(QMainWindow):
     Struktur:
     - Sidebar kiri (navigasi utama, selalu terlihat)
     - Header atas (judul dan deskripsi)
-    - Area konten (QStackedWidget dengan 5 halaman)
+    - Area konten (QStackedWidget)
     """
 
     def __init__(self, parent=None) -> None:
@@ -101,12 +102,14 @@ class MainWindow(QMainWindow):
         self.page_prediction = PredictionPage(self.page_dashboard.map_widget.village_labels)
         self.page_region = RegionPage(data_snapshot=self.data_snapshot)
         self.page_evaluation = EvaluationPage()
+        self.page_statistics = StatisticsPage()
 
         self.stack.addWidget(self.page_dashboard)
         self.stack.addWidget(self.page_monitoring)
         self.stack.addWidget(self.page_prediction)
         self.stack.addWidget(self.page_region)
         self.stack.addWidget(self.page_evaluation)
+        self.stack.addWidget(self.page_statistics)
 
         right_column.addWidget(self.stack, stretch=1)
         root.addLayout(right_column, stretch=1)
@@ -122,6 +125,15 @@ class MainWindow(QMainWindow):
         self.page_dashboard.prediction_updated.connect(self.page_prediction.show_prediction)
         self.page_dashboard.loading_changed.connect(self.page_prediction.set_loading)
         self.page_prediction.refresh_requested.connect(self.page_dashboard.refresh_h1)
+        self.page_statistics.implementation_requested.connect(self._show_statistics_implementation)
+
+    def _show_statistics_implementation(self, topic: str) -> None:
+        if topic == "category":
+            self.sidebar.set_active_page("prediction")
+            self.page_prediction.reveal_categories()
+        else:
+            self.sidebar.set_active_page("evaluation")
+            self.page_evaluation.reveal_statistic(topic)
 
     def _on_page_changed(self, page_key: str) -> None:
         """Handler navigasi sidebar: pindah halaman dan perbarui header."""
@@ -140,7 +152,10 @@ class MainWindow(QMainWindow):
                 "Ketersediaan, cakupan, dan integrasi sumber data CAIST untuk Bandung Raya",
             ),
             "evaluation": (
-                self.page_evaluation, "Evaluasi Model", "Hasil uji historis peringkat banjir H+1 terhadap laporan BNPB",
+                self.page_evaluation, "Evaluasi Model", "Hasil uji historis peringkat banjir H+1 dan prakiraan hujan ECMWF",
+            ),
+            "statistics": (
+                self.page_statistics, "Materi Statistik", "Penerapan statistika di CAIST dan cara membaca hasilnya",
             ),
         }
 
