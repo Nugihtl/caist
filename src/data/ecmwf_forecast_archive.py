@@ -12,7 +12,7 @@ import math
 import os
 from pathlib import Path
 import re
-import tempfile
+import shutil
 from uuid import uuid4
 
 import requests
@@ -121,13 +121,17 @@ def atomic_directory(parent, name):
     try:
         if target.exists() or target.is_symlink():
             raise FileExistsError(f"Archive entry already exists: {target}")
-        with tempfile.TemporaryDirectory(prefix=f".{name}.staging-", dir=parent) as workspace:
-            stage = Path(workspace) / "entry"
-            stage.mkdir()
+        # Inherit the archive directory's Windows permissions so scheduled and desktop readers can share it.
+        stage = parent.resolve() / f".{name}.staging-{uuid4().hex}"
+        stage.mkdir()
+        try:
             yield stage
             if target.exists() or target.is_symlink():
                 raise FileExistsError(f"Archive entry already exists: {target}")
             os.rename(stage, target)
+        finally:
+            if stage.is_dir() and stage.resolve().parent == parent.resolve():
+                shutil.rmtree(stage)
     finally:
         lock.unlink()
 
@@ -490,6 +494,17 @@ def import_v3(root, snapshot_id):
                     mir_source_revision=old["mir_source_revision"])
     return archive_entry(root, meta, batches, frozen,
                          reference=lambda g, d: check_v3_reference(g, d, grid_reference, district_reference))
+
+
+def refresh_live_archive(root):
+    """Collect and verify a new operational forecast without replacing earlier entries."""
+    crosswalk, boundary_digest = v3.prepare_geometry(root)
+    run, quality = v3.acquire_live(root, crosswalk, boundary_digest)
+    if quality["status"] != "GO":
+        raise ValueError(f"Pengambilan ECMWF tidak lolos pemeriksaan: {run.name}")
+    _, report = import_v3(root, run.name)
+    if report["issues"] or report["fully_future_precipitation_periods"] < v3.HOURS:
+        raise ValueError(f"Jam prakiraan ECMWF belum lengkap: {run.name}")
 
 
 def check_v3_reference(grid, districts, grid_reference, district_reference):

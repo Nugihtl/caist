@@ -40,20 +40,23 @@ class ArchiveRefresh(QObject):
 
     def __init__(
         self, owner: QWidget, button: QPushButton, reader: Callable[[], dict | None], message: str,
+        *, on_reload: Callable[[], None] | None = None,
     ) -> None:
         super().__init__(owner)
         self._button = button
         self._reader = reader
         self._message = message
         self._popup = LoadingPopup(owner)
-        button.clicked.connect(self.start)
+        self._rescan_pending = False
+        button.clicked.connect(on_reload if on_reload is not None else self.start)
 
     def read_now(self) -> None:
         self.loaded.emit(*_read_archive(self._reader))
 
     @Slot()
-    def start(self, *, show_progress: bool = True) -> None:
+    def start(self, *, show_progress: bool = True, rescan_if_busy: bool = False) -> None:
         if not self._button.isEnabled():
+            self._rescan_pending |= rescan_if_busy
             return
         self._button.setEnabled(False)
         if show_progress:
@@ -69,3 +72,6 @@ class ArchiveRefresh(QObject):
         finally:
             self._popup.finish()
             self._button.setEnabled(True)
+            if self._rescan_pending:
+                self._rescan_pending = False
+                self.start(show_progress=False)

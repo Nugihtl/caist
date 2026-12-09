@@ -155,6 +155,44 @@ QLabel#summaryCardValue {
     background: transparent;
 }
 
+/* ---------- Kredit ---------- */
+QLabel#creditName {
+    color: #1e3a5f;
+    font-size: 17px;
+    font-weight: 700;
+    background: transparent;
+}
+
+QLabel#creditRole {
+    color: #475569;
+    font-size: 13px;
+    background: transparent;
+}
+
+QLabel#creditRoleIcon {
+    background-color: #e0f2f1;
+    border-radius: 8px;
+}
+
+QFrame#creditLecturer {
+    background-color: #153352;
+    border: 1px solid #2d527a;
+    border-radius: 8px;
+}
+
+QFrame#creditLecturer QLabel#creditName {
+    color: #ffffff;
+}
+
+QFrame#creditLecturer QLabel#creditRole {
+    color: #cbd5e1;
+}
+
+QLabel#creditLecturerIcon {
+    background-color: #244c65;
+    border-radius: 8px;
+}
+
 /* ---------- Status Badge ---------- */
 #statusBadge {
     border-radius: 12px;

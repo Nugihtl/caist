@@ -59,7 +59,7 @@ Untuk menjalankan tes, instal dependensi pengembangan dari lingkungan proyek.
 
 ## Pembaruan data
 
-Dashboard menghitung ulang H+1 saat halaman dibuka, setiap lima menit selama terlihat, dan saat pengguna memilih **Muat ulang data**. Dashboard dan tab prakiraan Monitoring membaca snapshot yang sudah diarsipkan di komputer. Untuk pembacaan langsung SIH3, buka **Monitoring → Pengamatan stasiun → Ambil data stasiun**. Tabel menampilkan waktu WIB, curah hujan, tinggi muka air, dan debit sesuai ketersediaan tiap pos. [Alur Dashboard](app/pages/dashboard_page.py) · [Alur Monitoring](app/pages/monitoring_page.py)
+Dashboard menghitung ulang H+1 dari arsip saat halaman dibuka dan setiap lima menit selama terlihat. **Muat ulang data** di Dashboard, Prediksi H+1, atau Sumber Data mengambil prakiraan ECMWF terbaru, memeriksa pasangan FFWS setelah pukul 07.00 WIB, lalu membaca arsip yang valid untuk menampilkan hasil. Tab prakiraan Monitoring membaca arsip lokal. Untuk pembacaan langsung SIH3, buka **Monitoring → Pengamatan stasiun → Ambil data stasiun**. Tabel menampilkan waktu WIB, curah hujan, tinggi muka air, dan debit sesuai ketersediaan tiap pos. [Alur Dashboard](app/pages/dashboard_page.py) · [Alur Monitoring](app/pages/monitoring_page.py)
 
 ### Kolektor ECMWF
 

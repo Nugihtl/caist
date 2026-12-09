@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QFrame,
     QLabel,
@@ -12,6 +13,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.widgets.credit_icons import credit_icon
 from config.settings import APP_NAME, APP_VERSION
 
 
@@ -36,6 +38,7 @@ class SidebarWidget(QWidget):
             ("region", "Sumber Data"),
             ("evaluation", "Evaluasi Model"),
             ("statistics", "Materi Statistik"),
+            ("credit", "Kredit"),
         ]
 
         self._build_ui()
@@ -70,6 +73,8 @@ class SidebarWidget(QWidget):
         for key, label in self._menu_items:
             item = QListWidgetItem(label)
             item.setData(Qt.ItemDataRole.UserRole, key)
+            if key == "credit":
+                item.setIcon(QIcon(credit_icon("award", 16, "#e0f2f1")))
             self.menu.addItem(item)
 
         layout.addWidget(self.menu, stretch=1)

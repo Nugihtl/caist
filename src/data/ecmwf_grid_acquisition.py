@@ -19,6 +19,7 @@ from pyproj import Geod
 import requests
 
 from . import ecmwf_grid_crosswalk as geo
+from .bmkg.storage import collector_lock
 
 
 ENDPOINT = "https://api.open-meteo.com/v1/ecmwf"
@@ -567,6 +568,18 @@ def acquire(root, crosswalk, input_hash, session, *, forecast_hours=HOURS, clock
     return out, quality
 
 
+def prepare_geometry(root):
+    boundary = root / geo.BOUNDARY
+    digest = sha256(boundary.read_bytes()).hexdigest()
+    crosswalk = geo.build_crosswalk(geo.load_boundaries(boundary))
+    return crosswalk, digest
+
+
+def acquire_live(root, crosswalk, input_hash, *, forecast_hours=BUFFERED_HOURS):
+    with collector_lock(root / OUTPUT, source="ECMWF"), requests.Session() as session:
+        return acquire(root, crosswalk, input_hash, session, forecast_hours=forecast_hours)
+
+
 def main(root, argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="Acquire one snapshot after the geometry gate")
@@ -577,15 +590,12 @@ def main(root, argv=None):
     if args.archive and not args.live:
         parser.error("--archive requires --live")
     try:
-        boundary = root / geo.BOUNDARY
-        digest = sha256(boundary.read_bytes()).hexdigest()
-        crosswalk = geo.build_crosswalk(geo.load_boundaries(boundary))
+        crosswalk, digest = prepare_geometry(root)
         print(json.dumps(geo.validate_geometry(crosswalk), indent=2))
         if not args.live:
             print("Geometry validated; no HTTP and no files written.")
             return 0
-        with requests.Session() as session:
-            out, quality = acquire(root, crosswalk, digest, session, forecast_hours=args.forecast_hours)
+        out, quality = acquire_live(root, crosswalk, digest, forecast_hours=args.forecast_hours)
     except (ValueError, OSError) as exc:
         print(f"NO-GO: {exc}", file=sys.stderr)
         return 2

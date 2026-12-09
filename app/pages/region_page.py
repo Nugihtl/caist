@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import QRect, Qt, Slot
+from PySide6.QtCore import QRect, Qt, Signal, Slot
 from PySide6.QtWidgets import QHeaderView, QPushButton, QVBoxLayout, QWidget
 
 from app.widgets.archive_refresh import ArchiveRefresh
@@ -33,13 +33,17 @@ _ARCHIVE_SOURCES = (
 class RegionPage(QWidget):
     """Show source integration status and actual row/coverage details."""
 
+    refresh_requested = Signal()
+
     def __init__(self, parent=None, data_snapshot=None) -> None:
         super().__init__(parent)
         self.data_snapshot = data_snapshot if data_snapshot is not None else load_ui_snapshot()
         self._archive_rows: dict[str, int] = {}
+        self._refresh_issues: dict[str, str] = {}
         self._build_ui()
         self._refresh = ArchiveRefresh(
             self, self.reload_button, lambda: load_source_status(), "Memeriksa arsip sumber data…",
+            on_reload=self.refresh_requested.emit,
         )
         self._refresh.loaded.connect(self._show_archive_status)
 
@@ -47,12 +51,18 @@ class RegionPage(QWidget):
         super().showEvent(event)
         self._refresh.start(show_progress=False)
 
+    @Slot(str, str)
+    def show_refresh_outcome(self, ecmwf_issue: str, ffws_issue: str) -> None:
+        self._refresh_issues = {"ecmwf": ecmwf_issue, "ecmwf_h1": ecmwf_issue, "ffws": ffws_issue}
+        if self.isVisible():
+            self._refresh.start(show_progress=False, rescan_if_busy=True)
+
     def _build_ui(self) -> None:
         root = QVBoxLayout(self)
         root.setContentsMargins(20, 12, 20, 16)
         root.setSpacing(10)
 
-        self.reload_button = QPushButton("Muat ulang arsip")
+        self.reload_button = QPushButton("Muat ulang data")
         self.reload_button.setObjectName("dataReload")
         root.addWidget(self.reload_button, alignment=Qt.AlignmentFlag.AlignRight)
 
@@ -110,6 +120,8 @@ class RegionPage(QWidget):
                 status, detail = "Gagal dibaca", "Pemeriksaan sumber data gagal."
             else:
                 status, detail = (sources or {}).get(key, ("Belum tersedia", "Data belum tersedia."))
+            if issue := self._refresh_issues.get(key):
+                detail = f"{detail} {issue}"
             self.table.item(row, 1).setText(status)
             self.table.item(row, 3).setText(detail)
             self.table.item(row, 3).setToolTip(detail)

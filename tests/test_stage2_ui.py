@@ -39,11 +39,12 @@ def test_all_pages_created():
     assert window.page_region is not None
     assert window.page_evaluation is not None
     assert window.page_statistics is not None
+    assert window.page_credit is not None
 
 
-def test_stacked_widget_has_6_pages():
+def test_stacked_widget_has_7_pages():
     window = MainWindow()
-    assert window.stack.count() == 6
+    assert window.stack.count() == 7
 
 
 def test_sidebar_navigation_changes_page():
@@ -79,7 +80,7 @@ def test_header_is_hidden_on_dashboard_and_updates_on_other_pages():
     assert not window.header.subtitle_label.text()
     menu = window.sidebar.menu
     assert [menu.item(row).text() for row in range(menu.count())] == [
-        "Dashboard", "Monitoring", "Prediksi H+1", "Sumber Data", "Evaluasi Model", "Materi Statistik",
+        "Dashboard", "Monitoring", "Prediksi H+1", "Sumber Data", "Evaluasi Model", "Materi Statistik", "Kredit",
     ]
 
     map_title = window.page_dashboard.findChild(QLabel, "dashboardMapTitle")
@@ -91,6 +92,7 @@ def test_header_is_hidden_on_dashboard_and_updates_on_other_pages():
         ("region", "Sumber Data"),
         ("evaluation", "Evaluasi Model"),
         ("statistics", "Materi Statistik"),
+        ("credit", "Kredit Pengembangan CAIST"),
     ):
         window.sidebar.pageChanged.emit(page_key)
         assert not window.header.isHidden()
@@ -110,6 +112,64 @@ def test_header_is_hidden_on_dashboard_and_updates_on_other_pages():
     assert window.header.isHidden()
     assert not window.header.title_label.text()
     assert not window.header.subtitle_label.text()
+
+
+def test_credit_menu_opens_exact_credits_and_reflows_on_resize(monkeypatch, tmp_path):
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QFrame
+
+    monkeypatch.setattr(leaflet_map, "load_map_payload", dict)
+    monkeypatch.setattr(leaflet_map, "MAP_FILE", tmp_path / "missing-map.html")
+    window = MainWindow()
+    window.resize(1280, 800)
+    window.show()
+    try:
+        app.processEvents()
+        menu = window.sidebar.menu
+        credit_item = menu.item(menu.count() - 1)
+        assert credit_item.text() == "Kredit"
+        assert menu.item(menu.count() - 2).text() == "Materi Statistik"
+        assert not credit_item.icon().isNull()
+        QTest.mouseClick(menu.viewport(), Qt.MouseButton.LeftButton, pos=menu.visualItemRect(credit_item).center())
+        app.processEvents()
+
+        page = window.page_credit
+        assert window.stack.currentWidget() is page
+        assert credit_item.isSelected()
+        assert window.header.title_label.text() == "Kredit Pengembangan CAIST"
+        assert window.header.subtitle_label.text() == (
+            "Apresiasi kepada tim pengembang dan dosen pengampu yang telah berkontribusi dalam pengembangan aplikasi CAIST."
+        )
+        people = page.findChildren(QFrame, "dataPanel") + page.findChildren(QFrame, "creditLecturer")
+        assert [(card.findChild(QLabel, "creditName").text(), card.findChild(QLabel, "creditRole").text())
+                for card in people] == [
+            ("Dzaky Julian Putranto", "Fullstack Developer & QA"),
+            ("Nugra Hasahatan Lubis", "Project Manager & Fullstack Developer"),
+            ("Muhammad Rizal Nurfuadi", "Fullstack Developer"),
+            ("Muh. Asriadi AM, S.Pd., M.Pd.", "Dosen Pengampu Mata Kuliah"),
+        ]
+        developers, lecturer = people[:3], people[3]
+        assert len({card.y() for card in developers}) == 1
+        assert len({card.height() for card in developers}) == 1
+        assert developers[0].x() < developers[1].x() < developers[2].x()
+
+        window.resize(1024, 700)
+        app.processEvents()
+        assert len({card.x() for card in developers}) == 1
+        assert developers[0].y() < developers[1].y() < developers[2].y()
+        assert page.scroll_area.horizontalScrollBar().maximum() == 0
+        page.scroll_area.ensureWidgetVisible(lecturer)
+        viewport = page.scroll_area.viewport()
+        assert viewport.rect().contains(lecturer.mapTo(viewport, lecturer.rect().bottomRight()))
+
+        window.sidebar.set_active_page("statistics")
+        assert window.stack.currentWidget() is window.page_statistics
+        window.sidebar.set_active_page("credit")
+        assert window.stack.currentWidget() is page
+        assert credit_item.isSelected()
+    finally:
+        window.close()
 
 
 def test_statistics_links_open_and_highlight_the_implementation(monkeypatch, tmp_path):
@@ -265,6 +325,77 @@ def test_dashboard_without_geography_and_data_sources_without_database(monkeypat
     ]
     assert "Prakiraan cuaca BMKG" in {region.table.item(row, 0).text() for row in range(region.table.rowCount())}
     region.close()
+
+
+def test_manual_reload_updates_prediction_and_source_inventory(monkeypatch):
+    from datetime import datetime
+    from types import SimpleNamespace
+
+    from app.pages import dashboard_page, region_page
+    from app.widgets import archive_refresh
+
+    app = QApplication.instance() or QApplication([])
+    pool = SimpleNamespace(start=lambda job: job.run())
+    for module in (dashboard_page, archive_refresh):
+        monkeypatch.setattr(module, "QThreadPool", SimpleNamespace(globalInstance=lambda: pool))
+    now = datetime(2026, 12, 9, 9, tzinfo=dashboard_page.JAKARTA)
+    monkeypatch.setattr(dashboard_page, "datetime", SimpleNamespace(now=lambda zone: now, strptime=datetime.strptime))
+    monkeypatch.setattr(dashboard_page, "load_village_weather", lambda now: {})
+    calls = []
+    rain_available = False
+    fail_ecmwf = True
+
+    def collect_rain(root):
+        nonlocal rain_available
+        calls.append("ECMWF")
+        if fail_ecmwf:
+            raise ConnectionError("ECMWF fixture unavailable")
+        rain_available = True
+
+    def collect_river(root, target, gauges, as_of):
+        calls.append("FFWS")
+        assert target == "2026-12-10"
+
+    def source_status():
+        return {"ecmwf_h1": ("Tersedia", "1 wilayah")} if rain_available else {}
+
+    monkeypatch.setattr(dashboard_page, "refresh_live_archive", collect_rain)
+    monkeypatch.setattr(dashboard_page.ffws, "collect_live", collect_river)
+    monkeypatch.setattr(region_page, "load_source_status", source_status)
+    window = MainWindow()
+    codes = window.page_dashboard.map_widget.village_codes
+    code = next(iter(codes))
+    monkeypatch.setattr(dashboard_page, "load_model", lambda: {"villages": dict.fromkeys(codes), "gauges": {code: {}}})
+    monkeypatch.setattr(dashboard_page, "read_h1", lambda *args: {
+        "target": "10/12/2026", "scope": len(codes), "river_count": 0, "river_scope": 1,
+        "rankings": {code: {"rank": 1, "rain_mm": 20, "river": None}} if rain_available else {},
+    })
+
+    try:
+        window.sidebar.set_active_page("region")
+        window.show()
+        app.processEvents()
+        region, prediction = window.page_region, window.page_prediction
+        rain_row = region._archive_rows["ecmwf_h1"]
+        assert calls == []
+
+        region.reload_button.click()
+        assert calls == ["ECMWF", "FFWS"]
+        assert prediction.table.model().rowCount() == 0
+        assert "Pembaruan ECMWF gagal." in region.table.item(rain_row, 3).text()
+
+        fail_ecmwf = False
+        region.reload_button.click()
+        assert calls == ["ECMWF", "FFWS"] * 2
+        assert prediction.table.model().rowCount() == 1
+        assert [region.table.item(rain_row, col).text() for col in (1, 3)] == ["Tersedia", "1 wilayah"]
+
+        window.sidebar.set_active_page("prediction")
+        prediction.reload_button.click()
+        assert calls == ["ECMWF", "FFWS"] * 3
+        assert prediction.table.model().rowCount() == 1
+    finally:
+        window.close()
 
 
 def test_monitoring_initial_state_and_h1_pages():
@@ -702,7 +833,7 @@ def test_rainfall_evaluation_retries_and_uses_verified_legacy_archive(monkeypatc
 def test_widgets_instantiable():
     sidebar = SidebarWidget()
     assert sidebar is not None
-    assert sidebar.menu.count() == 6
+    assert sidebar.menu.count() == 7
 
     header = HeaderWidget()
     assert header is not None

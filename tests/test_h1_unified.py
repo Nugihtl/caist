@@ -9,7 +9,7 @@ from src.data.ecmwf_grid_crosswalk import BOUNDARY
 from src.data.ecmwf_rainfall_reader import load_village_h1_rainfall
 
 
-def test_h1_reader_uses_tomorrows_wib_midnight_and_rejects_old_forecast(tmp_path):
+def test_h1_reader_uses_tomorrows_wib_midnight_and_rejects_old_forecast(tmp_path, monkeypatch):
     collection = tmp_path / archive.ARCHIVE / archive.KINDS["live"]
     start = datetime(2026, 12, 5, 8, tzinfo=timezone.utc)
     retrieved = start - timedelta(minutes=10)
@@ -33,6 +33,16 @@ def test_h1_reader_uses_tomorrows_wib_midnight_and_rejects_old_forecast(tmp_path
         "grid_hourly.csv": archive.csv_bytes(list(rows[0]), rows),
     }
     archive.publish(collection, snapshot_id, files)
+    unreadable = collection / "snapshot_z_unreadable" / "metadata.json"
+    unreadable.parent.mkdir()
+    read_bytes = type(unreadable).read_bytes
+
+    def reject_private_archive(path):
+        if path == unreadable:
+            raise PermissionError(path)
+        return read_bytes(path)
+
+    monkeypatch.setattr(type(unreadable), "read_bytes", reject_private_archive)
 
     result = load_village_h1_rainfall(start, "boundary", support, root=tmp_path)
     assert result["target_date"].isoformat() == "2026-12-06"

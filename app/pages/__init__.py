@@ -1,5 +1,6 @@
 """Paket halaman aplikasi CAIST."""
 
+from .credit_page import CreditPage
 from .dashboard_page import DashboardPage
 from .evaluation_page import EvaluationPage
 from .monitoring_page import MonitoringPage
@@ -14,4 +15,5 @@ __all__ = [
     "RegionPage",
     "EvaluationPage",
     "StatisticsPage",
+    "CreditPage",
 ]

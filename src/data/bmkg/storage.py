@@ -121,7 +121,7 @@ def read_bundle(path):
 
 
 @contextmanager
-def collector_lock(parent):
+def collector_lock(parent, *, source="BMKG"):
     """OS releases the exclusive lock if the collector is interrupted."""
     parent.mkdir(parents=True, exist_ok=True)
     with (parent / ".collector.lock").open("a+b") as stream:
@@ -139,7 +139,7 @@ def collector_lock(parent):
         try:
             lock()
         except OSError as exc:
-            raise ValueError("Another BMKG collector holds the shared request budget") from exc
+            raise ValueError(f"Another {source} collector holds the shared request budget") from exc
         try:
             yield
         finally:

@@ -20,6 +20,7 @@ from config.settings import APP_DIR, WINDOW_HEIGHT, WINDOW_TITLE, WINDOW_WIDTH
 from app.widgets.header import HeaderWidget
 from app.widgets.sidebar import SidebarWidget
 
+from app.pages.credit_page import CREDIT_DESCRIPTION, CREDIT_TITLE, CreditPage
 from app.pages.dashboard_page import DashboardPage
 from app.pages.evaluation_page import EvaluationPage
 from app.pages.monitoring_page import MonitoringPage
@@ -103,6 +104,7 @@ class MainWindow(QMainWindow):
         self.page_region = RegionPage(data_snapshot=self.data_snapshot)
         self.page_evaluation = EvaluationPage()
         self.page_statistics = StatisticsPage()
+        self.page_credit = CreditPage()
 
         self.stack.addWidget(self.page_dashboard)
         self.stack.addWidget(self.page_monitoring)
@@ -110,6 +112,7 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self.page_region)
         self.stack.addWidget(self.page_evaluation)
         self.stack.addWidget(self.page_statistics)
+        self.stack.addWidget(self.page_credit)
 
         right_column.addWidget(self.stack, stretch=1)
         root.addLayout(right_column, stretch=1)
@@ -125,6 +128,8 @@ class MainWindow(QMainWindow):
         self.page_dashboard.prediction_updated.connect(self.page_prediction.show_prediction)
         self.page_dashboard.loading_changed.connect(self.page_prediction.set_loading)
         self.page_prediction.refresh_requested.connect(self.page_dashboard.refresh_h1)
+        self.page_region.refresh_requested.connect(self.page_dashboard.refresh_h1)
+        self.page_dashboard.sources_refreshed.connect(self.page_region.show_refresh_outcome)
         self.page_statistics.implementation_requested.connect(self._show_statistics_implementation)
 
     def _show_statistics_implementation(self, topic: str) -> None:
@@ -157,6 +162,7 @@ class MainWindow(QMainWindow):
             "statistics": (
                 self.page_statistics, "Materi Statistik", "Penerapan statistika di CAIST dan cara membaca hasilnya",
             ),
+            "credit": (self.page_credit, CREDIT_TITLE, CREDIT_DESCRIPTION),
         }
 
         if page_key in page_map:

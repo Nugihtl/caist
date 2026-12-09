@@ -79,10 +79,17 @@ def read_rainfall_snapshot(files: dict[str, bytes]) -> dict | None:
 
 
 def load_latest_rainfall(root: Path = ROOT_DIR) -> dict | None:
+    unreadable = None
     for path in reversed(list(entries(root, kinds=("live",)))):
-        snapshot = read_rainfall_snapshot(verified_files(path))
+        try:
+            snapshot = read_rainfall_snapshot(verified_files(path))
+        except PermissionError as exc:
+            unreadable = exc
+            continue
         if snapshot is not None:
             return snapshot
+    if unreadable is not None:
+        raise unreadable
     return None
 
 
@@ -96,12 +103,15 @@ def h1_start(as_of: datetime) -> datetime:
 def recent_live_archives(as_of: datetime, boundary_digest: str, root: Path):
     """Yield verified archives collected in the preceding 24 hours."""
     for path in reversed(list(entries(root, kinds=("live",)))):
-        header = (path / "metadata.json").read_bytes()
-        meta = json.loads(header)
-        retrieved_at = stamp(meta["retrieval_completed_at_utc"])
-        if not as_of - timedelta(days=1) <= retrieved_at <= as_of:
+        try:
+            header = (path / "metadata.json").read_bytes()
+            meta = json.loads(header)
+            retrieved_at = stamp(meta["retrieval_completed_at_utc"])
+            if not as_of - timedelta(days=1) <= retrieved_at <= as_of:
+                continue
+            files = verified_files(path)
+        except PermissionError:
             continue
-        files = verified_files(path)
         if files["metadata.json"] != header:
             raise ValueError(f"Metadata arsip ECMWF berubah: {path.name}")
         if meta["kind"] != "live" or meta["snapshot_id"] != path.name:

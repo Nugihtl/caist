@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from datetime import datetime
+import logging
 
 import requests
 
@@ -27,11 +28,16 @@ from app.widgets.leaflet_map import LeafletMapWidget
 from app.widgets.loading_popup import LoadingPopup
 from config.settings import APP_DIR, ROOT_DIR
 from src.data.bmkg.ui_reader import load_village_weather
+from src.data.ecmwf_forecast_archive import refresh_live_archive
 from src.data.ecmwf_grid_acquisition import JAKARTA
 from src.data.ecmwf_rainfall_reader import h1_start
 from src.gis.map_data import group_h1_scores
 from src.data import h1_village_ffws as ffws
 from src.ml.h1_unified import load_model, read_h1
+
+
+logger = logging.getLogger(__name__)
+_SOURCE_ERRORS = (OSError, KeyError, TypeError, ValueError, requests.RequestException)
 
 
 def _label(text: str, style_name: str, *, wrap: bool = False) -> QLabel:
@@ -67,15 +73,16 @@ def _h1_status(h1: dict) -> str:
 class _VillageResult(QObject):
     loaded = Signal(object, str)
     river_requested = Signal(str)
+    sources_refreshed = Signal(str, str)
     finished = Signal()
 
 
 class _LoadVillageData(QRunnable):
-    def __init__(self, codes: set[str], last_river_check: str, refresh_river: bool) -> None:
+    def __init__(self, codes: set[str], last_river_check: str, refresh_sources: bool) -> None:
         super().__init__()
         self.codes = codes
         self.last_river_check = last_river_check
-        self.refresh_river = refresh_river
+        self.refresh_sources = refresh_sources
         self.result = _VillageResult()
 
     def run(self) -> None:
@@ -85,6 +92,14 @@ class _LoadVillageData(QRunnable):
             self.result.finished.emit()
 
     def _load(self) -> None:
+        ecmwf_issue = ""
+        if self.refresh_sources:
+            try:
+                refresh_live_archive(ROOT_DIR)
+            except _SOURCE_ERRORS:
+                logger.warning("Pembaruan ECMWF gagal", exc_info=True)
+                ecmwf_issue = "Pembaruan ECMWF gagal."
+
         now = datetime.now(JAKARTA)
         try:
             weather = {code: rows for code, rows in load_village_weather(now).items() if code in self.codes}
@@ -95,28 +110,46 @@ class _LoadVillageData(QRunnable):
             model = load_model()
             if model["villages"].keys() != self.codes:
                 raise ValueError("Kode model H+1 berbeda dari batas desa")
-            h1 = read_h1(now, model)
         except (OSError, KeyError, TypeError, ValueError):
             self.result.loaded.emit({"weather": weather, "h1": {}}, "Data model H+1 gagal dibaca.")
+            if self.refresh_sources:
+                self.result.sources_refreshed.emit(ecmwf_issue, "")
             return
 
-        self.result.loaded.emit({"weather": weather, "h1": h1}, _h1_status(h1))
-        target = h1["target_date"]
-        if (
-            not h1["rankings"] or h1["river_count"] == h1["river_scope"]
-            or now < ffws.cutoff_wib(target)
-            or not (self.refresh_river or target != self.last_river_check)
-        ):
-            return
+        if not self.refresh_sources:
+            h1 = self._publish_prediction(weather, model)
+            if not h1 or not h1["rankings"] or h1["river_count"] == h1["river_scope"]:
+                return
 
-        self.result.river_requested.emit(target)
+        target = h1_start(now).date().isoformat()
+        check_river = (
+            bool(model["gauges"]) and now >= ffws.cutoff_wib(target)
+            and (self.refresh_sources or target != self.last_river_check)
+        )
+        ffws_issue = ""
+        if check_river:
+            self.result.river_requested.emit(target)
+            try:
+                ffws.collect_live(ROOT_DIR, target, model["gauges"], now)
+            except _SOURCE_ERRORS:
+                logger.warning("Pembaruan FFWS gagal", exc_info=True)
+                ffws_issue = "Pembaruan BBWS FFWS gagal."
+
+        if self.refresh_sources or check_river:
+            self._publish_prediction(weather, model, ecmwf_issue, ffws_issue)
+        if self.refresh_sources:
+            self.result.sources_refreshed.emit(ecmwf_issue, ffws_issue)
+
+    def _publish_prediction(self, weather: dict, model: dict, *issues: str) -> dict:
         try:
-            ffws.collect_live(ROOT_DIR, target, model["gauges"], now)
             h1 = read_h1(datetime.now(JAKARTA), model)
             message = _h1_status(h1)
-        except (OSError, KeyError, TypeError, ValueError, requests.RequestException):
-            message = _h1_status(h1) + " · Pembaruan FFWS gagal."
-        self.result.loaded.emit({"weather": weather, "h1": h1}, message)
+        except (OSError, KeyError, TypeError, ValueError):
+            logger.warning("Prakiraan H+1 gagal dibaca", exc_info=True)
+            h1, message = {}, "Prakiraan H+1 gagal dibaca."
+        status = " ".join(part for part in (message, *issues) if part)
+        self.result.loaded.emit({"weather": weather, "h1": h1}, status)
+        return h1
 
 
 class DashboardPage(QWidget):
@@ -124,6 +157,7 @@ class DashboardPage(QWidget):
 
     prediction_updated = Signal(object, str)
     loading_changed = Signal(bool)
+    sources_refreshed = Signal(str, str)
 
     # Leave room for the KPI row and map heading on shorter displays.
     COMPACT_HEIGHT = 680
@@ -132,6 +166,7 @@ class DashboardPage(QWidget):
         super().__init__(parent)
         self._last_river_check = ""
         self._loading = False
+        self._manual_refresh_pending = False
         self._reload_progress = LoadingPopup(self)
         self._build_ui()
         self._index_timer = QTimer(self)
@@ -263,19 +298,23 @@ class DashboardPage(QWidget):
 
     @Slot()
     def refresh_h1(self) -> None:
-        self.request_h1(refresh_river=True, show_progress=True)
+        self.request_h1(refresh_sources=True, show_progress=True)
 
-    def request_h1(self, *, refresh_river: bool = False, show_progress: bool = False) -> None:
-        if self._loading or not self.map_widget.village_codes:
+    def request_h1(self, *, refresh_sources: bool = False, show_progress: bool = False) -> None:
+        if self._loading:
+            self._manual_refresh_pending |= refresh_sources
+            return
+        if not (refresh_sources or self.map_widget.village_codes):
             return
         self._loading = True
         self.reload_button.setEnabled(False)
         self.loading_changed.emit(True)
         if show_progress:
-            self._reload_progress.begin("Memuat prakiraan banjir H+1…")
-        work = _LoadVillageData(self.map_widget.village_codes, self._last_river_check, refresh_river)
+            self._reload_progress.begin("Mengambil prakiraan hujan terbaru dari ECMWF…")
+        work = _LoadVillageData(self.map_widget.village_codes, self._last_river_check, refresh_sources)
         work.result.loaded.connect(self._show_village_data)
         work.result.river_requested.connect(self._remember_river_check)
+        work.result.sources_refreshed.connect(self.sources_refreshed)
         work.result.finished.connect(self._finish_loading)
         QThreadPool.globalInstance().start(work)
 
@@ -366,6 +405,10 @@ class DashboardPage(QWidget):
         self._loading = False
         self.reload_button.setEnabled(True)
         self._reload_progress.finish()
+        if self._manual_refresh_pending:
+            self._manual_refresh_pending = False
+            self.refresh_h1()
+            return
         self.loading_changed.emit(False)
 
     def resizeEvent(self, event) -> None:
